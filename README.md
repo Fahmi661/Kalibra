@@ -1,221 +1,205 @@
-# KALIBRA — Sistem Informasi Layanan Sarana dan Prasarana FT UNJ
-
 <div align="center">
 
-![KALIBRA Banner](public/shadcn-dashboard.png)
+# KALIBRA
 
-### **Platform Manajemen, Monitoring, dan Penanganan Sarana Prasarana Kampus Terpadu**
-**Fakultas Teknik, Universitas Negeri Jakarta**
+**Sistem Informasi Layanan Sarana dan Prasarana**
+Fakultas Teknik, Universitas Negeri Jakarta
 
-[![Next.js](https://img.shields.io/badge/Next.js-16.4_(App_Router)-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
-[![React](https://img.shields.io/badge/React-19.3-blue?style=for-the-badge&logo=react)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-7.0_Strict-3178C6?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4.0-38B2AC?style=for-the-badge&logo=tailwind-css)](https://tailwindcss.com/)
-[![Prisma](https://img.shields.io/badge/Prisma_ORM-PostgreSQL-2D3748?style=for-the-badge&logo=prisma)](https://www.prisma.io/)
-[![Architecture](https://img.shields.io/badge/Architecture-Deterministic_Non--LLM-emerald?style=for-the-badge)](https://unj.ac.id)
+Platform terpadu untuk pelaporan, monitoring, dan penanganan sarana prasarana kampus.
+
+[![Next.js](https://img.shields.io/badge/Next.js-16.4-black?style=flat-square&logo=next.js)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19.3-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-7.0_Strict-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+[![Prisma](https://img.shields.io/badge/Prisma-PostgreSQL-2D3748?style=flat-square&logo=prisma&logoColor=white)](https://www.prisma.io/)
+[![Architecture](https://img.shields.io/badge/Architecture-Deterministic_Non--LLM-10b981?style=flat-square)](#2-filosofi-arsitektur-tanpa-llm)
 
 </div>
 
 ---
 
 ## Daftar Isi
-1. [Ringkasan Eksekutif](#1-ringkasan-eksekutif)
-2. [Filosofi Arsitektur: Mengapa Arsitektur Deterministik (Tanpa LLM)?](#2-filosofi-arsitektur-mengapa-arsitektur-deterministik-tanpa-llm)
-3. [Arsitektur Sistem Tingkat Tinggi (High-Level Architecture)](#3-arsitektur-sistem-tingkat-tinggi-high-level-architecture)
-4. [Aktor Sistem & Matriks Hak Akses (Strict RBAC & CRUD Matrix)](#4-aktor-sistem--matriks-hak-akses-strict-rbac--crud-matrix)
-5. [State Machine & Siklus Hidup Penanganan Laporan](#5-state-machine--siklus-hidup-penanganan-laporan)
-6. [Subsistem Otentikasi & Integrasi PDDikti Kemdiktisaintek](#6-subsistem-otentikasi--integrasi-pddikti-kemdiktisaintek)
-7. [Keamanan & Hardening Sistem (Security Architecture)](#7-keamanan--hardening-sistem-security-architecture)
-8. [Standar Desain UI & Prinsip Anti-Slop](#8-standar-desain-ui--prinsip-anti-slop)
-9. [Struktur Direktori Proyek](#9-struktur-direktori-proyek)
-10. [Panduan Instalasi & Menjalankan Proyek](#10-panduan-instalasi--menjalankan-proyek)
+
+1. [Ringkasan](#1-ringkasan)
+2. [Filosofi Arsitektur: Tanpa LLM](#2-filosofi-arsitektur-tanpa-llm)
+3. [Arsitektur Sistem](#3-arsitektur-sistem)
+4. [Aktor dan Hak Akses (RBAC)](#4-aktor-dan-hak-akses-rbac)
+5. [Siklus Hidup Laporan](#5-siklus-hidup-laporan)
+6. [Autentikasi dan Integrasi PDDikti](#6-autentikasi-dan-integrasi-pddikti)
+7. [Keamanan](#7-keamanan)
+8. [Standar Desain UI](#8-standar-desain-ui)
+9. [Struktur Direktori](#9-struktur-direktori)
+10. [Instalasi dan Menjalankan](#10-instalasi-dan-menjalankan)
 
 ---
 
-## 1. Ringkasan Eksekutif
+## 1. Ringkasan
 
-**KALIBRA** (*Kanal Layanan & Informasi Beban Kerusakan Sarana Prasarana*) adalah aplikasi web terintegrasi yang dirancang khusus untuk mengelola seluruh rantai siklus hidup pelaporan, disposisi penanganan, perbaikan fisik, hingga evaluasi kualitas sarana dan prasarana di lingkungan **Fakultas Teknik, Universitas Negeri Jakarta (FT UNJ)**.
+**KALIBRA** (*Kanal Layanan & Informasi Beban Kerusakan Sarana Prasarana*) adalah aplikasi web yang mengelola seluruh siklus pelaporan kerusakan, disposisi, perbaikan fisik, hingga evaluasi kualitas sarana dan prasarana di **Fakultas Teknik, Universitas Negeri Jakarta (FT UNJ)**.
 
-Sistem ini menghubungkan empat pemangku kepentingan (*stakeholders*) dalam satu ekosistem:
-- **Pelapor (Mahasiswa, Dosen, dan Tenaga Kependidikan)**: Melaporkan kerusakan sarana perkuliahan/laboratorium secara instan dengan bukti foto dan melacak progres tiket secara transparan.
-- **Teknisi Sarpras**: Menerima tugas perbaikan terdisposisi, mengelola progres di lapangan (Kanban board / daftar tugas), dan mengunggah dokumentasi hasil perbaikan.
-- **Pimpinan (Dekanat, Koordinator Program Studi, dan Kepala Laboratorium)**: Memantau dasbor analitik eksekutif, kepatuhan *Service Level Agreement* (SLA), performa teknisi, serta kondisi fasilitas kritis kampus.
-- **Super Admin (Pengelola Sarpras BPU / Subbag Umum FT UNJ)**: Mengelola master data, menugaskan tiket ke teknisi spesialis, memvalidasi inventaris, dan mengontrol hak akses pengguna.
+Sistem ini menghubungkan empat pemangku kepentingan dalam satu ekosistem:
+
+| Aktor | Peran |
+| :--- | :--- |
+| **Pelapor** (Mahasiswa, Dosen, Tendik) | Melaporkan kerusakan dengan bukti foto dan melacak progres tiket secara transparan. |
+| **Teknisi Sarpras** | Menerima tugas terdisposisi, mengelola progres di lapangan, dan mengunggah dokumentasi perbaikan. |
+| **Pimpinan** (Dekanat, Koordinator Prodi, Kepala Lab) | Memantau dasbor analitik, kepatuhan SLA, performa teknisi, dan kondisi fasilitas kritis. |
+| **Super Admin** (Pengelola Sarpras BPU / Subbag Umum) | Mengelola master data, menugaskan tiket ke teknisi, memvalidasi inventaris, dan mengontrol hak akses. |
 
 ---
 
-## 2. Filosofi Arsitektur: Mengapa Arsitektur Deterministik (Tanpa LLM)?
+## 2. Filosofi Arsitektur: Tanpa LLM
 
 > [!IMPORTANT]
-> **Keputusan Arsitektur Inti**: KALIBRA dirancang dan dibangun secara murni menggunakan **arsitektur deterministik berbasis aturan (*Deterministic Rule-Based Architecture*)**, **VALIDASI ALGORITMIK**, dan **INTEGRASI API RESMI**, **TANPA KETERGANTUNGAN PADA LARGE LANGUAGE MODEL (LLM) / GENERATIVE AI**.
+> KALIBRA dibangun murni dengan **arsitektur deterministik berbasis aturan**, **validasi algoritmik**, dan **integrasi API resmi**, **tanpa ketergantungan pada Large Language Model (LLM) atau Generative AI**.
 
-Keputusan strategis ini diambil berdasarkan analisis risiko teknis, kebutuhan operasional kampus, dan integritas data institusi:
+| Alasan | Penjelasan |
+| :--- | :--- |
+| **Zero hallucination dan integritas data** | Data sarana adalah entitas fisik riil (gedung, lantai, ruang, nomor inventaris). LLM bersifat probabilistik dan rentan berhalusinasi, sedangkan KALIBRA membutuhkan kepastian penuh. |
+| **Validasi eksak ke PDDikti** | Data civitas dicocokkan secara *exact match* ke PDDikti Kemdiktisaintek lewat tunnel API resmi dan parser deterministik, bukan tebakan model bahasa. |
+| **RBAC ketat, kebal prompt injection** | Hak akses ditegakkan oleh middleware (Edge Proxy) yang kaku, sehingga tidak terkena celah bypass seperti pada sistem berbasis LLM agent. |
+| **Performa tinggi, tanpa biaya API** | Tanpa latensi inferensi (2-8 detik), respons server di bawah 50 ms, dan tanpa biaya token bulanan. |
+| **Kedaulatan data kampus** | Data privasi sivitas (NIM, NIDN, email, nomor HP) tidak pernah dikirim ke penyedia AI pihak ketiga. |
 
-```
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                        KENAPA KALIBRA TIDAK MENGGUNAKAN LLM?                          │
-├──────────────────────────┬─────────────────────────────────────────────────────────────┤
-│ 1. Zero Hallucination    │ Data sarana kampus adalah entitas fisik riil (nama gedung,   │
-│    & Data Integrity      │ lantai, ruang lab, nomor inventaris). LLM bersifat          │
-│                          │ probabilistik dan rentan berhalusinasi. KALIBRA butuh       │
-│                          │ kepastian 100% tanpa kompromi.                              │
-├──────────────────────────┼─────────────────────────────────────────────────────────────┤
-│ 2. Validasi Eksak        │ Data civitas dicocokkan secara eksak (exact match) ke       │
-│    PDDikti Resmi         │ PDDikti Kemdiktisaintek via tunnel API resmi & parser        │
-│                          │ deterministik, bukan tebakan model bahasa.                   │
-├──────────────────────────┼─────────────────────────────────────────────────────────────┤
-│ 3. RBAC Strict Isolation │ Hak akses diatur oleh kernel middleware (Edge Proxy) kaku,   │
-│    & Zero Jailbreak      │ kebal terhadap serangan Prompt Injection atau bypass filter │
-│                          │ yang jamak terjadi pada sistem berbasis LLM Agent.          │
-├──────────────────────────┼─────────────────────────────────────────────────────────────┤
-│ 4. Performa Sub-Milidetik│ Menghilangkan latensi inferensi LLM (yang berkisar 2-8 detik)│
-│    & Zero API Cost       │ menjadi respons server sub-milidetik (<50ms), tanpa beban   │
-│                          │ biaya token komersial bulanan yang membengkak.              │
-├──────────────────────────┼─────────────────────────────────────────────────────────────┤
-│ 5. Kedaulatan &          │ Data privasi sivitas (NIM, NIDN, email, nomor HP) tidak     │
-│    Keamanan Data Kampus  │ pernah dikirimkan atau dipelajari oleh pihak ketiga (seperti│
-│                          │ OpenAI, Anthropic, atau penyedia AI eksternal lainnya).     │
-└──────────────────────────┴─────────────────────────────────────────────────────────────┘
-```
+### Rincian Pertimbangan
 
-### Rincian Alasan Arsitektural:
-1. **Ketepatan Lokasi dan Aset Fisik**: Kerusakan AC di *Ruang Teori 402 Gedung Dewi Sartika Lantai 4* tidak boleh diklasifikasikan secara ambigu oleh model bahasa. KALIBRA menggunakan master data gedung dan ruang terindeks ketat.
-2. **Keterlacakan Hukum dan Audit Birokrasi**: Setiap perubahan status laporan memiliki *timestamp*, pencatat ID teknisi yang bertanggung jawab, serta catatan penanganan yang dapat diaudit secara hukum (*forensic audit trail*). Model generatif tidak memiliki sifat *auditability* yang mutlak.
-3. **Efisiensi Sumber Daya Server**: Dengan meniadakan inferensi model berbobot giga-parameter, aplikasi dapat di-deploy dengan footprint memori sangat ringan di server lokal universitas (*on-premise*) maupun *container* Docker standar.
+1. **Ketepatan lokasi dan aset fisik.** Kerusakan AC di *Ruang Teori 402, Gedung Dewi Sartika, Lantai 4* tidak boleh diklasifikasikan secara ambigu. KALIBRA memakai master data gedung dan ruang yang terindeks ketat.
+2. **Keterlacakan dan audit birokrasi.** Setiap perubahan status mencatat *timestamp*, ID teknisi penanggung jawab, dan catatan penanganan yang dapat diaudit (*forensic audit trail*).
+3. **Efisiensi sumber daya.** Tanpa model berukuran besar, aplikasi ringan untuk di-deploy di server lokal (*on-premise*) maupun container Docker standar.
 
 ---
 
-## 3. Arsitektur Sistem Tingkat Tinggi (High-Level Architecture)
+## 3. Arsitektur Sistem
 
-Arsitektur KALIBRA mengadopsi pola modern **Next.js 16 App Router** dengan pemisahan tegas antara Server Components (RSC), Client Boundary, Edge Routing Proxy, dan Service Layer.
+KALIBRA memakai pola **Next.js 16 App Router** dengan pemisahan tegas antara Server Components, Client Boundary, Edge Proxy, dan Service Layer.
 
 ```mermaid
 flowchart TD
-    subgraph Klien["Lapisan Klien (Frontend & Presentation)"]
+    subgraph Klien["Lapisan Klien"]
         Browser["Desktop & Mobile Browser"]
-        PWA["Responsive UI (Tailwind CSS v4 + shadcn/ui)"]
+        UI["Responsive UI<br/>Tailwind CSS v4 + shadcn/ui"]
     end
 
-    subgraph Gerbang["Lapisan Gerbang & Keamanan (Edge Proxy)"]
-        Proxy["src/proxy.ts\n(Next.js 16 Proxy Middleware)"]
-        RBAC["Strict RBAC Guard\n(Role & Session Cookie Validation)"]
-        Sanitizer["XSS & Null-Byte Sanitizer Engine"]
+    subgraph Gerbang["Gerbang & Keamanan (Edge Proxy)"]
+        Proxy["src/proxy.ts<br/>Next.js 16 Proxy"]
+        RBAC["Strict RBAC Guard<br/>Role & Session Cookie"]
+        Sanitizer["XSS & Null-Byte Sanitizer"]
     end
 
-    subgraph Portal["Lapisan Domain Portal Aplikasi"]
-        PortalPelapor["Portal Pelapor\n/pelapor/*"]
-        PortalTeknisi["Portal Teknisi\n/teknisi/*"]
-        PortalPimpinan["Portal Pimpinan\n/pimpinan/*"]
-        PortalAdmin["Portal Super Admin\n/dashboard/* & /admin/*"]
+    subgraph Portal["Portal Aplikasi"]
+        PPelapor["Portal Pelapor<br/>/pelapor/*"]
+        PTeknisi["Portal Teknisi<br/>/teknisi/*"]
+        PPimpinan["Portal Pimpinan<br/>/pimpinan/*"]
+        PAdmin["Portal Super Admin<br/>/dashboard/* dan /admin/*"]
     end
 
-    subgraph Layanan["Lapisan Logika Bisnis (Service Layer)"]
-        AuthService["Auth & Session Manager\n(HMAC Token & Password Lockout)"]
-        PDDiktiResolver["PDDikti Exact Synchronizer\n(Tunnel Proxy & Local Cache)"]
-        LaporanService["Ticketing & State Engine\n(Lifecycle, Prioritas & Feedback)"]
-        NotificationEngine["Notification & Status Broadcaster"]
+    subgraph Layanan["Service Layer"]
+        Auth["Auth & Session Manager<br/>HMAC Token, Password Lockout"]
+        PDDikti["PDDikti Resolver<br/>Tunnel Proxy & Local Cache"]
+        Laporan["Ticketing & State Engine<br/>Lifecycle, Prioritas, Feedback"]
+        Notif["Notification Engine"]
     end
 
-    subgraph DataStore["Lapisan Penyimpanan Data (Persistence)"]
-        Prisma["Prisma ORM Engine"]
-        Postgres[(PostgreSQL Database)]
-        PDDiktiTunnel["Kemdiktisaintek PDDikti API\n(Live Gateway External)"]
+    subgraph Data["Persistence"]
+        Prisma["Prisma ORM"]
+        DB[("PostgreSQL")]
+        Ext["PDDikti Kemdiktisaintek API<br/>(Gateway Eksternal)"]
     end
 
     Browser --> Proxy
-    PWA --> Proxy
-    Proxy --> RBAC
-    RBAC --> Sanitizer
+    UI --> Proxy
+    Proxy --> RBAC --> Sanitizer
 
-    Sanitizer -->|Role: pelapor| PortalPelapor
-    Sanitizer -->|Role: teknisi| PortalTeknisi
-    Sanitizer -->|Role: pimpinan| PortalPimpinan
-    Sanitizer -->|Role: super_admin| PortalAdmin
+    Sanitizer -->|pelapor| PPelapor
+    Sanitizer -->|teknisi| PTeknisi
+    Sanitizer -->|pimpinan| PPimpinan
+    Sanitizer -->|super_admin| PAdmin
 
-    PortalPelapor --> LaporanService
-    PortalTeknisi --> LaporanService
-    PortalPimpinan --> LaporanService
-    PortalAdmin --> LaporanService
+    PPelapor --> Laporan
+    PTeknisi --> Laporan
+    PPimpinan --> Laporan
+    PAdmin --> Laporan
 
-    PortalPelapor --> AuthService
-    PortalAdmin --> AuthService
+    PPelapor --> Auth
+    PAdmin --> Auth
 
-    AuthService --> PDDiktiResolver
-    PDDiktiResolver --> PDDiktiTunnel
-    PDDiktiResolver -.->|Cache Fallback| Postgres
+    Laporan --> Notif
+    Auth --> PDDikti
+    PDDikti --> Ext
+    PDDikti -.->|Cache fallback| DB
 
-    LaporanService --> Prisma
-    AuthService --> Prisma
-    Prisma --> Postgres
+    Laporan --> Prisma
+    Auth --> Prisma
+    Prisma --> DB
 ```
 
 ---
 
-## 4. Aktor Sistem & Matriks Hak Akses (Strict RBAC & CRUD Matrix)
+## 4. Aktor dan Hak Akses (RBAC)
 
-KALIBRA menerapkan isolasi peran mutlak (*Role-Based Access Control*). Seorang pengguna yang masuk sebagai `pelapor` tidak akan pernah dapat mengakses rute `/teknisi/*`, `/pimpinan/*`, atau `/admin/*`, begitu pula sebaliknya.
+KALIBRA menerapkan isolasi peran mutlak. Pengguna dengan peran `pelapor` tidak dapat mengakses rute `/teknisi/*`, `/pimpinan/*`, atau `/admin/*`, dan sebaliknya.
 
-### Matriks CRUD (Berdasarkan Aktor vs Entitas Data)
+### Matriks CRUD
 
-Sesuai dokumen spesifikasi resmi tata kelola data sistem:
-
-| Aktor / Role | Data Laporan | Data Feedback | Data Akun Pelapor | Data Akun Pegawai (Teknisi / Pimpinan / Admin) | Data FAQ | Log Sesi (Login / Logout) |
+| Aktor | Data Laporan | Feedback | Akun Pelapor | Akun Pegawai | FAQ | Log Sesi |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Pelapor** *(Mhs/Dosen/Tendik)* | **CR** *(Create & Read Laporan Sendiri)* | **C** *(Create)* | **RU** *(Read & Update Profil Sendiri)* | — *(Tidak Ada Akses)* | **R** *(Read Only)* | **CD** *(Create Sesi & Destroy Logout)* |
-| **Super Admin** | **CRUD** *(Full Access)* | **R** *(Read)* | **CRUD** *(Full Access)* | **RU** *(Read & Update)* | **R** *(Read Only)* | **CD** *(Create & Destroy)* |
-| **Teknisi Sarpras** | **RU** *(Read & Update Status Tugas)* | — *(Tidak Ada Akses)* | — *(Tidak Ada Akses)* | **RU** *(Read & Update Profil Sendiri)* | **R** *(Read Only)* | **CD** *(Create & Destroy)* |
-| **Pimpinan** | **R** *(Read & Monitor Monitoring)* | — *(Tidak Ada Akses)* | — *(Tidak Ada Akses)* | **RU** *(Read & Update Profil Sendiri)* | **R** *(Read Only)* | **CD** *(Create & Destroy)* |
+| **Pelapor** | CR (milik sendiri) | C | RU (profil sendiri) | - | R | CD |
+| **Super Admin** | CRUD | R | CRUD | RU | R | CD |
+| **Teknisi Sarpras** | RU (status tugas) | - | - | RU (profil sendiri) | R | CD |
+| **Pimpinan** | R (monitoring) | - | - | RU (profil sendiri) | R | CD |
 
-*Keterangan Singkatan:*
-- **C** = *Create* (Membuat data baru)
-- **R** = *Read* (Melihat data terdistribusi sesuai hak otorisasi)
-- **U** = *Update* (Memperbarui status atau data profil)
-- **D** = *Delete / Destroy* (Menghapus data atau mengakhiri sesi)
-- **—** = *Blocked / Forbidden* (Akses dicegat oleh Middleware Proxy dengan status HTTP 403/Redirect)
+**Keterangan:**
+
+- **C** = Create (membuat data baru)
+- **R** = Read (melihat data sesuai hak otorisasi)
+- **U** = Update (memperbarui status atau profil)
+- **D** = Delete / Destroy (menghapus data atau mengakhiri sesi)
+- **-** = Terblokir. Akses dicegat Edge Proxy dengan HTTP 403 atau redirect.
 
 ---
 
-## 5. State Machine & Siklus Hidup Penanganan Laporan
+## 5. Siklus Hidup Laporan
 
-Setiap tiket kerusakan sarana prasarana melalui alur status deterministik (*State Machine*) yang terjamin konsistensinya:
+Setiap tiket kerusakan melewati state machine deterministik:
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Menunggu: Pelapor Submit Laporan Baru (CR)
-    
+    [*] --> Menunggu: Pelapor submit laporan baru
+
     state Menunggu {
         [*] --> VerifikasiAdministrasi
-        VerifikasiAdministrasi --> DisposisiTeknisi: Admin Pilih Teknisi Penanggung Jawab
+        VerifikasiAdministrasi --> DisposisiTeknisi: Admin pilih teknisi
     }
 
-    Menunggu --> Diproses: Teknisi Menerima Tugas & Mulai Investigasi Lapangan (RU)
-    
+    Menunggu --> Diproses: Teknisi menerima tugas dan mulai investigasi
+
     state Diproses {
-        [*] --> TindakanPerbaikanFisik
-        TindakanPerbaikanFisik --> UjiFungsiAlat
-        UjiFungsiAlat --> UploadDokumentasiBukti
+        [*] --> PerbaikanFisik
+        PerbaikanFisik --> UjiFungsi
+        UjiFungsi --> UploadDokumentasi
     }
 
-    Diproses --> Selesai: Teknisi Tandai Selesai + Catatan Teknis (RU)
-    
+    Diproses --> Selesai: Teknisi tandai selesai dengan catatan teknis
+
     state Selesai {
-        [*] --> NotifikasiTerkirimKePelapor
-        NotifikasiTerkirimKePelapor --> PelaporBeriRatingFeedback: Pelapor Isi Rating & Ulasan (C)
+        [*] --> NotifikasiKePelapor
+        NotifikasiKePelapor --> RatingFeedback: Pelapor isi rating dan ulasan
     }
 
-    Selesai --> [*]: Tiket Selesai & Terarsipkan
+    Selesai --> [*]: Tiket terarsipkan
 ```
 
-### Aturan Bisnis Siklus Laporan:
-1. **Kategori Laporan (16 Sektor Baku)**: Listrik, AC/Pendingin, Plumbing, Furniture, Multimedia/AV, Struktur Bangunan, Lift/Elevator, Kebakaran/APAR, Jaringan/Internet, Pintu/Jendela, Sanitasi, Parkir, Taman, CCTV, Signage, dan Aksesibilitas Difabel.
-2. **Master Gedung Kampus FT UNJ**: Dewi Sartika, Bung Hatta, Ki Hajar Dewantara, RA Kartini, Sertifikasi Guru, Daksinapati, Hasyim Ashari, Perpustakaan Pusat, Gedung Rektorat, Student Center, Masjid Nurul Irfan, dan GOR Olahraga.
-3. **Penilaian Kualitas (*Closed-Loop Feedback*)**: Laporan yang telah berstatus `Selesai` mewajibkan pelapor memberikan konfirmasi fungsi serta rating 1-5 bintang untuk mengukur performa teknisi secara objektif.
+### Aturan Bisnis
+
+1. **16 kategori laporan baku:** Listrik, AC/Pendingin, Plumbing, Furniture, Multimedia/AV, Struktur Bangunan, Lift/Elevator, Kebakaran/APAR, Jaringan/Internet, Pintu/Jendela, Sanitasi, Parkir, Taman, CCTV, Signage, dan Aksesibilitas Difabel.
+2. **Master gedung kampus FT UNJ:** Dewi Sartika, Bung Hatta, Ki Hajar Dewantara, RA Kartini, Sertifikasi Guru, Daksinapati, Hasyim Ashari, Perpustakaan Pusat, Gedung Rektorat, Student Center, Masjid Nurul Irfan, dan GOR Olahraga.
+3. **Closed-loop feedback:** Laporan berstatus `Selesai` mewajibkan pelapor memberi konfirmasi fungsi dan rating 1-5 bintang untuk mengukur performa teknisi secara objektif.
 
 ---
 
-## 6. Subsistem Otentikasi & Integrasi PDDikti Kemdiktisaintek
+## 6. Autentikasi dan Integrasi PDDikti
 
-Salah satu keunggulan teknis KALIBRA adalah **integrasi deterministik dengan pangkalan data mahasiswa PDDikti Kemdiktisaintek** secara *real-time* tanpa perlu impor data CSV manual yang usang:
+KALIBRA terintegrasi secara deterministik dengan pangkalan data mahasiswa PDDikti Kemdiktisaintek secara *real-time*, tanpa impor CSV manual yang cepat usang.
 
 ```mermaid
 sequenceDiagram
@@ -224,192 +208,179 @@ sequenceDiagram
     participant Form as user-auth-form.tsx
     participant API as /api/auth/cek-identitas
     participant Cache as PostgreSQL (pddikti_cache)
-    participant Gateway as PDDikti Kemdiktisaintek Proxy
+    participant Gateway as PDDikti Kemdiktisaintek
 
-    User->>Form: Masukkan 10 digit NIM (cth: 1519625001)
-    Form->>API: GET /api/auth/cek-identitas?nomor=1519625001
-    
-    alt Kasus 1: Nomor Terdaftar di Database Lokal
-        API-->>Form: { terdaftar: true, nama: "Ahmad Fahmi Fadillah", prodi: "Sistem dan Teknologi Informasi" }
-        Form->>User: Tampilkan Kartu Akun Aktif (Hijau) + Buka Kolom Password
-    else Kasus 2: Nomor Belum di Database Lokal
-        API->>Cache: Cek tabel pddikti_cache (exact match)
-        alt Cache Miss
-            API->>Gateway: Query Tunnel PDDikti Kemdiktisaintek
-            Gateway-->>API: Data Mentah Mahasiswa (Nama, Prodi, PT, Jenjang)
-            API->>Cache: Simpan ke tabel pddikti_cache (TTL 7 hari)
-        else Cache Hit
-            Cache-->>API: Data Ter-cache
+    User->>Form: Masukkan 10 digit NIM
+    Form->>API: GET /api/auth/cek-identitas?nomor=...
+
+    alt Kasus 1: Terdaftar di database lokal
+        API-->>Form: { terdaftar: true, nama, prodi }
+        Form->>User: Tampilkan kartu akun aktif + kolom password
+    else Kasus 2: Belum ada di database lokal
+        API->>Cache: Cek pddikti_cache (exact match)
+        alt Cache miss
+            API->>Gateway: Query PDDikti
+            Gateway-->>API: Data mahasiswa (nama, prodi, PT, jenjang)
+            API->>Cache: Simpan (TTL 7 hari)
+        else Cache hit
+            Cache-->>API: Data ter-cache
         end
-        API-->>Form: { terdaftar: false, pddikti_found: true, nama: "Mukgot Ega Sahputra", prodi: "Sistem dan Teknologi Informasi", fakultas: "Fakultas Teknik" }
-        Form->>User: Adaptive Form Switch: Tampilkan Kartu PDDikti + Tombol "Daftar Akun Sekarang" (Sembunyikan Password)
-    else Kasus 3: Tidak Ditemukan
+        API-->>Form: { terdaftar: false, pddikti_found: true, nama, prodi, fakultas }
+        Form->>User: Tampilkan kartu PDDikti + tombol "Daftar Akun Sekarang"
+    else Kasus 3: Tidak ditemukan
         API-->>Form: { terdaftar: false, pddikti_found: false }
-        Form->>User: Tampilkan Notifikasi Belum Terdaftar + Opsi Daftar Akun Baru
+        Form->>User: Tampilkan notifikasi belum terdaftar + opsi daftar akun baru
     end
 ```
 
-### Mekanisme *Adaptive Form State*:
-- **Pencegahan Pergeseran Tata Letak (*Zero Cumulative Layout Shift*)**:
-  Ketika nomor identitas diverifikasi sebagai mahasiswa PDDikti yang belum memiliki akun, form login secara cerdas menukar kolom kata sandi & tombol masuk menjadi kartu pendaftaran satu klik (`Daftar Akun Sekarang`).
-- **Eliminasi Tombol Ganda**: Menghilangkan kebingungan adanya dua tombol aksi bertumpuk. Pengguna baru langsung diarahkan ke form pendaftaran dengan parameter `nomor` dan `nama` terisi otomatis.
+### Adaptive Form State
+
+- **Zero layout shift.** Saat NIM terverifikasi sebagai mahasiswa PDDikti yang belum punya akun, kolom password dan tombol masuk digantikan kartu pendaftaran satu klik (`Daftar Akun Sekarang`).
+- **Tanpa tombol ganda.** Pengguna baru langsung diarahkan ke form pendaftaran dengan parameter `nomor` dan `nama` terisi otomatis.
 
 ---
 
-## 7. Keamanan & Hardening Sistem (Security Architecture)
+## 7. Keamanan
 
-Aplikasi diproteksi dengan lapisan pertahanan mendalam (*Defense-in-Depth*):
+Aplikasi dilindungi dengan pendekatan *defense-in-depth*:
 
-```
-┌────────────────────────────────────────────────────────────────────────┐
-│                        SECURITY HARDENING LAYERS                       │
-├─────────────────────────┬──────────────────────────────────────────────┤
-│ XSS & Null-Byte         │ Setiap masukan form (NIM, teks laporan, nama)│
-│ Sanitization            │ dibersihkan dari tag script berbahaya dan    │
-│                         │ karakter null-byte (\0).                     │
-├─────────────────────────┼──────────────────────────────────────────────┤
-│ Brute-Force Rate        │ Pembatasan ketat percobaan login pada level  │
-│ Limiting                │ IP dan Identitas. Akun dikunci otomatis      │
-│                         │ selama 15 menit setelah 5x percobaan gagal. │
-├─────────────────────────┼──────────────────────────────────────────────┤
-│ HTTP-Only Secure        │ Token otentikasi disimpan di cookie          │
-│ Sessions                │ berbendera HttpOnly, Secure, SameSite=Lax.   │
-│                         │ Script client tidak dapat membaca token ini. │
-├─────────────────────────┼──────────────────────────────────────────────┤
-│ Strict Edge Proxy       │ Setiap request rute diperiksa di edge        │
-│ Isolation               │ sebelum Server Component dirender.           │
-├─────────────────────────┼──────────────────────────────────────────────┤
-│ Cryptographic Password  │ Password disimpan dalam format hash kriptografi│
-│ Hashing                 │ yang tidak dapat didekripsi balik.           │
-└─────────────────────────┴──────────────────────────────────────────────┘
-```
+| Lapisan | Deskripsi |
+| :--- | :--- |
+| **Sanitasi XSS dan null-byte** | Setiap masukan form (NIM, teks laporan, nama) dibersihkan dari tag script berbahaya dan karakter null-byte (`\0`). |
+| **Rate limiting brute-force** | Pembatasan percobaan login pada level IP dan identitas. Akun dikunci 15 menit setelah 5 kali gagal. |
+| **Sesi HTTP-only** | Token disimpan di cookie `HttpOnly`, `Secure`, `SameSite=Lax`, sehingga tidak dapat dibaca script klien. |
+| **Strict edge proxy** | Setiap request rute diperiksa di edge sebelum Server Component dirender. |
+| **Password hashing** | Password disimpan sebagai hash kriptografi yang tidak dapat didekripsi balik. |
 
 ---
 
-## 8. Standar Desain UI & Prinsip Anti-Slop
+## 8. Standar Desain UI
 
-KALIBRA mematuhi standar desain **Anti-Slop** (*Human-Crafted Interface Guidelines*):
+KALIBRA mengikuti prinsip desain **Anti-Slop** (antarmuka yang dibuat dengan sengaja, bukan template generik):
 
-1. **Anti-Truncate pada Entitas Krusial**: Nama mahasiswa dan program studi tidak dipotong elipsis canggung (`...`), melainkan dibungkus secara proporsional (`break-words leading-snug`) agar pengguna yakin terhadap validitas datanya.
-2. **Kesesuaian Tata Letak Kontainer**: Tidak memaksakan breakpoint layar lebar (`sm:flex-row`) di dalam kontainer sempit form login (~360px) yang berisiko menghimpit teks menjadi kolom mini.
-3. **Harmonisasi Palet Warna**: Menggunakan palet tenang berbasis warna tema institusi (`bg-card`, `border-border`, aksen hijau emerald untuk status aktif, aksen amber terkalibrasi untuk peringatan), tanpa tabrakan warna jenuh ala template AI generik.
-4. **Zero Dead Controls**: Seluruh tombol, tautan, dan dialog memiliki fungsi logis riil—tidak ada tombol palsu atau dekorasi kosong.
+1. **Tanpa truncate pada data krusial.** Nama mahasiswa dan program studi tidak dipotong elipsis (`...`), melainkan dibungkus proporsional (`break-words leading-snug`) agar validitas data terlihat jelas.
+2. **Tata letak sesuai kontainer.** Tidak memaksakan breakpoint lebar (`sm:flex-row`) di kontainer sempit seperti form login (~360px).
+3. **Palet warna selaras.** Memakai palet tenang berbasis tema institusi (`bg-card`, `border-border`), aksen hijau emerald untuk status aktif, dan amber untuk peringatan.
+4. **Zero dead controls.** Seluruh tombol, tautan, dan dialog punya fungsi nyata, tanpa elemen dekoratif palsu.
 
 ---
 
-## 9. Struktur Direktori Proyek
+## 9. Struktur Direktori
 
 ```plaintext
-KALIBRA_ADBOADRD/
+KALIBRA/
 ├── prisma/
-│   └── schema.prisma            # Schema database PostgreSQL (Users, Sessions, RateLimits, PddiktiCache)
+│   └── schema.prisma            # Skema PostgreSQL (Users, Sessions, RateLimits, PddiktiCache)
 │
 ├── src/
 │   ├── app/                     # Next.js 16 App Router
-│   │   ├── (auth)/              # Halaman publik autentikasi (login, register, lupa-kata-sandi)
-│   │   ├── (pelapor)/pelapor/   # Portal khusus Pelapor (buat laporan, riwayat, profil, feedback)
-│   │   ├── (teknisi)/teknisi/   # Portal khusus Teknisi (kanban, daftar tugas, update pengerjaan)
-│   │   ├── (pimpinan)/pimpinan/ # Portal khusus Pimpinan (executive dashboard, analitik, monitoring)
-│   │   ├── admin/ & dashboard/  # Portal Super Admin (kelola user, master data, konfigurasi)
-│   │   ├── api/                 # Endpoint RESTful API & Server-side Handlers
-│   │   │   ├── auth/            # API login, register, cek-identitas, reset-password, OTP
-│   │   │   └── search/          # Proxy tunnel pencarian PDDikti Kemdiktisaintek
-│   │   ├── layout.tsx           # Root application layout
-│   │   └── page.tsx             # Landing Page publik KALIBRA FT UNJ
+│   │   ├── (auth)/              # Halaman publik: login, register, lupa-kata-sandi
+│   │   ├── (pelapor)/pelapor/   # Portal Pelapor: buat laporan, riwayat, profil, feedback
+│   │   ├── (teknisi)/teknisi/   # Portal Teknisi: kanban, daftar tugas, update pengerjaan
+│   │   ├── (pimpinan)/pimpinan/ # Portal Pimpinan: dashboard eksekutif, analitik, monitoring
+│   │   ├── admin/ & dashboard/  # Portal Super Admin: kelola user, master data, konfigurasi
+│   │   ├── api/
+│   │   │   ├── auth/            # Login, register, cek-identitas, reset-password, OTP
+│   │   │   └── search/          # Proxy tunnel pencarian PDDikti
+│   │   ├── layout.tsx           # Root layout
+│   │   └── page.tsx             # Landing page publik
 │   │
-│   ├── components/              # Pustaka komponen reusable (shadcn/ui & layout)
+│   ├── components/
 │   │   ├── ui/                  # Primitif UI (Button, Input, Dialog, Badge, Table, dll.)
 │   │   ├── layout/              # Header, Sidebar, Navigasi
-│   │   └── icons.tsx            # Pendaftaran ikon sentral terisolasi (@tabler/icons-react)
+│   │   └── icons.tsx            # Registrasi ikon terpusat (@tabler/icons-react)
 │   │
-│   ├── config/                  # Konfigurasi navigasi per-role & RBAC definitions
-│   │   ├── nav-pelapor.ts       # Menu navigasi Pelapor
-│   │   ├── nav-teknisi.ts       # Menu navigasi Teknisi
-│   │   ├── nav-pimpinan.ts      # Menu navigasi Pimpinan
-│   │   └── nav-config.ts        # Menu navigasi Super Admin
+│   ├── config/                  # Navigasi per-role dan definisi RBAC
+│   │   ├── nav-pelapor.ts
+│   │   ├── nav-teknisi.ts
+│   │   ├── nav-pimpinan.ts
+│   │   └── nav-config.ts        # Navigasi Super Admin
 │   │
-│   ├── features/                # Modul berbasis fitur (Clean Architecture)
-│   │   ├── auth/                # Formulir autentikasi cerdas & handler login/register
+│   ├── features/                # Modul berbasis fitur
+│   │   ├── auth/                # Form autentikasi dan handler login/register
 │   │   ├── overview/            # Grafik metrik dan kartu analitik (Recharts)
-│   │   ├── users/               # Manajemen pengguna terintegrasi React Query
+│   │   ├── users/               # Manajemen pengguna (React Query)
 │   │   └── role-common/         # Komponen bersama lintas portal
 │   │
-│   ├── lib/                     # Utilitas inti dan helper logika bisnis
-│   │   ├── pddikti.ts           # Integrasi & resolver data mahasiswa PDDikti
+│   ├── lib/
+│   │   ├── pddikti.ts           # Resolver data mahasiswa PDDikti
 │   │   ├── security.ts          # Sanitasi input, rate limiting, hashing
-│   │   ├── validasi-identitas.ts# Validator format resmi NIM, NIDN, NUPTK
-│   │   ├── validasi-email-unj.ts# Validator domain email resmi civitas UNJ
+│   │   ├── validasi-identitas.ts # Validator format NIM, NIDN, NUPTK
+│   │   ├── validasi-email-unj.ts # Validator domain email civitas UNJ
 │   │   ├── brand.ts             # Single source of truth identitas KALIBRA
-│   │   └── query-client.ts      # Konfigurasi singleton TanStack Query
+│   │   └── query-client.ts      # Singleton TanStack Query
 │   │
-│   └── proxy.ts                 # Next.js 16 Edge Proxy & Strict RBAC Enforcement
+│   └── proxy.ts                 # Edge Proxy dan penegakan RBAC
 │
-├── public/                      # Aset statis, ikon, dan logo universitas
-├── README.md                    # Dokumentasi arsitektur sistem (file ini)
-└── package.json                 # Dependensi dan skrip proyek
+├── public/                      # Aset statis, ikon, logo
+├── README.md
+└── package.json
 ```
 
 ---
 
-## 10. Panduan Instalasi & Menjalankan Proyek
+## 10. Instalasi dan Menjalankan
 
-### Prasyarat Sistem
-- **Node.js**: Versi `20.x` atau lebih baru (direkomendasikan v22+)
-- **Package Manager**: [Bun](https://bun.sh/) (sangat disarankan) atau `npm` / `pnpm`
-- **Database**: PostgreSQL (versi 14+)
+### Prasyarat
 
-### 1. Kloning Repositori & Instalasi Dependensi
+- **Node.js** 20.x atau lebih baru (disarankan v22+)
+- **Package manager:** [Bun](https://bun.sh/) (disarankan), atau `npm` / `pnpm`
+- **Database:** PostgreSQL 14+
+
+### 1. Instal dependensi
+
 ```bash
-# Menggunakan Bun (Direkomendasikan)
+# Bun (disarankan)
 bun install
 
-# Atau menggunakan npm
+# atau npm
 npm install
 ```
 
-### 2. Konfigurasi Variabel Lingkungan
-Salin berkas konfigurasi template ke `.env.local`:
+### 2. Konfigurasi environment
+
 ```bash
 cp env.example.txt .env.local
 ```
-Sesuaikan konfigurasi koneksi PostgreSQL Anda:
+
+Sesuaikan koneksi PostgreSQL di `.env.local`:
+
 ```env
 DATABASE_URL="postgresql://postgres:password@localhost:5432/kalibra_db?schema=public"
 DIRECT_URL="postgresql://postgres:password@localhost:5432/kalibra_db?schema=public"
 ```
 
-### 3. Sinkronisasi Skema Database (Prisma)
-```bash
-# Sinkronkan skema ke database PostgreSQL
-bunx prisma db push
+### 3. Sinkronisasi skema database
 
-# Generate Prisma Client
+```bash
+bunx prisma db push
 bunx prisma generate
 ```
 
-### 4. Menjalankan Server Pengembangan (*Development Server*)
+### 4. Jalankan development server
+
 ```bash
 bun run dev
-# Atau: npm run dev
+# atau: npm run dev
 ```
-Buka peramban Anda di [http://localhost:3000](http://localhost:3000).
 
-### 5. Verifikasi Kualitas Kode & Pengujian Otomatis (*Testing*)
+Buka [http://localhost:3000](http://localhost:3000).
+
+### 5. Typecheck dan pengujian
+
 ```bash
-# Jalankan Typecheck TypeScript komprehensif (Strict Mode)
+# Typecheck (strict mode)
 bun run typecheck
-# Output: 0 errors
 
-# Jalankan Suite Pengujian Unit & Integrasi (Vitest)
+# Unit dan integration test (Vitest)
 bun test
-# Output: 86 passed across 4 test files
 ```
 
 ---
 
 <div align="center">
 
-**Fakultas Teknik, Universitas Negeri Jakarta**  
-*Mewujudkan Tata Kelola Fasilitas Kampus yang Modern, Responsif, dan Akuntabel.*
+**Fakultas Teknik, Universitas Negeri Jakarta**
+*Tata kelola fasilitas kampus yang modern, responsif, dan akuntabel.*
 
 </div>
