@@ -3,12 +3,10 @@
 import * as React from 'react';
 import Link from 'next/link';
 import PageContainer from '@/components/layout/page-container';
-import { Button } from '@/components/ui/button';
 import { LoadingButton } from '@/components/ui/loading-button';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Switch } from '@/components/ui/switch';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Icons } from '@/components/icons';
 import { toast } from 'sonner';
@@ -40,10 +38,6 @@ interface ProfilePageContentProps {
   initialData: ProfileData;
 }
 
-function handleSavePreferences() {
-  toast.success('Pengaturan preferensi notifikasi berhasil disimpan.');
-}
-
 export default function ProfilePageContent({ initialData }: ProfilePageContentProps) {
   const [data, setData] = React.useState<ProfileData>(initialData);
   const [isSaving, setIsSaving] = React.useState(false);
@@ -55,11 +49,6 @@ export default function ProfilePageContent({ initialData }: ProfilePageContentPr
   const [lokasiRutin, setLokasiRutin] = React.useState(
     initialData.lokasiRutin || 'Gedung Kuliah & Lab Komputer FT Lt. 3'
   );
-
-  // Notification toggles
-  const [notifWa, setNotifWa] = React.useState(true);
-  const [notifEmail, setNotifEmail] = React.useState(true);
-  const [notifSurvey, setNotifSurvey] = React.useState(true);
 
   const handleSaveContact = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -108,9 +97,7 @@ export default function ProfilePageContent({ initialData }: ProfilePageContentPr
       <div className='flex flex-1 flex-col space-y-6 max-w-4xl mx-auto w-full pb-10'>
         {/* ─── HEADER HALAMAN ─── */}
         <div className='space-y-1 border-b border-border/60 pb-5'>
-          <h1 className='text-2xl font-bold tracking-tight text-foreground'>
-            Profil Pengguna
-          </h1>
+          <h1 className='text-2xl font-bold tracking-tight text-foreground'>Profil Pengguna</h1>
           <p className='text-sm text-muted-foreground'>
             Kelola data pribadi, informasi kontak penanganan fasilitas, dan keamanan akun Anda.
           </p>
@@ -127,9 +114,7 @@ export default function ProfilePageContent({ initialData }: ProfilePageContentPr
             {/* Nama & Afiliasi */}
             <div className='space-y-1'>
               <div className='flex items-center gap-2 flex-wrap'>
-                <h2 className='text-lg font-bold text-foreground'>
-                  {data.nama}
-                </h2>
+                <h2 className='text-lg font-bold text-foreground'>{data.nama}</h2>
                 <Badge variant='outline' className='text-xs font-medium'>
                   {data.role}
                 </Badge>
@@ -164,9 +149,9 @@ export default function ProfilePageContent({ initialData }: ProfilePageContentPr
           </div>
         </div>
 
-        {/* ─── TABS PENGATURAN FOKUS ─── */}
+        {/* ─── TABS PENGATURAN FOKUS (Profil & Keamanan, terpisah dari Notifikasi) ─── */}
         <Tabs defaultValue='profil' className='w-full space-y-6'>
-          <TabsList className='grid grid-cols-3 w-full max-w-md h-9'>
+          <TabsList className='grid grid-cols-2 w-full max-w-xs h-9'>
             <TabsTrigger value='profil' className='text-xs font-semibold gap-1.5'>
               <Icons.user className='size-3.5' />
               <span>Data Kontak</span>
@@ -174,10 +159,6 @@ export default function ProfilePageContent({ initialData }: ProfilePageContentPr
             <TabsTrigger value='keamanan' className='text-xs font-semibold gap-1.5'>
               <Icons.lock className='size-3.5' />
               <span>Keamanan</span>
-            </TabsTrigger>
-            <TabsTrigger value='notifikasi' className='text-xs font-semibold gap-1.5'>
-              <Icons.notification className='size-3.5' />
-              <span>Notifikasi</span>
             </TabsTrigger>
           </TabsList>
 
@@ -187,9 +168,7 @@ export default function ProfilePageContent({ initialData }: ProfilePageContentPr
               {/* Bagian 1: Data Akademik / Kepegawaian (Read-Only) */}
               <div className='rounded-xl border border-border/80 bg-card p-5 sm:p-6 shadow-2xs space-y-4'>
                 <div className='border-b border-border/60 pb-3'>
-                  <h3 className='text-sm font-bold text-foreground'>
-                    Data Identitas Institusi
-                  </h3>
+                  <h3 className='text-sm font-bold text-foreground'>Data Identitas Institusi</h3>
                   <p className='text-xs text-muted-foreground mt-0.5'>
                     Data resmi yang tersinkronisasi dari basis data universitas (SIAKAD / SIMPEG).
                   </p>
@@ -197,7 +176,10 @@ export default function ProfilePageContent({ initialData }: ProfilePageContentPr
 
                 <div className='grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs'>
                   <div className='space-y-1.5'>
-                    <Label htmlFor='profil-nama' className='text-xs font-semibold text-muted-foreground'>
+                    <Label
+                      htmlFor='profil-nama'
+                      className='text-xs font-semibold text-muted-foreground'
+                    >
                       Nama Lengkap
                     </Label>
                     <Input
@@ -209,7 +191,10 @@ export default function ProfilePageContent({ initialData }: ProfilePageContentPr
                   </div>
 
                   <div className='space-y-1.5'>
-                    <Label htmlFor='profil-nip' className='text-xs font-semibold text-muted-foreground'>
+                    <Label
+                      htmlFor='profil-nip'
+                      className='text-xs font-semibold text-muted-foreground'
+                    >
                       Nomor Induk (NIM / NIP)
                     </Label>
                     <Input
@@ -221,7 +206,10 @@ export default function ProfilePageContent({ initialData }: ProfilePageContentPr
                   </div>
 
                   <div className='space-y-1.5'>
-                    <Label htmlFor='profil-fakultas' className='text-xs font-semibold text-muted-foreground'>
+                    <Label
+                      htmlFor='profil-fakultas'
+                      className='text-xs font-semibold text-muted-foreground'
+                    >
                       Fakultas / Unit Kerja
                     </Label>
                     <Input
@@ -233,7 +221,10 @@ export default function ProfilePageContent({ initialData }: ProfilePageContentPr
                   </div>
 
                   <div className='space-y-1.5'>
-                    <Label htmlFor='profil-prodi' className='text-xs font-semibold text-muted-foreground'>
+                    <Label
+                      htmlFor='profil-prodi'
+                      className='text-xs font-semibold text-muted-foreground'
+                    >
                       Program Studi
                     </Label>
                     <Input
@@ -253,7 +244,8 @@ export default function ProfilePageContent({ initialData }: ProfilePageContentPr
                     Kontak Koordinasi &amp; Lokasi
                   </h3>
                   <p className='text-xs text-muted-foreground mt-0.5'>
-                    Saluran aktif yang digunakan tim teknisi BPU untuk konfirmasi penanganan sarpras di lokasi.
+                    Saluran aktif yang digunakan tim teknisi BPU untuk konfirmasi penanganan sarpras
+                    di lokasi.
                   </p>
                 </div>
 
@@ -332,9 +324,14 @@ export default function ProfilePageContent({ initialData }: ProfilePageContentPr
                 <div className='flex items-center justify-between py-2 border-b border-border/40'>
                   <div>
                     <p className='font-semibold text-foreground'>Status Koneksi SSO</p>
-                    <p className='text-[11px] text-muted-foreground'>Terhubung ke server otentikasi kampus.</p>
+                    <p className='text-[11px] text-muted-foreground'>
+                      Terhubung ke server otentikasi kampus.
+                    </p>
                   </div>
-                  <Badge variant='outline' className='text-[10px] text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/30'>
+                  <Badge
+                    variant='outline'
+                    className='text-[10px] text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/30'
+                  >
                     Terhubung
                   </Badge>
                 </div>
@@ -360,87 +357,14 @@ export default function ProfilePageContent({ initialData }: ProfilePageContentPr
                 <div className='flex items-center justify-between py-2'>
                   <div>
                     <p className='font-semibold text-foreground'>Sesi Aktif Saat Ini</p>
-                    <p className='text-[11px] text-muted-foreground'>Desktop Web Browser (Sesi Aktif)</p>
+                    <p className='text-[11px] text-muted-foreground'>
+                      Desktop Web Browser (Sesi Aktif)
+                    </p>
                   </div>
                   <Badge variant='outline' className='text-[10px]'>
                     Aktif
                   </Badge>
                 </div>
-              </div>
-            </div>
-          </TabsContent>
-
-          {/* ════ TAB 3: PREFERENSI NOTIFIKASI ════ */}
-          <TabsContent value='notifikasi' className='space-y-5 mt-0'>
-            <div className='rounded-xl border border-border/80 bg-card p-5 sm:p-6 shadow-2xs space-y-5'>
-              <div className='border-b border-border/60 pb-3'>
-                <h3 className='text-sm font-bold text-foreground'>
-                  Preferensi Pemberitahuan Tiket
-                </h3>
-                <p className='text-xs text-muted-foreground mt-0.5'>
-                  Pilih saluran untuk menerima pembaruan status pengerjaan fasilitas.
-                </p>
-              </div>
-
-              <div className='space-y-4 text-xs'>
-                <div className='flex items-center justify-between gap-4 py-2 border-b border-border/40'>
-                  <div className='space-y-0.5'>
-                    <Label htmlFor='toggle-wa' className='font-semibold text-foreground cursor-pointer'>
-                      Pemberitahuan WhatsApp
-                    </Label>
-                    <p className='text-[11px] text-muted-foreground'>
-                      Kirim pesan saat teknisi mulai menangani atau menyelesaikan laporan fasilitas.
-                    </p>
-                  </div>
-                  <Switch
-                    id='toggle-wa'
-                    checked={notifWa}
-                    onCheckedChange={setNotifWa}
-                  />
-                </div>
-
-                <div className='flex items-center justify-between gap-4 py-2 border-b border-border/40'>
-                  <div className='space-y-0.5'>
-                    <Label htmlFor='toggle-email' className='font-semibold text-foreground cursor-pointer'>
-                      Email Berita Acara
-                    </Label>
-                    <p className='text-[11px] text-muted-foreground'>
-                      Terima email ringkasan laporan dan dokumentasi selesai perbaikan.
-                    </p>
-                  </div>
-                  <Switch
-                    id='toggle-email'
-                    checked={notifEmail}
-                    onCheckedChange={setNotifEmail}
-                  />
-                </div>
-
-                <div className='flex items-center justify-between gap-4 py-2'>
-                  <div className='space-y-0.5'>
-                    <Label htmlFor='toggle-survey' className='font-semibold text-foreground cursor-pointer'>
-                      Pengingat Evaluasi Layanan
-                    </Label>
-                    <p className='text-[11px] text-muted-foreground'>
-                      Kirim pengingat untuk memberikan rating kepuasan setelah fasilitas diperbaiki.
-                    </p>
-                  </div>
-                  <Switch
-                    id='toggle-survey'
-                    checked={notifSurvey}
-                    onCheckedChange={setNotifSurvey}
-                  />
-                </div>
-              </div>
-
-              <div className='pt-2 border-t border-border/60 flex items-center justify-end'>
-                <Button
-                  size='sm'
-                  onClick={handleSavePreferences}
-                  className='text-xs font-semibold shadow-2xs'
-                >
-                  <Icons.check className='mr-1.5 size-3.5' />
-                  <span>Simpan Preferensi</span>
-                </Button>
               </div>
             </div>
           </TabsContent>

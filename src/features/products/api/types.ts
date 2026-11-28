@@ -29,5 +29,6 @@ export type ProductMutationPayload = {
   name: string;
   category: string;
   price: number;
+  prioritas?: 'Rendah' | 'Sedang' | 'Tinggi' | 'Darurat';
   description: string;
 };

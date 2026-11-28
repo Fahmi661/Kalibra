@@ -36,6 +36,7 @@ import {
 import { StatCounter } from '@/components/ui/animated-landing';
 import { Skiper39 } from '@/components/ui/skiper39';
 import { MOCK_LAPORAN, type LaporanItem } from '@/lib/mock/unj-fix';
+import { getSystemMetrics } from '@/lib/laporan-stats';
 import { APP_NAME, APP_TAGLINE } from '@/lib/brand';
 
 const alurCivitas = [
@@ -79,8 +80,7 @@ const alurLangkah = [
     peran: 'Pelapor',
     icon: 'login' as const,
     judul: 'Masuk ke Sistem',
-    deskripsi:
-      'Pelapor membuka formulir pelaporan menggunakan akun resmi civitas akademika UNJ.'
+    deskripsi: 'Pelapor membuka formulir pelaporan menggunakan akun resmi civitas akademika UNJ.'
   },
   {
     nomorFormatted: '02',
@@ -142,49 +142,93 @@ const alurLangkah = [
 
 const kampusList = [
   {
-    nama: 'Kampus A (Rawamangun)',
-    badge: 'Kampus Utama',
+    nama: 'Gedung Kuliah Utama FT',
+    badge: 'Kampus A Rawamangun',
     lokasi: 'Jl. Rawamangun Muka, Jakarta Timur',
-    unit: 'Rektorat, FIP, FBS, FMIPA, FIS, FT, FE, Perpustakaan Pusat, dan Masjid UNJ'
+    unit: 'Gedung Dewi Sartika, Gedung Bung Hatta, dan Gedung Ki Hajar Dewantara (Ruang Kuliah & Aula FT UNJ)'
   },
   {
-    nama: 'Kampus B (Pemuda)',
-    badge: 'Pusat Keolahragaan',
-    lokasi: 'Jl. Pemuda No. 10, Rawamangun',
-    unit: 'Fakultas Ilmu Keolahragaan (FIK), Stadion Atletik, Kolam Renang, dan GOR UNJ'
+    nama: 'Laboratorium & Bengkel FT',
+    badge: 'Kampus A Rawamangun',
+    lokasi: 'Kawasan Fakultas Teknik, Kampus A UNJ',
+    unit: 'Gedung L (Lab & Bengkel FT), Lab Komputer & Jaringan, Lab Elektronika, dan Workshop Praktikum'
   },
   {
-    nama: 'Kampus D dan E (Halimun)',
-    badge: 'Pascasarjana & Riset',
-    lokasi: 'Jl. Halimun Raya No. 2, Jakarta Selatan',
-    unit: 'Gedung Program Pascasarjana dan Pusat Kajian Pembelajaran'
+    nama: 'Fasilitas Penunjang Kampus A',
+    badge: 'Kampus A Rawamangun',
+    lokasi: 'Lingkungan Terpadu Kampus A UNJ',
+    unit: 'Gedung RA Kartini, Gedung Sertifikasi Guru, Gedung Rektorat, Perpustakaan Pusat, dan Masjid Nurul Irfan'
   }
 ];
 
 const faqList = [
   {
     pertanyaan: 'Bagaimana cara melapor kerusakan fasilitas kampus?',
-    jawaban: 'Masuk ke menu Buat Laporan Kerusakan, tentukan lokasi gedung dan ruangan perkuliahan, pilih kategori fasilitas yang rusak, serta sertakan foto bukti kendala.'
+    jawaban:
+      'Masuk ke menu Buat Laporan Kerusakan, tentukan lokasi gedung dan ruangan perkuliahan, pilih kategori fasilitas yang rusak, serta sertakan foto bukti kendala.'
   },
   {
     pertanyaan: 'Berapa lama estimasi waktu penanganan oleh teknisi?',
-    jawaban: 'Validasi laporan dilakukan dalam waktu maksimal 2 jam kerja. Perbaikan teknisi di lokasi diselesaikan rata-rata dalam 1 hingga 2 hari kerja sesuai tingkat urgensi.'
+    jawaban:
+      'Validasi laporan dilakukan dalam waktu maksimal 2 jam kerja. Perbaikan teknisi di lokasi diselesaikan rata-rata dalam 1 hingga 2 hari kerja sesuai tingkat urgensi.'
   },
   {
     pertanyaan: 'Apakah status laporan bisa dilacak tanpa login?',
-    jawaban: 'Bisa. Gunakan bilah pencarian tiket di area hero landing page dengan memasukkan nomor ID tiket pelaporan (contoh: LAP-2026-001).'
+    jawaban:
+      'Bisa. Gunakan bilah pencarian tiket di area hero landing page dengan memasukkan nomor ID tiket pelaporan (contoh: LAP-2026-001).'
   },
   {
     pertanyaan: 'Siapa yang menangani perbaikan sarana di lapangan?',
-    jawaban: 'Setiap perbaikan ditangani langsung oleh regu teknisi resmi Biro Pengelolaan Umum (BPU) UNJ sesuai bidang spesialisasi (HVAC/AC, Kelistrikan, Audio Visual, Sanitasi, atau Perkayuan/Sipil).'
+    jawaban:
+      'Setiap perbaikan ditangani langsung oleh regu teknisi resmi Biro Pengelolaan Umum (BPU) UNJ sesuai bidang spesialisasi (HVAC/AC, Kelistrikan, Audio Visual, Sanitasi, atau Perkayuan/Sipil).'
   },
   {
     pertanyaan: 'Kapan jam operasional layanan sekretariat BPU Sarpras?',
-    jawaban: 'Layanan administrasi dan sekretariat BPU beroperasi setiap hari kerja Senin sampai Jumat pukul 07.30 - 16.30 WIB di Gedung Dewi Sartika Lantai 1, Kampus A Rawamangun.'
+    jawaban:
+      'Layanan administrasi dan sekretariat BPU beroperasi setiap hari kerja Senin sampai Jumat pukul 07.30 - 16.30 WIB di Gedung Dewi Sartika Lantai 1, Kampus A Rawamangun.'
   }
 ];
 
 export default function HomePage() {
+  const initialMetrics = React.useMemo(() => getSystemMetrics(), []);
+
+  // Live metrics synced with PostgreSQL (/api/public/stats) + consistent deterministic stats
+  const [liveStats, setLiveStats] = React.useState({
+    selesaiCount: initialMetrics.selesaiCount,
+    totalLaporan: initialMetrics.totalLaporan,
+    selesaiPercentage: initialMetrics.selesaiPercentage,
+    slaResponJam: initialMetrics.slaResponJam,
+    averageRating: initialMetrics.satisfaction.averageRating,
+    totalReviews: initialMetrics.satisfaction.totalReviews,
+    activeTeknisiCount: 0,
+    activeUsersCount: 0
+  });
+
+  React.useEffect(() => {
+    let active = true;
+    fetch('/api/public/stats')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json) => {
+        if (active && json?.status === 'success' && json.data) {
+          setLiveStats((prev) => ({
+            ...prev,
+            selesaiCount: json.data.selesaiCount ?? prev.selesaiCount,
+            totalLaporan: json.data.totalLaporan ?? prev.totalLaporan,
+            selesaiPercentage: json.data.selesaiPercentage ?? prev.selesaiPercentage,
+            slaResponJam: json.data.slaResponJam ?? prev.slaResponJam,
+            averageRating: json.data.averageRating ?? prev.averageRating,
+            totalReviews: json.data.totalReviews ?? prev.totalReviews,
+            activeTeknisiCount: json.data.activeTeknisiCount ?? prev.activeTeknisiCount,
+            activeUsersCount: json.data.activeUsersCount ?? prev.activeUsersCount
+          }));
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
   // Quick Ticket Tracker State
   const [ticketQuery, setTicketQuery] = React.useState('');
   const [searchedTicket, setSearchedTicket] = React.useState<LaporanItem | null>(null);
@@ -231,7 +275,8 @@ export default function HomePage() {
               href: '/login',
               variant: 'default',
               icon: <Icons.add className='mr-1 size-3.5 sm:size-4 stroke-[2.5]' />,
-              className: 'h-9 sm:h-11 px-3 sm:px-5 rounded-full font-semibold text-xs sm:text-sm shrink-0 shadow-xs'
+              className:
+                'h-9 sm:h-11 px-3 sm:px-5 rounded-full font-semibold text-xs sm:text-sm shrink-0 shadow-xs'
             },
             {
               custom: (
@@ -290,15 +335,14 @@ export default function HomePage() {
               )
             }
           ]}
-          images={[
-            '/fasilitas/foto-4.png',
-            '/fasilitas/foto-1.jpg',
-            '/fasilitas/foto-2.png'
-          ]}
+          images={['/fasilitas/foto-4.png', '/fasilitas/foto-1.jpg', '/fasilitas/foto-2.png']}
         />
 
         {/* 2. ELEVATED CONTROL STRIP (Live Kinerja & Pelacakan Tiket Cepat) */}
-        <section id='lacak-tiket' className='container mx-auto max-w-6xl px-4 sm:px-6 -mt-4 sm:-mt-6 mb-16 sm:mb-20 relative z-20 scroll-mt-24'>
+        <section
+          id='lacak-tiket'
+          className='container mx-auto max-w-6xl px-4 sm:px-6 -mt-4 sm:-mt-6 mb-16 sm:mb-20 relative z-20 scroll-mt-24'
+        >
           <ScrollReveal>
             <div className='rounded-3xl border border-border/80 bg-card/85 backdrop-blur-xl p-5 sm:p-7 shadow-xs grid grid-cols-1 lg:grid-cols-12 gap-6 items-center'>
               {/* Left Column: 3 Precision Metric Columns (3-Col Grid on Both Mobile & Desktop, Fits 100% in One View Without Swiping) */}
@@ -311,14 +355,15 @@ export default function HomePage() {
                   </span>
                   <div>
                     <StatCounter
-                      target={1248}
-                      suffix='+'
-                      duration={1800}
+                      target={liveStats.selesaiCount}
+                      duration={1400}
                       className='text-base sm:text-2xl md:text-3xl font-extrabold tracking-tight text-foreground block'
                     />
                     <p className='text-[10px] sm:text-xs text-muted-foreground truncate'>
-                      <span className='sm:hidden'>95% Beres</span>
-                      <span className='hidden sm:inline'>95% penyelesaian</span>
+                      <span className='sm:hidden'>{liveStats.selesaiPercentage}% Beres</span>
+                      <span className='hidden sm:inline'>
+                        {liveStats.selesaiPercentage}% dari {liveStats.totalLaporan} laporan
+                      </span>
                     </p>
                   </div>
                 </div>
@@ -333,7 +378,7 @@ export default function HomePage() {
                     <div className='flex items-baseline justify-center sm:justify-start gap-0.5 text-base sm:text-2xl md:text-3xl font-extrabold tracking-tight text-foreground'>
                       <span className='text-xs font-semibold text-muted-foreground/70'>&le;</span>
                       <StatCounter
-                        target={2}
+                        target={liveStats.slaResponJam}
                         suffix=' Jam'
                         duration={1200}
                         className='inline-block'
@@ -354,15 +399,15 @@ export default function HomePage() {
                   </span>
                   <div>
                     <StatCounter
-                      target={4.8}
+                      target={liveStats.averageRating}
                       decimals={1}
                       suffix=' / 5.0'
-                      duration={1600}
+                      duration={1500}
                       className='text-base sm:text-2xl md:text-3xl font-extrabold tracking-tight text-foreground block'
                     />
                     <p className='text-[10px] sm:text-xs text-muted-foreground truncate'>
-                      <span className='sm:hidden'>942 Ulasan</span>
-                      <span className='hidden sm:inline'>Dari 942 ulasan</span>
+                      <span className='sm:hidden'>{liveStats.totalReviews} Ulasan</span>
+                      <span className='hidden sm:inline'>Dari {liveStats.totalReviews} ulasan</span>
                     </p>
                   </div>
                 </div>
@@ -409,7 +454,9 @@ export default function HomePage() {
 
                 {/* Quick Test Chips */}
                 <div className='flex items-center gap-1.5 flex-wrap text-xs text-muted-foreground pl-1'>
-                  <span className='text-[11px] font-medium text-muted-foreground'>Uji coba tiket:</span>
+                  <span className='text-[11px] font-medium text-muted-foreground'>
+                    Uji coba tiket:
+                  </span>
                   {['LAP-2026-001', 'LAP-2026-002', 'LAP-2026-003'].map((id) => (
                     <button
                       key={id}
@@ -438,7 +485,8 @@ export default function HomePage() {
                   Lacak Status Tiket Pemeliharaan
                 </DialogTitle>
                 <DialogDescription className='text-xs text-muted-foreground'>
-                  Masukkan nomor ID tiket laporan untuk memantau status perbaikan oleh teknisi BPU UNJ.
+                  Masukkan nomor ID tiket laporan untuk memantau status perbaikan oleh teknisi BPU
+                  UNJ.
                 </DialogDescription>
               </DialogHeader>
 
@@ -462,7 +510,7 @@ export default function HomePage() {
                   />
                 </div>
                 <Button type='submit' size='sm' className='h-10 px-5 rounded-full font-medium'>
-                  Cek Status
+                  Cari Tiket
                 </Button>
               </form>
 
@@ -498,8 +546,10 @@ export default function HomePage() {
                           variant='outline'
                           className={cn(
                             'text-xs font-medium rounded-full',
-                            searchedTicket.status === 'Selesai' && 'bg-primary/15 text-primary border-primary/30',
-                            searchedTicket.status === 'Diproses' && 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30',
+                            searchedTicket.status === 'Selesai' &&
+                              'bg-primary/15 text-primary border-primary/30',
+                            searchedTicket.status === 'Diproses' &&
+                              'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30',
                             searchedTicket.status === 'Menunggu' && 'bg-muted text-muted-foreground'
                           )}
                         >
@@ -510,7 +560,8 @@ export default function HomePage() {
                             variant='outline'
                             className={cn(
                               'text-[11px] font-normal rounded-full',
-                              (searchedTicket.prioritas === 'Tinggi' || searchedTicket.prioritas === 'Darurat') &&
+                              (searchedTicket.prioritas === 'Tinggi' ||
+                                searchedTicket.prioritas === 'Darurat') &&
                                 'bg-destructive/10 text-destructive border-destructive/20'
                             )}
                           >
@@ -539,10 +590,16 @@ export default function HomePage() {
                         { label: 'Terverifikasi', active: true, done: true },
                         {
                           label: 'Dikerjakan',
-                          active: searchedTicket.status === 'Diproses' || searchedTicket.status === 'Selesai',
+                          active:
+                            searchedTicket.status === 'Diproses' ||
+                            searchedTicket.status === 'Selesai',
                           done: searchedTicket.status === 'Selesai'
                         },
-                        { label: 'Selesai', active: searchedTicket.status === 'Selesai', done: searchedTicket.status === 'Selesai' }
+                        {
+                          label: 'Selesai',
+                          active: searchedTicket.status === 'Selesai',
+                          done: searchedTicket.status === 'Selesai'
+                        }
                       ].map((step, idx) => (
                         <div key={idx} className='flex flex-col items-center gap-1'>
                           <div
@@ -577,7 +634,9 @@ export default function HomePage() {
                     </div>
                     <div className='p-3 rounded-xl border bg-card space-y-0.5'>
                       <span className='text-[11px] text-muted-foreground'>Teknisi Bertugas</span>
-                      <p className='font-semibold text-foreground'>{searchedTicket.teknisiNama || 'Regu Teknisi BPU'}</p>
+                      <p className='font-semibold text-foreground'>
+                        {searchedTicket.teknisiNama || 'Regu Teknisi BPU'}
+                      </p>
                     </div>
                     <div className='p-3 rounded-xl border bg-card space-y-0.5'>
                       <span className='text-[11px] text-muted-foreground'>Pelapor</span>
@@ -591,7 +650,9 @@ export default function HomePage() {
                         <Icons.tools className='size-3.5' />
                         Catatan Terkini Teknisi:
                       </span>
-                      <p className='text-foreground leading-relaxed'>{searchedTicket.catatanTeknisi}</p>
+                      <p className='text-foreground leading-relaxed'>
+                        {searchedTicket.catatanTeknisi}
+                      </p>
                     </div>
                   )}
                 </div>
@@ -604,13 +665,16 @@ export default function HomePage() {
                     Tiket Tidak Ditemukan
                   </span>
                   <p className='text-muted-foreground'>
-                    Nomor tiket &quot;{searchError}&quot; belum terdaftar. Pastikan format sesuai (contoh: LAP-2026-001).
+                    Nomor tiket &quot;{searchError}&quot; belum terdaftar. Pastikan format sesuai
+                    (contoh: LAP-2026-001).
                   </p>
                 </div>
               )}
 
               <DialogFooter className='gap-2 sm:gap-0 pt-2 border-t'>
-                <DialogClose render={<Button variant='outline' size='sm' className='rounded-full' />}>
+                <DialogClose
+                  render={<Button variant='outline' size='sm' className='rounded-full' />}
+                >
                   Tutup
                 </DialogClose>
                 <Button
@@ -627,9 +691,15 @@ export default function HomePage() {
         </Dialog>
 
         {/* 3. ALUR PENANGANAN SARPRAS (SOP Layanan BPU UNJ) */}
-        <section id='alur' className='relative overflow-hidden border-t bg-muted/20 py-16 md:py-24 scroll-mt-20'>
+        <section
+          id='alur'
+          className='relative overflow-hidden border-t bg-muted/20 py-16 md:py-24 scroll-mt-20'
+        >
           {/* Subtle Ambient Parallax Glows */}
-          <ScrollParallax speed={35} className='pointer-events-none absolute inset-0 overflow-hidden'>
+          <ScrollParallax
+            speed={35}
+            className='pointer-events-none absolute inset-0 overflow-hidden'
+          >
             <div className='absolute -left-40 top-1/4 size-80 rounded-full bg-primary/5 blur-3xl' />
             <div className='absolute -right-40 bottom-10 size-80 rounded-full bg-primary/5 blur-3xl' />
           </ScrollParallax>
@@ -644,12 +714,17 @@ export default function HomePage() {
                 Alur Penanganan Laporan Fasilitas
               </h2>
               <p className='text-muted-foreground text-sm sm:text-base leading-relaxed'>
-                Empat tahapan terstruktur dari pelaporan awal civitas hingga sarana diuji dan berfungsi normal kembali.
+                Empat tahapan terstruktur dari pelaporan awal civitas hingga sarana diuji dan
+                berfungsi normal kembali.
               </p>
             </ScrollReveal>
 
             {/* 4-Step Civitas Workflow Cards (Scroll Cascading Stagger) */}
-            <ScrollStagger stagger={0.08} delay={0.05} className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6'>
+            <ScrollStagger
+              stagger={0.08}
+              delay={0.05}
+              className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6'
+            >
               {alurCivitas.map((step) => {
                 const IconComponent = Icons[step.icon];
                 return (
@@ -687,7 +762,10 @@ export default function HomePage() {
             {/* Expandable SOP Detail: 8 Langkah Penanganan Internal BPU */}
             <ScrollReveal delay={0.15} distance={18}>
               <Accordion className='w-full'>
-                <AccordionItem value='sop-detail' className='border border-border/80 rounded-[28px] bg-card px-5 sm:px-7 shadow-2xs'>
+                <AccordionItem
+                  value='sop-detail'
+                  className='border border-border/80 rounded-[28px] bg-card px-5 sm:px-7 shadow-2xs'
+                >
                   <AccordionTrigger className='text-sm sm:text-base font-semibold text-foreground py-5 hover:no-underline'>
                     <div className='flex items-center gap-3 text-left'>
                       <div className='size-8 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0'>
@@ -698,11 +776,16 @@ export default function HomePage() {
                   </AccordionTrigger>
                   <AccordionContent className='pb-6 pt-2 space-y-6'>
                     <p className='text-xs sm:text-sm text-muted-foreground leading-relaxed max-w-3xl'>
-                      Biro Pengelolaan Umum (BPU) UNJ menerapkan standard operating procedure 8 tahapan terpadu lintas-peran demi menjamin transparansi, ketepatan penugasan teknisi, dan akuntabilitas pemeliharaan sarana kampus.
+                      Biro Pengelolaan Umum (BPU) UNJ menerapkan standard operating procedure 8
+                      tahapan terpadu lintas-peran demi menjamin transparansi, ketepatan penugasan
+                      teknisi, dan akuntabilitas pemeliharaan sarana kampus.
                     </p>
 
                     {/* Timeline 8 Langkah */}
-                    <ScrollStagger stagger={0.04} className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2'>
+                    <ScrollStagger
+                      stagger={0.04}
+                      className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2'
+                    >
                       {alurLangkah.map((item) => {
                         const IconComponent = Icons[item.icon];
                         return (
@@ -745,10 +828,12 @@ export default function HomePage() {
                 Distribusi Layanan Terpadu
               </div>
               <h2 className='text-2xl sm:text-3xl font-bold tracking-tight text-foreground'>
-                Wilayah Operasional Kampus UNJ
+                Wilayah Operasional Kampus A &amp; FT UNJ
               </h2>
               <p className='text-muted-foreground text-sm sm:text-base leading-relaxed'>
-                Regu teknisi BPU disiagakan secara terdistribusi di tiga klaster kampus utama untuk menjamin respon cepat di setiap lokasi perkuliahan.
+                Regu teknisi BPU disiagakan terpusat di lingkungan Kampus A Rawamangun dan Fakultas
+                Teknik UNJ untuk menjamin respon cepat di setiap ruang kuliah, laboratorium, dan
+                bengkel praktikum.
               </p>
             </ScrollReveal>
 
@@ -808,7 +893,8 @@ export default function HomePage() {
                     Pertanyaan Seputar Layanan Sarpras
                   </h2>
                   <p className='text-muted-foreground text-sm sm:text-base leading-relaxed'>
-                    Jawaban atas hal-hal yang sering ditanyakan civitas akademika terkait tata cara pelaporan dan SOP teknisi BPU.
+                    Jawaban atas hal-hal yang sering ditanyakan civitas akademika terkait tata cara
+                    pelaporan dan SOP teknisi BPU.
                   </p>
                 </ScrollReveal>
 
@@ -843,7 +929,8 @@ export default function HomePage() {
                     Kontak Biro Pengelolaan Umum
                   </h3>
                   <p className='text-muted-foreground text-xs sm:text-sm leading-relaxed'>
-                    Hubungi tim sekretariat BPU jika membutuhkan klarifikasi kendala sarana prasarana yang bersifat darurat.
+                    Hubungi tim sekretariat BPU jika membutuhkan klarifikasi kendala sarana
+                    prasarana yang bersifat darurat.
                   </p>
                 </ScrollReveal>
 
@@ -857,8 +944,12 @@ export default function HomePage() {
                             <Icons.phone className='size-4' />
                           </div>
                           <div>
-                            <span className='text-[11px] text-muted-foreground block font-medium'>Telepon Hotline BPU</span>
-                            <span className='font-bold text-sm text-foreground'>(021) 489-4221</span>
+                            <span className='text-[11px] text-muted-foreground block font-medium'>
+                              Telepon Hotline BPU
+                            </span>
+                            <span className='font-bold text-sm text-foreground'>
+                              (021) 489-4221
+                            </span>
                           </div>
                         </div>
                         <span className='text-[11px] font-medium text-muted-foreground'>
@@ -876,7 +967,9 @@ export default function HomePage() {
                             <Icons.chat className='size-4' />
                           </div>
                           <div>
-                            <span className='text-[11px] text-muted-foreground block font-medium'>WhatsApp Layanan BPU</span>
+                            <span className='text-[11px] text-muted-foreground block font-medium'>
+                              WhatsApp Layanan BPU
+                            </span>
                             <span className='font-bold text-sm text-foreground'>0812-9000-UNJ</span>
                           </div>
                         </div>
@@ -895,8 +988,12 @@ export default function HomePage() {
                             <Icons.building className='size-4' />
                           </div>
                           <div>
-                            <span className='text-[11px] text-muted-foreground block font-medium'>Sekretariat BPU Sarpras</span>
-                            <span className='font-semibold text-xs sm:text-sm text-foreground'>Gedung Dewi Sartika Lantai 1, Kampus A Rawamangun</span>
+                            <span className='text-[11px] text-muted-foreground block font-medium'>
+                              Sekretariat BPU Sarpras
+                            </span>
+                            <span className='font-semibold text-xs sm:text-sm text-foreground'>
+                              Gedung Dewi Sartika Lantai 1, Kampus A Rawamangun
+                            </span>
                           </div>
                         </div>
                         <p className='text-xs text-muted-foreground pl-13'>
@@ -917,190 +1014,199 @@ export default function HomePage() {
         <ScrollReveal distance={20} duration={0.65}>
           <div className='container mx-auto max-w-6xl px-4 sm:px-6 pt-12 sm:pt-16 lg:pt-20 pb-6 sm:pb-8'>
             <div className='grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-8'>
-            {/* Brand & Socials Column */}
-            <div className='space-y-4 lg:col-span-5 text-left'>
-              <div className='flex items-center gap-2.5'>
-                <Icons.logo className='size-7 shrink-0' />
-                <span className='font-bold text-lg tracking-tight text-foreground leading-none'>
-                  {APP_NAME}
-                </span>
+              {/* Brand & Socials Column */}
+              <div className='space-y-4 lg:col-span-5 text-left'>
+                <div className='flex items-center gap-2.5'>
+                  <Icons.logo className='size-7 shrink-0' />
+                  <span className='font-bold text-lg tracking-tight text-foreground leading-none'>
+                    {APP_NAME}
+                  </span>
+                </div>
+                <p className='text-sm text-muted-foreground max-w-sm leading-relaxed'>
+                  Sistem pelaporan dan pemeliharaan fasilitas terpadu di lingkungan Universitas
+                  Negeri Jakarta di bawah koordinasi Biro Pengelolaan Umum.
+                </p>
+                {/* Social Media Links */}
+                <div className='flex items-center gap-2 pt-2 text-muted-foreground'>
+                  <a
+                    href='https://www.instagram.com/unj_official/'
+                    target='_blank'
+                    rel='noopener noreferrer'
+                    aria-label='Instagram Resmi UNJ'
+                    className='flex size-8 items-center justify-center rounded-full border border-border/60 hover:border-primary/50 hover:text-primary hover:bg-muted/40 transition-colors'
+                  >
+                    <Icons.instagram className='size-4' />
+                  </a>
+                  <a
+                    href='https://www.facebook.com/kampusUNJ'
+                    target='_blank'
+                    rel='noopener noreferrer'
+                    aria-label='Facebook Resmi UNJ'
+                    className='flex size-8 items-center justify-center rounded-full border border-border/60 hover:border-primary/50 hover:text-primary hover:bg-muted/40 transition-colors'
+                  >
+                    <Icons.facebook className='size-4' />
+                  </a>
+                  <a
+                    href='https://x.com/UNJ_Official'
+                    target='_blank'
+                    rel='noopener noreferrer'
+                    aria-label='Twitter / X Resmi UNJ'
+                    className='flex size-8 items-center justify-center rounded-full border border-border/60 hover:border-primary/50 hover:text-primary hover:bg-muted/40 transition-colors'
+                  >
+                    <Icons.twitter className='size-4' />
+                  </a>
+                  <a
+                    href='https://www.linkedin.com/school/state-university-of-jakarta/'
+                    target='_blank'
+                    rel='noopener noreferrer'
+                    aria-label='LinkedIn Resmi UNJ'
+                    className='flex size-8 items-center justify-center rounded-full border border-border/60 hover:border-primary/50 hover:text-primary hover:bg-muted/40 transition-colors'
+                  >
+                    <Icons.linkedin className='size-4' />
+                  </a>
+                  <a
+                    href='https://unj.ac.id/'
+                    target='_blank'
+                    rel='noopener noreferrer'
+                    aria-label='Website Resmi UNJ'
+                    className='flex size-8 items-center justify-center rounded-full border border-border/60 hover:border-primary/50 hover:text-primary hover:bg-muted/40 transition-colors'
+                  >
+                    <Icons.globe className='size-4' />
+                  </a>
+                </div>
               </div>
-              <p className='text-sm text-muted-foreground max-w-sm leading-relaxed'>
-                Sistem pelaporan dan pemeliharaan fasilitas terpadu di lingkungan Universitas Negeri Jakarta di bawah koordinasi Biro Pengelolaan Umum.
-              </p>
-              {/* Social Media Links */}
-              <div className='flex items-center gap-2 pt-2 text-muted-foreground'>
-                <a
-                  href='https://www.instagram.com/unj_official/'
-                  target='_blank'
-                  rel='noopener noreferrer'
-                  aria-label='Instagram Resmi UNJ'
-                  className='flex size-8 items-center justify-center rounded-full border border-border/60 hover:border-primary/50 hover:text-primary hover:bg-muted/40 transition-colors'
-                >
-                  <Icons.instagram className='size-4' />
-                </a>
-                <a
-                  href='https://www.facebook.com/kampusUNJ'
-                  target='_blank'
-                  rel='noopener noreferrer'
-                  aria-label='Facebook Resmi UNJ'
-                  className='flex size-8 items-center justify-center rounded-full border border-border/60 hover:border-primary/50 hover:text-primary hover:bg-muted/40 transition-colors'
-                >
-                  <Icons.facebook className='size-4' />
-                </a>
-                <a
-                  href='https://x.com/UNJ_Official'
-                  target='_blank'
-                  rel='noopener noreferrer'
-                  aria-label='Twitter / X Resmi UNJ'
-                  className='flex size-8 items-center justify-center rounded-full border border-border/60 hover:border-primary/50 hover:text-primary hover:bg-muted/40 transition-colors'
-                >
-                  <Icons.twitter className='size-4' />
-                </a>
-                <a
-                  href='https://www.linkedin.com/school/state-university-of-jakarta/'
-                  target='_blank'
-                  rel='noopener noreferrer'
-                  aria-label='LinkedIn Resmi UNJ'
-                  className='flex size-8 items-center justify-center rounded-full border border-border/60 hover:border-primary/50 hover:text-primary hover:bg-muted/40 transition-colors'
-                >
-                  <Icons.linkedin className='size-4' />
-                </a>
-                <a
-                  href='https://unj.ac.id/'
-                  target='_blank'
-                  rel='noopener noreferrer'
-                  aria-label='Website Resmi UNJ'
-                  className='flex size-8 items-center justify-center rounded-full border border-border/60 hover:border-primary/50 hover:text-primary hover:bg-muted/40 transition-colors'
-                >
-                  <Icons.globe className='size-4' />
-                </a>
+
+              {/* Navigation Columns (3 link groups) */}
+              <div className='grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7 text-left text-sm'>
+                {/* Col 1: Layanan Sarpras */}
+                <div className='space-y-3'>
+                  <h4 className='font-semibold text-foreground text-sm tracking-tight'>
+                    Layanan Sarpras
+                  </h4>
+                  <ul className='space-y-2.5 text-xs sm:text-sm text-muted-foreground'>
+                    <li>
+                      <button
+                        type='button'
+                        onClick={() => setTrackerOpen(true)}
+                        className='hover:text-foreground transition-colors cursor-pointer text-left'
+                      >
+                        Lacak Status Tiket
+                      </button>
+                    </li>
+                    <li>
+                      <Link href='/login' className='hover:text-foreground transition-colors'>
+                        Buat Laporan Baru
+                      </Link>
+                    </li>
+                    <li>
+                      <a href='#alur' className='hover:text-foreground transition-colors'>
+                        Alur SOP Penanganan
+                      </a>
+                    </li>
+                    <li>
+                      <Link href='/login' className='hover:text-foreground transition-colors'>
+                        Portal Petugas BPU
+                      </Link>
+                    </li>
+                  </ul>
+                </div>
+
+                {/* Col 2: Wilayah Kampus */}
+                <div className='space-y-3'>
+                  <h4 className='font-semibold text-foreground text-sm tracking-tight'>
+                    Wilayah Kampus A FT UNJ
+                  </h4>
+                  <ul className='space-y-2.5 text-xs sm:text-sm text-muted-foreground'>
+                    <li>
+                      <a href='#kampus' className='hover:text-foreground transition-colors'>
+                        Kampus A Rawamangun
+                      </a>
+                    </li>
+                    <li>
+                      <a href='#kampus' className='hover:text-foreground transition-colors'>
+                        Gedung Dewi Sartika (FT)
+                      </a>
+                    </li>
+                    <li>
+                      <a href='#kampus' className='hover:text-foreground transition-colors'>
+                        Gedung L (Lab &amp; Bengkel FT)
+                      </a>
+                    </li>
+                    <li>
+                      <a href='#kampus' className='hover:text-foreground transition-colors'>
+                        Gedung Rektorat UNJ
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+
+                {/* Col 3: Pusat Bantuan */}
+                <div className='space-y-3 col-span-2 sm:col-span-1'>
+                  <h4 className='font-semibold text-foreground text-sm tracking-tight'>
+                    Pusat Bantuan
+                  </h4>
+                  <ul className='space-y-2.5 text-xs sm:text-sm text-muted-foreground'>
+                    <li>
+                      <a href='#kontak' className='hover:text-foreground transition-colors'>
+                        Tanya Jawab (FAQ)
+                      </a>
+                    </li>
+                    <li>
+                      <a href='tel:0214894221' className='hover:text-foreground transition-colors'>
+                        Hotline: (021) 489-4221
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href='https://wa.me/628129000865'
+                        target='_blank'
+                        rel='noreferrer'
+                        className='hover:text-foreground transition-colors'
+                      >
+                        WhatsApp Siaga BPU
+                      </a>
+                    </li>
+                    <li>
+                      <a href='#kontak' className='hover:text-foreground transition-colors'>
+                        Gd. Dewi Sartika Lt. 1
+                      </a>
+                    </li>
+                  </ul>
+                </div>
               </div>
             </div>
 
-            {/* Navigation Columns (3 link groups) */}
-            <div className='grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7 text-left text-sm'>
-              {/* Col 1: Layanan Sarpras */}
-              <div className='space-y-3'>
-                <h4 className='font-semibold text-foreground text-sm tracking-tight'>
-                  Layanan Sarpras
-                </h4>
-                <ul className='space-y-2.5 text-xs sm:text-sm text-muted-foreground'>
-                  <li>
-                    <button
-                      type='button'
-                      onClick={() => setTrackerOpen(true)}
-                      className='hover:text-foreground transition-colors cursor-pointer text-left'
-                    >
-                      Lacak Status Tiket
-                    </button>
-                  </li>
-                  <li>
-                    <Link href='/login' className='hover:text-foreground transition-colors'>
-                      Buat Laporan Baru
-                    </Link>
-                  </li>
-                  <li>
-                    <a href='#alur' className='hover:text-foreground transition-colors'>
-                      Alur SOP Penanganan
-                    </a>
-                  </li>
-                  <li>
-                    <Link href='/login' className='hover:text-foreground transition-colors'>
-                      Portal Petugas BPU
-                    </Link>
-                  </li>
-                </ul>
+            {/* Bottom Bar: Copyright & Legal */}
+            <div className='mt-12 sm:mt-16 pt-8 border-t border-border/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground text-center sm:text-left'>
+              <div>
+                &copy; 2026 {APP_NAME} &bull; {APP_TAGLINE}. All rights reserved.
               </div>
-
-              {/* Col 2: Wilayah Kampus */}
-              <div className='space-y-3'>
-                <h4 className='font-semibold text-foreground text-sm tracking-tight'>
-                  Wilayah Kampus
-                </h4>
-                <ul className='space-y-2.5 text-xs sm:text-sm text-muted-foreground'>
-                  <li>
-                    <a href='#kampus' className='hover:text-foreground transition-colors'>
-                      Kampus A Rawamangun
-                    </a>
-                  </li>
-                  <li>
-                    <a href='#kampus' className='hover:text-foreground transition-colors'>
-                      Kampus B Pemuda
-                    </a>
-                  </li>
-                  <li>
-                    <a href='#kampus' className='hover:text-foreground transition-colors'>
-                      Kampus D & E Halimun
-                    </a>
-                  </li>
-                  <li>
-                    <a href='#kampus' className='hover:text-foreground transition-colors'>
-                      Gedung Rektorat UNJ
-                    </a>
-                  </li>
-                </ul>
-              </div>
-
-              {/* Col 3: Pusat Bantuan */}
-              <div className='space-y-3 col-span-2 sm:col-span-1'>
-                <h4 className='font-semibold text-foreground text-sm tracking-tight'>
-                  Pusat Bantuan
-                </h4>
-                <ul className='space-y-2.5 text-xs sm:text-sm text-muted-foreground'>
-                  <li>
-                    <a href='#kontak' className='hover:text-foreground transition-colors'>
-                      Tanya Jawab (FAQ)
-                    </a>
-                  </li>
-                  <li>
-                    <a href='tel:0214894221' className='hover:text-foreground transition-colors'>
-                      Hotline: (021) 489-4221
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href='https://wa.me/628129000865'
-                      target='_blank'
-                      rel='noreferrer'
-                      className='hover:text-foreground transition-colors'
-                    >
-                      WhatsApp Siaga BPU
-                    </a>
-                  </li>
-                  <li>
-                    <a href='#kontak' className='hover:text-foreground transition-colors'>
-                      Gd. Dewi Sartika Lt. 1
-                    </a>
-                  </li>
-                </ul>
+              <div className='flex items-center gap-6'>
+                <button
+                  type='button'
+                  onClick={() =>
+                    alert(
+                      `Syarat dan Ketentuan: Layanan ${APP_NAME} diperuntukkan bagi seluruh civitas akademika Universitas Negeri Jakarta untuk keperluan pemeliharaan sarana prasarana.`
+                    )
+                  }
+                  className='hover:text-foreground transition-colors cursor-pointer'
+                >
+                  Terms and Conditions
+                </button>
+                <button
+                  type='button'
+                  onClick={() =>
+                    alert(
+                      'Kebijakan Privasi: Data pelaporan dan informasi civitas terjamin kerahasiaannya dan hanya dipergunakan untuk keperluan operasional teknisi BPU.'
+                    )
+                  }
+                  className='hover:text-foreground transition-colors cursor-pointer'
+                >
+                  Privacy Policy
+                </button>
               </div>
             </div>
           </div>
-
-          {/* Bottom Bar: Copyright & Legal */}
-          <div className='mt-12 sm:mt-16 pt-8 border-t border-border/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground text-center sm:text-left'>
-            <div>
-              &copy; 2026 {APP_NAME} &bull; {APP_TAGLINE}. All rights reserved.
-            </div>
-            <div className='flex items-center gap-6'>
-              <button
-                type='button'
-                onClick={() => alert(`Syarat dan Ketentuan: Layanan ${APP_NAME} diperuntukkan bagi seluruh civitas akademika Universitas Negeri Jakarta untuk keperluan pemeliharaan sarana prasarana.`)}
-                className='hover:text-foreground transition-colors cursor-pointer'
-              >
-                Terms and Conditions
-              </button>
-              <button
-                type='button'
-                onClick={() => alert('Kebijakan Privasi: Data pelaporan dan informasi civitas terjamin kerahasiaannya dan hanya dipergunakan untuk keperluan operasional teknisi BPU.')}
-                className='hover:text-foreground transition-colors cursor-pointer'
-              >
-                Privacy Policy
-              </button>
-            </div>
-          </div>
-        </div>
         </ScrollReveal>
 
         {/* ABSOLUTE BOTTOM: Seamless Crowd Canvas (No Header, Direct Clean Grounding) */}

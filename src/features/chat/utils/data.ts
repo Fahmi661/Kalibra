@@ -81,7 +81,7 @@ export const adminConversations: Conversation[] = [
     ],
     quickReplies: [
       'Siap Prof, pengecekan genset dijadwalkan besok.',
-      'Laporan audit kelistrikan Kampus B juga sudah siap.',
+      'Laporan audit kelistrikan Gedung L FT juga sudah siap.',
       'Bahan paparan rapat pimpinan sudah kami susun.'
     ],
     autoReplies: [
@@ -115,12 +115,12 @@ export const adminConversations: Conversation[] = [
     ],
     quickReplies: [
       'Kapan estimasi logistik tiba di gudang kampus?',
-      'Tolong prioritaskan distribusi ke Kampus B juga.',
+      'Tolong prioritaskan distribusi ke Gedung L FT juga.',
       'Bagaimana ketersediaan stok kabel NYM 3x2.5mm?'
     ],
     autoReplies: [
       'Barang dijadwalkan tiba besok pagi pukul 09.30 WIB dari penyedia, nanti tim gudang langsung buat berita acara serah terima.',
-      'Siap, 30 unit lampu LED dan 15 keran air langsung kami alokasikan untuk gudang Sarpras Kampus B Pemuda.',
+      'Siap, 30 unit lampu LED dan 15 keran air langsung kami alokasikan untuk gudang Sarpras Gedung L FT Kampus A.',
       'Stok kabel NYM masih ada 4 rol di gudang utama, masih mencukupi untuk penanganan instalasi 2 pekan ke depan.'
     ]
   }

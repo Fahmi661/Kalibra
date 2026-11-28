@@ -10,6 +10,7 @@ import {
   CardFooter
 } from '@/components/ui/card';
 import { Icons } from '@/components/icons';
+import { getSystemMetrics } from '@/lib/laporan-stats';
 import Link from 'next/link';
 import React from 'react';
 
@@ -24,21 +25,24 @@ export default function OverViewLayout({
   bar_stats: React.ReactNode;
   area_stats: React.ReactNode;
 }) {
+  const metrics = getSystemMetrics();
+
   return (
     <PageContainer>
       <div className='flex flex-1 flex-col space-y-4'>
         {/* Clean Template Header with KALIBRA Identity */}
         <div className='flex items-center justify-between'>
           <div>
-            <h2 className='text-2xl font-bold tracking-tight'>
-              Overview Fasilitas UNJ
-            </h2>
+            <h2 className='text-2xl font-bold tracking-tight'>Overview Fasilitas UNJ</h2>
             <p className='text-muted-foreground text-sm'>
               Rekapitulasi pelaporan dan penanganan sarana prasarana kampus.
             </p>
           </div>
           <div className='hidden items-center space-x-2 md:flex'>
-            <Button render={<Link href='/dashboard/forms/basic' aria-label='Buat Laporan' />} size='sm'>
+            <Button
+              render={<Link href='/dashboard/forms/basic' aria-label='Buat Laporan' />}
+              size='sm'
+            >
               <Icons.add className='mr-1.5 size-4' />
               Buat Laporan
             </Button>
@@ -65,9 +69,7 @@ export default function OverViewLayout({
               <div className='line-clamp-1 flex gap-2 font-medium'>
                 Laporan civitas kampus <Icons.trendingUp className='size-4' />
               </div>
-              <div className='text-muted-foreground'>
-                Total periode semester berjalan
-              </div>
+              <div className='text-muted-foreground'>Total periode semester berjalan</div>
             </CardFooter>
           </Card>
 
@@ -79,18 +81,14 @@ export default function OverViewLayout({
                 42
               </CardTitle>
               <CardAction>
-                <Badge variant='outline'>
-                  Aktif
-                </Badge>
+                <Badge variant='outline'>Aktif</Badge>
               </CardAction>
             </CardHeader>
             <CardFooter className='flex-col items-start gap-1.5 text-sm'>
               <div className='line-clamp-1 flex gap-2 font-medium'>
                 Teknisi di lapangan <Icons.clock className='size-4' />
               </div>
-              <div className='text-muted-foreground'>
-                Prioritas sarana belajar
-              </div>
+              <div className='text-muted-foreground'>Prioritas sarana belajar</div>
             </CardFooter>
           </Card>
 
@@ -112,9 +110,7 @@ export default function OverViewLayout({
               <div className='line-clamp-1 flex gap-2 font-medium'>
                 Penyelesaian tinggi <Icons.trendingUp className='size-4' />
               </div>
-              <div className='text-muted-foreground'>
-                Rata-rata 1-2 hari kerja
-              </div>
+              <div className='text-muted-foreground'>Rata-rata 1-2 hari kerja</div>
             </CardFooter>
           </Card>
 
@@ -123,21 +119,25 @@ export default function OverViewLayout({
             <CardHeader>
               <CardDescription>Indeks Kepuasan</CardDescription>
               <CardTitle className='text-2xl font-semibold tabular-nums @[250px]/card:text-3xl whitespace-nowrap'>
-                4.8 <span className='text-sm font-normal text-muted-foreground'>/ 5.0</span>
+                {metrics.satisfaction.averageRating.toFixed(1)}{' '}
+                <span className='text-sm font-normal text-muted-foreground'>/ 5.0</span>
               </CardTitle>
               <CardAction>
                 <Badge variant='outline'>
-                  <Icons.exclusive className='size-3.5 text-amber-500 fill-amber-500' />
-                  96%
+                  <Icons.star className='size-3.5 text-amber-500 fill-amber-500' />
+                  {metrics.satisfaction.csatPercentage}%
                 </Badge>
               </CardAction>
             </CardHeader>
             <CardFooter className='flex-col items-start gap-1.5 text-sm'>
-              <div className='line-clamp-1 flex gap-2 font-medium'>
-                Umpan balik civitas <Icons.exclusive className='size-4 text-amber-500' />
+              <div className='line-clamp-1 flex w-full items-center justify-between gap-2 font-medium'>
+                <span>Umpan balik civitas</span>
+                <Link href='/dashboard/kepuasan' className='text-xs text-primary hover:underline'>
+                  Lihat Ulasan
+                </Link>
               </div>
               <div className='text-muted-foreground'>
-                Berdasarkan 942 ulasan
+                Berdasarkan {metrics.satisfaction.totalReviews} ulasan terverifikasi
               </div>
             </CardFooter>
           </Card>

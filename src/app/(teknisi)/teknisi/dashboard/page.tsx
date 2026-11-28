@@ -24,8 +24,10 @@ import {
 } from '@/components/ui/table';
 import { Icons } from '@/components/icons';
 import { MOCK_LAPORAN, LaporanItem } from '@/lib/mock/unj-fix';
+import { getTeknisiSatisfaction } from '@/lib/laporan-stats';
 import ReportDetailDialog from '@/features/role-common/components/report-detail-dialog';
 import { StatusBadge } from '@/features/role-common/components/status-badge';
+import { cn } from '@/lib/utils';
 
 function renderStatusBadge(status: LaporanItem['status']) {
   return <StatusBadge status={status} />;
@@ -35,14 +37,17 @@ export default function TeknisiDashboardPage() {
   const [selectedReport, setSelectedReport] = React.useState<LaporanItem | null>(null);
   const [detailOpen, setDetailOpen] = React.useState(false);
 
-  // Filter laporan yang ditugaskan ke Teknisi (Budi Santoso) atau umum
-  const myTasks = MOCK_LAPORAN.filter(
-    (l) => l.teknisiNama.includes('Budi Santoso') || l.status === 'Menunggu'
+  // Filter laporan yang ditugaskan ke Teknisi (Budi Santoso) atau antrean umum
+  const myTasks = React.useMemo(
+    () =>
+      MOCK_LAPORAN.filter((l) => l.teknisiNama.includes('Budi Santoso') || l.status === 'Menunggu'),
+    []
   );
 
   const ditugaskan = myTasks.filter((t) => t.status === 'Menunggu').length;
   const dikerjakan = myTasks.filter((t) => t.status === 'Diproses').length;
   const selesai = myTasks.filter((t) => t.status === 'Selesai').length;
+  const ratingSummary = React.useMemo(() => getTeknisiSatisfaction('Budi Santoso'), []);
 
   const handleRowClick = (item: LaporanItem) => {
     setSelectedReport(item);
@@ -51,35 +56,45 @@ export default function TeknisiDashboardPage() {
 
   return (
     <PageContainer>
-      <div className='flex flex-1 flex-col space-y-6'>
+      <div className='flex flex-1 flex-col space-y-6 pb-8'>
         {/* Header */}
         <div className='flex flex-col sm:flex-row sm:items-center justify-between gap-4'>
           <div>
             <h2 className='text-2xl font-bold tracking-tight'>Dashboard Teknisi</h2>
             <p className='text-muted-foreground text-sm'>
-              Ringkasan disposisi dan tugas perbaikan fasilitas sarana prasarana kampus UNJ.
+              Ringkasan disposisi tugas perbaikan dan evaluasi kinerja penanganan sarana prasarana
+              FT UNJ.
             </p>
           </div>
-          <div className='flex items-center gap-2'>
-            <Button render={<Link href='/teknisi/tugas' aria-label='Kelola Laporan Ditugaskan' />} size='sm'>
+          <div className='flex items-center gap-2 flex-wrap'>
+            <Button
+              variant='outline'
+              render={<Link href='/teknisi/kepuasan' aria-label='Kepuasan Pelanggan' />}
+              size='sm'
+            >
+              <Icons.star className='mr-1.5 size-4 text-amber-500' />
+              Kepuasan Pelanggan
+            </Button>
+            <Button
+              render={<Link href='/teknisi/tugas' aria-label='Kelola Laporan Ditugaskan' />}
+              size='sm'
+            >
               <Icons.clipboardCheck className='mr-1.5 size-4' />
               Kelola Laporan Ditugaskan
             </Button>
           </div>
         </div>
 
-        {/* 3 Summary Cards per Spec */}
-        <div className='grid grid-cols-1 gap-4 sm:grid-cols-3'>
-          <Card>
+        {/* 4 Summary KPI Cards — Rating Kinerja Teknisi tepat di sebelah kanan Selesai Diperbaiki */}
+        <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4'>
+          <Card className='h-full'>
             <CardHeader>
               <CardDescription>Ditugaskan (Antrean)</CardDescription>
               <CardTitle className='text-2xl font-bold tabular-nums sm:text-3xl'>
                 {ditugaskan}
               </CardTitle>
               <CardAction>
-                <Badge variant='secondary'>
-                  Menunggu
-                </Badge>
+                <Badge variant='secondary'>Menunggu</Badge>
               </CardAction>
             </CardHeader>
             <CardFooter className='text-xs text-muted-foreground'>
@@ -87,16 +102,14 @@ export default function TeknisiDashboardPage() {
             </CardFooter>
           </Card>
 
-          <Card>
+          <Card className='h-full'>
             <CardHeader>
               <CardDescription>Sedang Dikerjakan</CardDescription>
               <CardTitle className='text-2xl font-bold tabular-nums sm:text-3xl'>
                 {dikerjakan}
               </CardTitle>
               <CardAction>
-                <Badge variant='outline'>
-                  Diproses
-                </Badge>
+                <Badge variant='outline'>Diproses</Badge>
               </CardAction>
             </CardHeader>
             <CardFooter className='text-xs text-muted-foreground'>
@@ -104,7 +117,7 @@ export default function TeknisiDashboardPage() {
             </CardFooter>
           </Card>
 
-          <Card>
+          <Card className='h-full'>
             <CardHeader>
               <CardDescription>Selesai Diperbaiki</CardDescription>
               <CardTitle className='text-2xl font-bold tabular-nums sm:text-3xl'>
@@ -112,13 +125,39 @@ export default function TeknisiDashboardPage() {
               </CardTitle>
               <CardAction>
                 <Badge variant='default'>
-                  <Icons.check />
+                  <Icons.check className='mr-1 size-3' />
                   Selesai
                 </Badge>
               </CardAction>
             </CardHeader>
             <CardFooter className='text-xs text-muted-foreground'>
               Pekerjaan selesai dan fungsi normal kembali
+            </CardFooter>
+          </Card>
+
+          {/* Kartu KPI Baru: Rating Kinerja Teknisi */}
+          <Card className='h-full'>
+            <CardHeader>
+              <CardDescription>Rating Kinerja Teknisi</CardDescription>
+              <CardTitle className='text-2xl font-bold tabular-nums sm:text-3xl whitespace-nowrap'>
+                {ratingSummary.averageRating.toFixed(1)}{' '}
+                <span className='text-sm font-normal text-muted-foreground'>/ 5.0</span>
+              </CardTitle>
+              <CardAction>
+                <Badge variant='outline'>
+                  <Icons.star className='mr-1 size-3 text-amber-500 fill-amber-500' />
+                  {ratingSummary.csatPercentage}%
+                </Badge>
+              </CardAction>
+            </CardHeader>
+            <CardFooter className='text-xs text-muted-foreground flex items-center justify-between gap-2'>
+              <span>Dari {ratingSummary.totalReviews} ulasan pelapor</span>
+              <Link
+                href='/teknisi/kepuasan'
+                className='text-primary font-medium hover:underline shrink-0'
+              >
+                Detail
+              </Link>
             </CardFooter>
           </Card>
         </div>
@@ -133,7 +172,11 @@ export default function TeknisiDashboardPage() {
                   Daftar laporan yang memerlukan tindakan dan penanganan teknis.
                 </CardDescription>
               </div>
-              <Button variant='ghost' size='sm' render={<Link href='/teknisi/tugas' aria-label='Buka Semua Tugas' />}>
+              <Button
+                variant='ghost'
+                size='sm'
+                render={<Link href='/teknisi/tugas' aria-label='Buka Semua Tugas' />}
+              >
                 Buka Semua Tugas
                 <Icons.chevronRight className='ml-1 size-3.5' />
               </Button>
@@ -146,7 +189,7 @@ export default function TeknisiDashboardPage() {
                   <TableHead className='w-[130px]'>ID Laporan</TableHead>
                   <TableHead>Kendala Sarana</TableHead>
                   <TableHead>Kategori</TableHead>
-                  <TableHead>Lokasi & Ruang</TableHead>
+                  <TableHead>Lokasi &amp; Ruang</TableHead>
                   <TableHead>Tanggal Lapor</TableHead>
                   <TableHead className='text-right'>Status</TableHead>
                 </TableRow>
@@ -158,9 +201,7 @@ export default function TeknisiDashboardPage() {
                     onClick={() => handleRowClick(item)}
                     className='cursor-pointer hover:bg-muted/50 transition-colors'
                   >
-                    <TableCell className='font-mono text-xs font-semibold'>
-                      {item.id}
-                    </TableCell>
+                    <TableCell className='font-mono text-xs font-semibold'>{item.id}</TableCell>
                     <TableCell className='font-medium max-w-[240px] truncate'>
                       {item.judul}
                     </TableCell>
@@ -169,15 +210,11 @@ export default function TeknisiDashboardPage() {
                         {item.kategori}
                       </Badge>
                     </TableCell>
-                    <TableCell className='text-xs text-muted-foreground'>
-                      {item.lokasi}
-                    </TableCell>
+                    <TableCell className='text-xs text-muted-foreground'>{item.lokasi}</TableCell>
                     <TableCell className='text-xs text-muted-foreground whitespace-nowrap'>
                       {item.tanggal}
                     </TableCell>
-                    <TableCell className='text-right'>
-                      {renderStatusBadge(item.status)}
-                    </TableCell>
+                    <TableCell className='text-right'>{renderStatusBadge(item.status)}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>
@@ -188,13 +225,73 @@ export default function TeknisiDashboardPage() {
             <span className='italic'>Klik baris untuk membuka rincian penugasan</span>
           </CardFooter>
         </Card>
+
+        {/* Ringkasan Ulasan Kinerja Teknisi (Konteks Kepuasan Pelanggan) */}
+        <Card>
+          <CardHeader>
+            <div className='flex items-center justify-between gap-2'>
+              <div>
+                <CardTitle className='text-base font-semibold'>Ulasan Kinerja Terbaru</CardTitle>
+                <CardDescription className='text-xs'>
+                  Penilaian langsung dari pelapor atas hasil perbaikan yang Anda kerjakan.
+                </CardDescription>
+              </div>
+              <Button
+                variant='ghost'
+                size='sm'
+                render={<Link href='/teknisi/kepuasan' aria-label='Lihat Semua Ulasan' />}
+              >
+                Lihat Semua Ulasan
+                <Icons.chevronRight className='ml-1 size-3.5' />
+              </Button>
+            </div>
+          </CardHeader>
+          <CardContent className='grid grid-cols-1 md:grid-cols-3 gap-3'>
+            {ratingSummary.reviews.slice(0, 3).map((rev) => (
+              <div
+                key={rev.id}
+                className='rounded-xl border bg-muted/20 p-3.5 space-y-2 flex flex-col justify-between'
+              >
+                <div className='space-y-1.5'>
+                  <div className='flex items-center justify-between gap-2'>
+                    <span className='text-xs font-semibold text-foreground truncate'>
+                      {rev.pelaporNama}
+                    </span>
+                    <div className='inline-flex items-center gap-0.5 shrink-0'>
+                      {[1, 2, 3, 4, 5].map((s) => (
+                        <Icons.star
+                          key={s}
+                          className={cn(
+                            'size-3',
+                            s <= rev.rating
+                              ? 'text-amber-500 fill-amber-500'
+                              : 'text-muted-foreground/30'
+                          )}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                  <p className='text-[11px] text-muted-foreground truncate'>
+                    {rev.reportId} • {rev.judul}
+                  </p>
+                  <p className='text-xs text-foreground/90 leading-relaxed line-clamp-2'>
+                    &ldquo;{rev.komentar}&rdquo;
+                  </p>
+                </div>
+                <div className='flex items-center gap-1 flex-wrap pt-1'>
+                  {rev.tags.slice(0, 2).map((tag) => (
+                    <Badge key={tag} variant='outline' className='text-[10px] font-normal py-0'>
+                      {tag}
+                    </Badge>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </CardContent>
+        </Card>
       </div>
 
-      <ReportDetailDialog
-        report={selectedReport}
-        open={detailOpen}
-        onOpenChange={setDetailOpen}
-      />
+      <ReportDetailDialog report={selectedReport} open={detailOpen} onOpenChange={setDetailOpen} />
     </PageContainer>
   );
 }

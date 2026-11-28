@@ -108,7 +108,10 @@ export async function POST(req: NextRequest) {
     // Password cocok! Periksa status akun nonaktif SETELAH password diverifikasi (mencegah enumerasi akun)
     if (user.status === 'nonaktif') {
       return NextResponse.json(
-        { status: 'error', message: 'Akun ini dinonaktifkan. Hubungi Super Admin untuk mengaktifkannya.' },
+        {
+          status: 'error',
+          message: 'Akun ini dinonaktifkan. Hubungi Super Admin untuk mengaktifkannya.'
+        },
         { status: 403 }
       );
     }
@@ -164,7 +167,7 @@ export async function POST(req: NextRequest) {
     });
 
     const isProduction = process.env.NODE_ENV === 'production';
-    const cookieMaxAge = rememberMe ? sessionData.maxAgeSeconds : undefined;
+    const cookieMaxAge = sessionData.maxAgeSeconds;
     response.cookies.set({
       name: SESSION_COOKIE_NAME,
       value: sessionData.token,
@@ -188,7 +191,8 @@ export async function POST(req: NextRequest) {
     return response;
   } catch (error: any) {
     console.error('[AUTH LOGIN ERROR]:', error);
-    const detail = process.env.NODE_ENV !== 'production' && error?.message ? `: ${error.message}` : '';
+    const detail =
+      process.env.NODE_ENV !== 'production' && error?.message ? `: ${error.message}` : '';
     return NextResponse.json(
       { status: 'error', message: `Terjadi kesalahan server saat memproses login${detail}` },
       { status: 500 }

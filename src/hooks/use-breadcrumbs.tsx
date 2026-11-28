@@ -16,12 +16,20 @@ const routeMapping: Record<string, BreadcrumbItem[]> = {
     { title: 'Employee', link: '/dashboard/employee' }
   ],
   '/dashboard/product': [
-    { title: 'Dashboard', link: '/dashboard' },
-    { title: 'Product', link: '/dashboard/product' }
+    { title: 'Dashboard', link: '/dashboard/overview' },
+    { title: 'Laporan Fasilitas', link: '/dashboard/product' }
+  ],
+  '/dashboard/kepuasan': [
+    { title: 'Dashboard', link: '/dashboard/overview' },
+    { title: 'Kepuasan Pelanggan', link: '/dashboard/kepuasan' }
   ],
   '/dashboard/ai-chat': [
     { title: 'Dashboard', link: '/dashboard/overview' },
     { title: 'Helpdesk Layanan', link: '/dashboard/ai-chat' }
+  ],
+  '/dashboard/profil': [
+    { title: 'Dashboard', link: '/dashboard/overview' },
+    { title: 'Profil', link: '/dashboard/profil' }
   ],
   '/pelapor/dashboard': [{ title: 'Pelapor', link: '/pelapor/dashboard' }],
   '/pelapor/buat-laporan': [
@@ -57,9 +65,13 @@ const routeMapping: Record<string, BreadcrumbItem[]> = {
     { title: 'Teknisi', link: '/teknisi/dashboard' },
     { title: 'Papan Progres', link: '/teknisi/kanban' }
   ],
+  '/teknisi/kepuasan': [
+    { title: 'Teknisi', link: '/teknisi/dashboard' },
+    { title: 'Kepuasan Pelanggan', link: '/teknisi/kepuasan' }
+  ],
   '/teknisi/profil': [
     { title: 'Teknisi', link: '/teknisi/dashboard' },
-    { title: 'Profil Saya', link: '/teknisi/profil' }
+    { title: 'Profil', link: '/teknisi/profil' }
   ],
   '/teknisi/notifikasi': [
     { title: 'Teknisi', link: '/teknisi/dashboard' },
@@ -78,13 +90,13 @@ const routeMapping: Record<string, BreadcrumbItem[]> = {
     { title: 'Pimpinan', link: '/pimpinan/dashboard' },
     { title: 'Laporan Fasilitas', link: '/pimpinan/laporan' }
   ],
-  '/pimpinan/users': [
+  '/pimpinan/kepuasan': [
     { title: 'Pimpinan', link: '/pimpinan/dashboard' },
-    { title: 'Sivitas & Teknisi', link: '/pimpinan/users' }
+    { title: 'Kepuasan Pelanggan', link: '/pimpinan/kepuasan' }
   ],
   '/pimpinan/profil': [
     { title: 'Pimpinan', link: '/pimpinan/dashboard' },
-    { title: 'Profil Pimpinan', link: '/pimpinan/profil' }
+    { title: 'Profil', link: '/pimpinan/profil' }
   ],
   '/pimpinan/notifikasi': [
     { title: 'Pimpinan', link: '/pimpinan/dashboard' },

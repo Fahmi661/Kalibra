@@ -1,9 +1,7 @@
 import { NavGroup } from '@/types';
 
 /**
- * Navigation configuration for KALIBRA
- *
- * All routes match the starter template's feature set.
+ * Navigation configuration for KALIBRA (SuperAdmin)
  */
 export const navGroups: NavGroup[] = [
   {
@@ -42,6 +40,14 @@ export const navGroups: NavGroup[] = [
         items: []
       },
       {
+        title: 'Kepuasan Pelanggan',
+        url: '/dashboard/kepuasan',
+        icon: 'star',
+        shortcut: ['r', 'a'],
+        isActive: false,
+        items: []
+      },
+      {
         title: 'Helpdesk Layanan',
         url: '/dashboard/ai-chat',
         icon: 'help',
@@ -52,7 +58,20 @@ export const navGroups: NavGroup[] = [
     ]
   },
   {
-    label: 'Akun & Notifikasi',
+    label: 'Profil',
+    items: [
+      {
+        title: 'Profil',
+        url: '/dashboard/profil',
+        icon: 'user',
+        isActive: false,
+        shortcut: ['p', 'r'],
+        items: []
+      }
+    ]
+  },
+  {
+    label: 'Notifikasi',
     items: [
       {
         title: 'Notifikasi',

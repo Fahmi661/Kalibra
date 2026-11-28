@@ -23,15 +23,6 @@ import { DAFTAR_GEDUNG, DAFTAR_KATEGORI, GedungKampus, KategoriLaporan } from '@
 import { toast } from 'sonner';
 import { sanitizeInput } from '@/lib/security';
 
-type Prioritas = 'Rendah' | 'Sedang' | 'Tinggi' | 'Darurat';
-
-const DAFTAR_PRIORITAS: { value: Prioritas; label: string; color: string; desc: string }[] = [
-  { value: 'Rendah', label: 'Rendah', color: 'bg-emerald-500', desc: 'Tidak mendesak, penanganan berkala' },
-  { value: 'Sedang', label: 'Sedang', color: 'bg-amber-500', desc: 'Kendala operasional non-kritis' },
-  { value: 'Tinggi', label: 'Tinggi', color: 'bg-orange-500', desc: 'Mengganggu kegiatan belajar mengajar' },
-  { value: 'Darurat', label: 'Darurat', color: 'bg-red-500', desc: 'Bahaya keselamatan / operasional lumpuh' }
-];
-
 export default function BuatLaporanPage() {
   const router = useRouter();
   const [loading, setLoading] = React.useState(false);
@@ -42,7 +33,6 @@ export default function BuatLaporanPage() {
   const [ruang, setRuang] = React.useState('');
   const [lantai, setLantai] = React.useState('');
   const [deskripsi, setDeskripsi] = React.useState('');
-  const [prioritas, setPrioritas] = React.useState<Prioritas>('Sedang');
   const [fileName, setFileName] = React.useState<string | null>(null);
 
   const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
@@ -62,7 +52,9 @@ export default function BuatLaporanPage() {
 
     // 2. Validasi Format Ekstensi / MIME Type
     if (!ALLOWED_MIME_TYPES.includes(file.type)) {
-      toast.error('Format berkas tidak diizinkan. Harap unggah foto berekstensi JPG, PNG, atau WebP.');
+      toast.error(
+        'Format berkas tidak diizinkan. Harap unggah foto berekstensi JPG, PNG, atau WebP.'
+      );
       e.target.value = '';
       setFileName(null);
       return;
@@ -118,9 +110,12 @@ export default function BuatLaporanPage() {
             <Card>
               <form onSubmit={handleSubmit}>
                 <CardHeader>
-                  <CardTitle className='text-base font-semibold'>Formulir Pengaduan Fasilitas</CardTitle>
+                  <CardTitle className='text-base font-semibold'>
+                    Formulir Pengaduan Fasilitas
+                  </CardTitle>
                   <CardDescription className='text-xs'>
-                    Isi rincian lokasi dan deskripsi kendala dengan jelas agar teknisi dapat menindaklanjuti secara presisi.
+                    Isi rincian lokasi dan deskripsi kendala dengan jelas agar teknisi dapat
+                    menindaklanjuti secara presisi.
                   </CardDescription>
                 </CardHeader>
 
@@ -148,50 +143,27 @@ export default function BuatLaporanPage() {
                       />
                     </div>
 
-                    <div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
-                      <div className='space-y-1.5'>
-                        <Label htmlFor='kategori'>
-                          Kategori Kerusakan <span className='text-destructive'>*</span>
-                        </Label>
-                        <NativeSelect
-                          id='kategori'
-                          className='w-full'
-                          value={kategori}
-                          onChange={(e) => setKategori(e.target.value as KategoriLaporan)}
-                          disabled={loading}
-                        >
-                          {DAFTAR_KATEGORI.map((kat) => (
-                            <NativeSelectOption key={kat} value={kat}>
-                              {kat}
-                            </NativeSelectOption>
-                          ))}
-                        </NativeSelect>
-                      </div>
-
-                      <div className='space-y-1.5'>
-                        <Label htmlFor='prioritas'>
-                          Tingkat Urgensi <span className='text-destructive'>*</span>
-                        </Label>
-                        <NativeSelect
-                          id='prioritas'
-                          className='w-full'
-                          value={prioritas}
-                          onChange={(e) => setPrioritas(e.target.value as Prioritas)}
-                          disabled={loading}
-                        >
-                          {DAFTAR_PRIORITAS.map((p) => (
-                            <NativeSelectOption key={p.value} value={p.value}>
-                              {p.label} — {p.desc}
-                            </NativeSelectOption>
-                          ))}
-                        </NativeSelect>
-                        <div className='flex items-center gap-1.5 mt-1'>
-                          <span className={`size-2 rounded-full ${DAFTAR_PRIORITAS.find(p => p.value === prioritas)?.color}`} />
-                          <span className='text-[11px] text-muted-foreground'>
-                            {DAFTAR_PRIORITAS.find(p => p.value === prioritas)?.desc}
-                          </span>
-                        </div>
-                      </div>
+                    <div className='space-y-1.5'>
+                      <Label htmlFor='kategori'>
+                        Kategori Kerusakan <span className='text-destructive'>*</span>
+                      </Label>
+                      <NativeSelect
+                        id='kategori'
+                        className='w-full'
+                        value={kategori}
+                        onChange={(e) => setKategori(e.target.value as KategoriLaporan)}
+                        disabled={loading}
+                      >
+                        {DAFTAR_KATEGORI.map((kat) => (
+                          <NativeSelectOption key={kat} value={kat}>
+                            {kat}
+                          </NativeSelectOption>
+                        ))}
+                      </NativeSelect>
+                      <p className='text-[11px] text-muted-foreground'>
+                        Skala prioritas / tingkat urgensi akan divalidasi dan ditetapkan oleh
+                        SuperAdmin BPU setelah laporan diterima.
+                      </p>
                     </div>
                   </div>
 
@@ -228,9 +200,7 @@ export default function BuatLaporanPage() {
                       </div>
 
                       <div className='space-y-1.5'>
-                        <Label htmlFor='lantai'>
-                          Lantai
-                        </Label>
+                        <Label htmlFor='lantai'>Lantai</Label>
                         <NativeSelect
                           id='lantai'
                           className='w-full'
@@ -292,7 +262,8 @@ export default function BuatLaporanPage() {
                         required
                       />
                       <p className='text-[11px] text-muted-foreground'>
-                        Semakin detail deskripsi, semakin cepat teknisi mempersiapkan alat dan material yang tepat.
+                        Semakin detail deskripsi, semakin cepat teknisi mempersiapkan alat dan
+                        material yang tepat.
                       </p>
                     </div>
 
@@ -307,13 +278,18 @@ export default function BuatLaporanPage() {
                           onChange={handleFileChange}
                           disabled={loading}
                         />
-                        <label htmlFor='foto' className='cursor-pointer flex flex-col items-center gap-2'>
+                        <label
+                          htmlFor='foto'
+                          className='cursor-pointer flex flex-col items-center gap-2'
+                        >
                           {fileName ? (
                             <>
                               <div className='flex items-center justify-center size-10 rounded-full bg-emerald-500/10'>
                                 <Icons.check className='size-5 text-emerald-600' />
                               </div>
-                              <span className='text-sm font-medium text-foreground'>{fileName}</span>
+                              <span className='text-sm font-medium text-foreground'>
+                                {fileName}
+                              </span>
                               <span className='text-[11px] text-muted-foreground'>
                                 Klik untuk mengganti berkas
                               </span>
@@ -382,46 +358,73 @@ export default function BuatLaporanPage() {
               </CardHeader>
               <CardContent className='space-y-3 text-xs text-muted-foreground'>
                 <div className='flex gap-2'>
-                  <span className='flex items-center justify-center size-5 shrink-0 rounded-full bg-primary/10 text-primary text-[10px] font-bold'>1</span>
-                  <span>Tulis judul yang <span className='text-foreground font-medium'>singkat dan jelas</span>, menggambarkan masalah utama.</span>
+                  <span className='flex items-center justify-center size-5 shrink-0 rounded-full bg-primary/10 text-primary text-[10px] font-bold'>
+                    1
+                  </span>
+                  <span>
+                    Tulis judul yang{' '}
+                    <span className='text-foreground font-medium'>singkat dan jelas</span>,
+                    menggambarkan masalah utama.
+                  </span>
                 </div>
                 <div className='flex gap-2'>
-                  <span className='flex items-center justify-center size-5 shrink-0 rounded-full bg-primary/10 text-primary text-[10px] font-bold'>2</span>
-                  <span>Pilih <span className='text-foreground font-medium'>kategori yang tepat</span> agar laporan langsung diarahkan ke teknisi yang sesuai.</span>
+                  <span className='flex items-center justify-center size-5 shrink-0 rounded-full bg-primary/10 text-primary text-[10px] font-bold'>
+                    2
+                  </span>
+                  <span>
+                    Pilih <span className='text-foreground font-medium'>kategori yang tepat</span>{' '}
+                    agar laporan langsung diarahkan ke teknisi yang sesuai.
+                  </span>
                 </div>
                 <div className='flex gap-2'>
-                  <span className='flex items-center justify-center size-5 shrink-0 rounded-full bg-primary/10 text-primary text-[10px] font-bold'>3</span>
-                  <span>Cantumkan <span className='text-foreground font-medium'>lokasi spesifik</span> (gedung, lantai, nomor ruangan, dekat objek tertentu).</span>
+                  <span className='flex items-center justify-center size-5 shrink-0 rounded-full bg-primary/10 text-primary text-[10px] font-bold'>
+                    3
+                  </span>
+                  <span>
+                    Cantumkan <span className='text-foreground font-medium'>lokasi spesifik</span>{' '}
+                    (gedung, lantai, nomor ruangan, dekat objek tertentu).
+                  </span>
                 </div>
                 <div className='flex gap-2'>
-                  <span className='flex items-center justify-center size-5 shrink-0 rounded-full bg-primary/10 text-primary text-[10px] font-bold'>4</span>
-                  <span>Deskripsikan <span className='text-foreground font-medium'>gejala kerusakan</span>: suara, bau, warna, kondisi fisik.</span>
+                  <span className='flex items-center justify-center size-5 shrink-0 rounded-full bg-primary/10 text-primary text-[10px] font-bold'>
+                    4
+                  </span>
+                  <span>
+                    Deskripsikan{' '}
+                    <span className='text-foreground font-medium'>gejala kerusakan</span>: suara,
+                    bau, warna, kondisi fisik.
+                  </span>
                 </div>
                 <div className='flex gap-2'>
-                  <span className='flex items-center justify-center size-5 shrink-0 rounded-full bg-primary/10 text-primary text-[10px] font-bold'>5</span>
-                  <span>Lampirkan <span className='text-foreground font-medium'>foto</span> jika memungkinkan untuk mempercepat diagnosa.</span>
+                  <span className='flex items-center justify-center size-5 shrink-0 rounded-full bg-primary/10 text-primary text-[10px] font-bold'>
+                    5
+                  </span>
+                  <span>
+                    Lampirkan <span className='text-foreground font-medium'>foto</span> jika
+                    memungkinkan untuk mempercepat diagnosa.
+                  </span>
                 </div>
               </CardContent>
             </Card>
 
-            {/* Prioritas Legend */}
+            {/* Alur Verifikasi & Prioritas BPU */}
             <Card>
               <CardHeader className='pb-3'>
                 <CardTitle className='text-sm font-semibold flex items-center gap-2'>
-                  <Icons.warning className='size-4 text-amber-500' />
-                  Panduan Tingkat Urgensi
+                  <Icons.shieldCheck className='size-4 text-primary' />
+                  Verifikasi &amp; Prioritas BPU
                 </CardTitle>
               </CardHeader>
-              <CardContent className='space-y-2.5'>
-                {DAFTAR_PRIORITAS.map((p) => (
-                  <div key={p.value} className='flex items-start gap-2.5'>
-                    <span className={`size-2.5 mt-1 shrink-0 rounded-full ${p.color}`} />
-                    <div>
-                      <p className='text-xs font-medium text-foreground'>{p.label}</p>
-                      <p className='text-[11px] text-muted-foreground'>{p.desc}</p>
-                    </div>
-                  </div>
-                ))}
+              <CardContent className='space-y-2.5 text-xs text-muted-foreground leading-relaxed'>
+                <p>
+                  Setiap laporan yang Anda kirimkan akan masuk dengan status{' '}
+                  <strong className='text-foreground'>Menunggu Verifikasi</strong>.
+                </p>
+                <p>
+                  Tim <strong className='text-foreground'>SuperAdmin BPU FT UNJ</strong> akan
+                  menilai dampak kerusakan di lokasi, menetapkan tingkat urgensi final (Rendah,
+                  Sedang, Tinggi, atau Darurat), serta menugaskan teknisi spesialis yang sesuai.
+                </p>
               </CardContent>
             </Card>
           </div>

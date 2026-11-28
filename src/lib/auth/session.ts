@@ -86,6 +86,7 @@ export function getClientSession(): UserSession | null {
 export function clearClientSession(): void {
   if (typeof document !== 'undefined') {
     document.cookie = `${SESSION_COOKIE_NAME}=; path=/; max-age=0; SameSite=Lax`;
+    document.cookie = `unj_role=; path=/; max-age=0; SameSite=Lax`;
   }
 }
 
@@ -104,4 +105,3 @@ export function parseServerSession(cookieValue?: string): UserSession | null {
     return null;
   }
 }
-

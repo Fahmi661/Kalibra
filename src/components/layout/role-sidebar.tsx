@@ -59,20 +59,49 @@ export default function RoleSidebar({
   const router = useRouter();
   const filteredGroups = useFilteredNavGroups(navGroups);
   const displayName = user.nama || user.name || 'Pengguna UNJ';
-  const displayInitials = displayName
-    .split(' ')
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((w) => w[0])
-    .join('')
-    .toUpperCase() || user.initials || 'UN';
-  const notifikasiUrl = dashboardUrl.startsWith('/pelapor')
-    ? '/pelapor/notifikasi'
+  const displayInitials =
+    displayName
+      .split(' ')
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((w) => w[0])
+      .join('')
+      .toUpperCase() ||
+    user.initials ||
+    'UN';
+  const rolePrefix = dashboardUrl.startsWith('/pelapor')
+    ? '/pelapor'
     : dashboardUrl.startsWith('/teknisi')
-      ? '/teknisi/notifikasi'
+      ? '/teknisi'
       : dashboardUrl.startsWith('/pimpinan')
-        ? '/pimpinan/notifikasi'
-        : '/dashboard/notifications';
+        ? '/pimpinan'
+        : '/dashboard';
+
+  const notifikasiUrl =
+    rolePrefix === '/pelapor'
+      ? '/pelapor/notifikasi'
+      : rolePrefix === '/teknisi'
+        ? '/teknisi/notifikasi'
+        : rolePrefix === '/pimpinan'
+          ? '/pimpinan/notifikasi'
+          : '/dashboard/notifications';
+
+  // Strict RBAC client-side guard: pastikan setiap tautan menu tetap terkunci di portal role aktif
+  const safeGroups = React.useMemo(
+    () =>
+      filteredGroups
+        .map((group) => ({
+          ...group,
+          items: group.items
+            .filter((item) => item.url === '#' || item.url.startsWith(rolePrefix))
+            .map((item) => ({
+              ...item,
+              items: item.items?.filter((sub) => sub.url.startsWith(rolePrefix)) ?? []
+            }))
+        }))
+        .filter((group) => group.items.length > 0),
+    [filteredGroups, rolePrefix]
+  );
 
   return (
     <Sidebar collapsible='icon'>
@@ -86,7 +115,7 @@ export default function RoleSidebar({
         </div>
       </SidebarHeader>
       <SidebarContent className='overflow-x-hidden'>
-        {filteredGroups.map((group) => (
+        {safeGroups.map((group) => (
           <SidebarGroup key={group.label || 'ungrouped'} className='py-0'>
             {group.label && <SidebarGroupLabel>{group.label}</SidebarGroupLabel>}
             <SidebarMenu>
@@ -116,7 +145,13 @@ export default function RoleSidebar({
                         {item.items?.map((subItem) => (
                           <SidebarMenuSubItem key={subItem.title}>
                             <SidebarMenuSubButton
-                              render={<Link href={subItem.url} aria-label={subItem.title} />}
+                              render={
+                                <Link
+                                  href={subItem.url}
+                                  prefetch={false}
+                                  aria-label={subItem.title}
+                                />
+                              }
                               isActive={pathname === subItem.url}
                             >
                               <span>{subItem.title}</span>
@@ -129,7 +164,7 @@ export default function RoleSidebar({
                 ) : (
                   <SidebarMenuItem key={item.title}>
                     <SidebarMenuButton
-                      render={<Link href={item.url} aria-label={item.title} />}
+                      render={<Link href={item.url} prefetch={false} aria-label={item.title} />}
                       tooltip={item.title}
                       isActive={pathname === item.url}
                     >
@@ -151,34 +186,48 @@ export default function RoleSidebar({
                 render={
                   <SidebarMenuButton
                     size='lg'
-                    className='data-popup-open:bg-sidebar-accent data-popup-open:text-sidebar-accent-foreground'
+                    tooltip={`${displayName} (${user.email})`}
+                    title={`${displayName} — ${user.email}`}
+                    className='h-auto min-h-12 py-2 data-popup-open:bg-sidebar-accent data-popup-open:text-sidebar-accent-foreground'
                   />
                 }
               >
                 <div className='bg-primary/10 text-primary flex aspect-square size-8 shrink-0 items-center justify-center rounded-lg font-bold text-xs'>
                   {displayInitials}
                 </div>
-                <div className='grid flex-1 min-w-0 text-left text-sm leading-tight group-data-[collapsible=icon]:hidden'>
-                  <span className='truncate font-medium'>{displayName}</span>
-                  <span className='text-muted-foreground truncate text-xs'>{user.email}</span>
+                <div className='grid flex-1 min-w-0 text-left leading-tight group-data-[collapsible=icon]:hidden'>
+                  <span
+                    className='line-clamp-2 break-words text-xs font-semibold leading-snug text-foreground'
+                    title={displayName}
+                  >
+                    {displayName}
+                  </span>
+                  <span
+                    className='text-muted-foreground truncate text-[11px] mt-0.5'
+                    title={user.email}
+                  >
+                    {user.email}
+                  </span>
                 </div>
                 <Icons.chevronsDown className='ml-auto size-4 shrink-0' />
               </DropdownMenuTrigger>
               <DropdownMenuContent
-                className='w-(--anchor-width) min-w-56 rounded-lg'
+                className='w-(--anchor-width) min-w-60 rounded-lg'
                 side='bottom'
                 align='end'
                 sideOffset={4}
               >
                 <DropdownMenuGroup>
                   <DropdownMenuLabel className='p-0 font-normal'>
-                    <div className='flex items-center gap-2 px-2 py-1.5 text-left text-sm'>
-                      <div className='bg-primary/10 text-primary flex aspect-square size-8 items-center justify-center rounded-lg font-bold text-xs'>
+                    <div className='flex items-start gap-2.5 px-2.5 py-2 text-left text-sm'>
+                      <div className='bg-primary/10 text-primary flex aspect-square size-8 shrink-0 items-center justify-center rounded-lg font-bold text-xs mt-0.5'>
                         {displayInitials}
                       </div>
-                      <div className='grid flex-1 leading-tight'>
-                        <span className='truncate font-semibold'>{displayName}</span>
-                        <span className='text-muted-foreground truncate text-xs'>
+                      <div className='grid flex-1 min-w-0 leading-tight'>
+                        <span className='whitespace-normal break-words text-xs font-semibold text-foreground leading-snug'>
+                          {displayName}
+                        </span>
+                        <span className='text-muted-foreground break-all text-[11px] mt-0.5'>
                           {user.email}
                         </span>
                       </div>
@@ -193,7 +242,7 @@ export default function RoleSidebar({
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => router.push(profileUrl)}>
                     <Icons.user className='mr-2 h-4 w-4' />
-                    Profil Saya
+                    Profil
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => router.push(notifikasiUrl)}>
                     <Icons.notification className='mr-2 h-4 w-4' />
@@ -205,8 +254,12 @@ export default function RoleSidebar({
                   onClick={async () => {
                     await fetch('/api/auth/logout', { method: 'POST' }).catch(() => {});
                     clearClientSession();
-                    router.push('/login');
-                    router.refresh();
+                    if (typeof window !== 'undefined') {
+                      window.location.assign('/login');
+                    } else {
+                      router.push('/login');
+                      router.refresh();
+                    }
                   }}
                   className='text-destructive focus:text-destructive'
                 >

@@ -19,7 +19,11 @@ import { APP_NAME } from '@/lib/brand';
 
 export function UserNav() {
   const router = useRouter();
-  const [currentUser, setCurrentUser] = React.useState<{ nama: string; email: string; initials: string }>({
+  const [currentUser, setCurrentUser] = React.useState<{
+    nama: string;
+    email: string;
+    initials: string;
+  }>({
     nama: `Admin ${APP_NAME}`,
     email: 'admin.sarpras@unj.ac.id',
     initials: 'AD'
@@ -76,6 +80,10 @@ export function UserNav() {
             <Icons.product className='mr-2 h-4 w-4' />
             Laporan Fasilitas
           </DropdownMenuItem>
+          <DropdownMenuItem onClick={() => router.push('/dashboard/profil')}>
+            <Icons.user className='mr-2 h-4 w-4' />
+            Profil
+          </DropdownMenuItem>
           <DropdownMenuItem onClick={() => router.push('/dashboard/notifications')}>
             <Icons.notification className='mr-2 h-4 w-4' />
             Notifikasi
@@ -86,8 +94,12 @@ export function UserNav() {
           onClick={async () => {
             await fetch('/api/auth/logout', { method: 'POST' }).catch(() => {});
             clearClientSession();
-            router.push('/login');
-            router.refresh();
+            if (typeof window !== 'undefined') {
+              window.location.assign('/login');
+            } else {
+              router.push('/login');
+              router.refresh();
+            }
           }}
           className='text-destructive focus:text-destructive'
         >

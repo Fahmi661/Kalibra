@@ -12,9 +12,12 @@ import { APP_NAME } from '@/lib/brand';
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = {
   title: `Portal Pelapor | ${APP_NAME}`,
-  description: 'Layanan pelaporan sarana prasarana civitas Fakultas Teknik Universitas Negeri Jakarta.',
+  description:
+    'Layanan pelaporan sarana prasarana civitas Fakultas Teknik Universitas Negeri Jakarta.',
   robots: {
     index: false,
     follow: false

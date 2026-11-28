@@ -237,13 +237,18 @@ export default function UserAuthForm({ previewMode = false }: { previewMode?: bo
             (userRole === 'pelapor' && redirectTarget.startsWith('/pelapor')) ||
             (userRole === 'teknisi' && redirectTarget.startsWith('/teknisi')) ||
             (userRole === 'pimpinan' && redirectTarget.startsWith('/pimpinan')) ||
-            (userRole === 'super_admin' && (redirectTarget.startsWith('/dashboard') || redirectTarget.startsWith('/admin')));
+            (userRole === 'super_admin' &&
+              (redirectTarget.startsWith('/dashboard') || redirectTarget.startsWith('/admin')));
           if (isTargetValidForRole) {
             destination = redirectTarget;
           }
         }
-        router.push(destination);
-        router.refresh();
+        if (typeof window !== 'undefined') {
+          window.location.assign(destination);
+        } else {
+          router.push(destination);
+          router.refresh();
+        }
       } catch {
         setCodeError('Terjadi kesalahan jaringan saat memproses login.');
         toast.error('Terjadi kesalahan jaringan saat memproses login.');
@@ -258,7 +263,8 @@ export default function UserAuthForm({ previewMode = false }: { previewMode?: bo
       {isFormLocked && (
         <div className='p-3 rounded-lg bg-destructive/10 border border-destructive/20 text-destructive text-xs font-medium'>
           Peringatan Keamanan: Terlalu banyak percobaan login gagal. Mohon tunggu{' '}
-          <span className='font-bold tabular-nums'>{lockoutSeconds}</span> detik sebelum mencoba kembali.
+          <span className='font-bold tabular-nums'>{lockoutSeconds}</span> detik sebelum mencoba
+          kembali.
         </div>
       )}
 
@@ -348,17 +354,14 @@ export default function UserAuthForm({ previewMode = false }: { previewMode?: bo
               <div className='rounded-lg bg-muted/60 px-3 py-2 text-xs leading-relaxed text-muted-foreground border border-border/50 flex items-start gap-2'>
                 <Icons.circleCheck className='size-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5' />
                 <span>
-                  Akun sivitas aktif di sistem KALIBRA. Silakan masukkan kata sandi Anda di bawah untuk masuk.
+                  Akun sivitas aktif di sistem KALIBRA. Silakan masukkan kata sandi Anda di bawah
+                  untuk masuk.
                 </span>
               </div>
             </div>
           )}
 
-          {codeError && (
-            <FieldError id='code-error'>
-              {codeError}
-            </FieldError>
-          )}
+          {codeError && <FieldError id='code-error'>{codeError}</FieldError>}
         </Field>
 
         {/* JIKA MAHASISWA DITEMUKAN DI PDDIKTI TAPI BELUM MEMILIKI AKUN */}
@@ -391,7 +394,8 @@ export default function UserAuthForm({ previewMode = false }: { previewMode?: bo
             <div className='rounded-lg bg-muted/60 px-3 py-2 text-xs leading-relaxed text-muted-foreground border border-border/50 flex items-start gap-2'>
               <Icons.info className='size-4 text-primary shrink-0 mt-0.5' />
               <span>
-                NIM Anda terverifikasi di PDDikti Kemdiktisaintek. Akun belum aktif di KALIBRA, silakan lakukan registrasi untuk membuat kata sandi Anda.
+                NIM Anda terverifikasi di PDDikti Kemdiktisaintek. Akun belum aktif di KALIBRA,
+                silakan lakukan registrasi untuk membuat kata sandi Anda.
               </span>
             </div>
 
@@ -417,7 +421,10 @@ export default function UserAuthForm({ previewMode = false }: { previewMode?: bo
               </button>
             </div>
           </div>
-        ) : identityResult && !identityResult.terdaftar && !identityResult.nama && (code.trim().length === 10 || code.trim().length === 16) ? (
+        ) : identityResult &&
+          !identityResult.terdaftar &&
+          !identityResult.nama &&
+          (code.trim().length === 10 || code.trim().length === 16) ? (
           /* JIKA NOMOR SAMA SEKALI TIDAK DITEMUKAN BAIK DI DB MAUPUN PDDIKTI */
           <div className='rounded-xl border border-border/80 bg-card/80 dark:bg-muted/30 p-4 text-left animate-in fade-in-50 slide-in-from-top-1 duration-200 space-y-3.5 shadow-xs'>
             <div className='flex items-start gap-3'>
@@ -500,11 +507,7 @@ export default function UserAuthForm({ previewMode = false }: { previewMode?: bo
                   )}
                 </button>
               </div>
-              {passwordError && (
-                <FieldError id='password-error'>
-                  {passwordError}
-                </FieldError>
-              )}
+              {passwordError && <FieldError id='password-error'>{passwordError}</FieldError>}
             </Field>
 
             {/* Checkbox Ingat Saya */}
@@ -534,11 +537,7 @@ export default function UserAuthForm({ previewMode = false }: { previewMode?: bo
           disabled={isFormLocked || loading}
           className='mt-2 w-full font-semibold'
         >
-          {isFormLocked
-            ? `Terkunci (${lockoutSeconds}s)`
-            : loading
-              ? 'Memproses…'
-              : 'Masuk'}
+          {isFormLocked ? `Terkunci (${lockoutSeconds}s)` : loading ? 'Memproses…' : 'Masuk'}
         </LoadingButton>
       )}
     </form>

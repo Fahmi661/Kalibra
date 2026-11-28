@@ -4,6 +4,7 @@ import { SESSION_COOKIE_NAME, ROLE_COOKIE_NAME } from './lib/auth/constants';
 
 const PUBLIC_PREFIXES = [
   '/_next',
+  '/api/public',
   '/api/search',
   '/api/auth/login',
   '/api/auth/register',
@@ -41,7 +42,14 @@ export function proxy(req: NextRequest) {
   // 3. Tangani rute publik (landing, login, register)
   if (PUBLIC_EXACT_ROUTES.includes(pathname)) {
     // Jika user sudah memiliki sesi aktif dan mencoba membuka /login atau /register
-    if (sessionToken && userRole && (pathname === '/login' || pathname === '/register' || pathname === '/masuk' || pathname === '/registrasi')) {
+    if (
+      sessionToken &&
+      userRole &&
+      (pathname === '/login' ||
+        pathname === '/register' ||
+        pathname === '/masuk' ||
+        pathname === '/registrasi')
+    ) {
       const destination =
         userRole === 'pelapor'
           ? '/pelapor/dashboard'
@@ -100,13 +108,14 @@ export function proxy(req: NextRequest) {
       }
     }
 
-    // Pimpinan: HANYA boleh mengakses /pimpinan/*
+    // Pimpinan: HANYA boleh mengakses /pimpinan/* (kecuali /pimpinan/users yang telah dihapus)
     if (userRole === 'pimpinan') {
       if (
         pathname.startsWith('/dashboard') ||
         pathname.startsWith('/admin') ||
         pathname.startsWith('/pelapor') ||
-        pathname.startsWith('/teknisi')
+        pathname.startsWith('/teknisi') ||
+        pathname.startsWith('/pimpinan/users')
       ) {
         return NextResponse.redirect(new URL('/pimpinan/dashboard', req.url));
       }

@@ -37,7 +37,11 @@ export default function AppSidebar() {
   const router = useRouter();
   const filteredGroups = useFilteredNavGroups(navGroups);
 
-  const [currentUser, setCurrentUser] = React.useState<{ nama: string; email: string; initials: string }>({
+  const [currentUser, setCurrentUser] = React.useState<{
+    nama: string;
+    email: string;
+    initials: string;
+  }>({
     nama: `Admin ${APP_NAME}`,
     email: 'admin.sarpras@unj.ac.id',
     initials: 'AD'
@@ -141,36 +145,48 @@ export default function AppSidebar() {
                 render={
                   <SidebarMenuButton
                     size='lg'
-                    className='data-popup-open:bg-sidebar-accent data-popup-open:text-sidebar-accent-foreground'
+                    tooltip={`${currentUser.nama} (${currentUser.email})`}
+                    title={`${currentUser.nama} — ${currentUser.email}`}
+                    className='h-auto min-h-12 py-2 data-popup-open:bg-sidebar-accent data-popup-open:text-sidebar-accent-foreground'
                   />
                 }
               >
                 <div className='bg-primary/10 text-primary flex aspect-square size-8 shrink-0 items-center justify-center rounded-lg font-bold text-xs'>
                   {currentUser.initials}
                 </div>
-                <div className='grid flex-1 min-w-0 text-left text-sm leading-tight group-data-[collapsible=icon]:hidden'>
-                  <span className='truncate font-medium'>{currentUser.nama}</span>
-                  <span className='text-muted-foreground truncate text-xs'>
+                <div className='grid flex-1 min-w-0 text-left leading-tight group-data-[collapsible=icon]:hidden'>
+                  <span
+                    className='line-clamp-2 break-words text-xs font-semibold leading-snug text-foreground'
+                    title={currentUser.nama}
+                  >
+                    {currentUser.nama}
+                  </span>
+                  <span
+                    className='text-muted-foreground truncate text-[11px] mt-0.5'
+                    title={currentUser.email}
+                  >
                     {currentUser.email}
                   </span>
                 </div>
                 <Icons.chevronsDown className='ml-auto size-4 shrink-0' />
               </DropdownMenuTrigger>
               <DropdownMenuContent
-                className='w-(--anchor-width) min-w-56 rounded-lg'
+                className='w-(--anchor-width) min-w-60 rounded-lg'
                 side='bottom'
                 align='end'
                 sideOffset={4}
               >
                 <DropdownMenuGroup>
                   <DropdownMenuLabel className='p-0 font-normal'>
-                    <div className='flex items-center gap-2 px-2 py-1.5 text-left text-sm'>
-                      <div className='bg-primary/10 text-primary flex aspect-square size-8 items-center justify-center rounded-lg font-bold text-xs'>
+                    <div className='flex items-start gap-2.5 px-2.5 py-2 text-left text-sm'>
+                      <div className='bg-primary/10 text-primary flex aspect-square size-8 shrink-0 items-center justify-center rounded-lg font-bold text-xs mt-0.5'>
                         {currentUser.initials}
                       </div>
-                      <div className='grid flex-1 leading-tight'>
-                        <span className='truncate font-semibold'>{currentUser.nama}</span>
-                        <span className='text-muted-foreground truncate text-xs'>
+                      <div className='grid flex-1 min-w-0 leading-tight'>
+                        <span className='whitespace-normal break-words text-xs font-semibold text-foreground leading-snug'>
+                          {currentUser.nama}
+                        </span>
+                        <span className='text-muted-foreground break-all text-[11px] mt-0.5'>
                           {currentUser.email}
                         </span>
                       </div>
@@ -187,6 +203,10 @@ export default function AppSidebar() {
                     <Icons.product className='mr-2 h-4 w-4' />
                     Laporan Fasilitas
                   </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => router.push('/dashboard/profil')}>
+                    <Icons.user className='mr-2 h-4 w-4' />
+                    Profil
+                  </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => router.push('/dashboard/notifications')}>
                     <Icons.notification className='mr-2 h-4 w-4' />
                     Notifikasi
@@ -196,8 +216,12 @@ export default function AppSidebar() {
                 <DropdownMenuItem
                   onClick={async () => {
                     await fetch('/api/auth/logout', { method: 'POST' }).catch(() => {});
-                    router.push('/login');
-                    router.refresh();
+                    if (typeof window !== 'undefined') {
+                      window.location.assign('/login');
+                    } else {
+                      router.push('/login');
+                      router.refresh();
+                    }
                   }}
                   className='text-destructive focus:text-destructive'
                 >

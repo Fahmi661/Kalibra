@@ -64,14 +64,46 @@ const latestBelumSelesai = pimpinanBelumSelesaiData[pimpinanBelumSelesaiData.len
 
 // 2. Data Donut Kategori Kerusakan (Total = 248)
 export const pimpinanKategoriData = [
-  { kategori: 'ac', count: 78, fill: 'var(--color-ac)' },
-  { kategori: 'listrik', count: 62, fill: 'var(--color-listrik)' },
-  { kategori: 'multimedia', count: 45, fill: 'var(--color-multimedia)' },
-  { kategori: 'plumbing', count: 38, fill: 'var(--color-plumbing)' },
-  { kategori: 'furniture', count: 25, fill: 'var(--color-furniture)' }
+  {
+    kategori: 'ac',
+    label: 'AC / Pendingin Ruangan',
+    count: 78,
+    fill: 'var(--color-ac)',
+    color: 'var(--chart-1)'
+  },
+  {
+    kategori: 'listrik',
+    label: 'Listrik',
+    count: 62,
+    fill: 'var(--color-listrik)',
+    color: 'var(--chart-2)'
+  },
+  {
+    kategori: 'multimedia',
+    label: 'Multimedia / Audio Visual',
+    count: 45,
+    fill: 'var(--color-multimedia)',
+    color: 'var(--chart-3)'
+  },
+  {
+    kategori: 'plumbing',
+    label: 'Plumbing / Saluran Air',
+    count: 38,
+    fill: 'var(--color-plumbing)',
+    color: 'var(--chart-4)'
+  },
+  {
+    kategori: 'furniture',
+    label: 'Furniture / Mebel',
+    count: 25,
+    fill: 'var(--color-furniture)',
+    color: 'var(--chart-5)'
+  }
 ];
 
-// 3. Matriks Gedung x Kategori Kerusakan (Peta Panas / Heatmap)
+const pimpinanKategoriTotal = pimpinanKategoriData.reduce((sum, item) => sum + item.count, 0);
+
+// 3. Matriks Gedung x Kategori Kerusakan Kampus A / FT UNJ (Peta Panas / Heatmap)
 // Kolom: AC (78), Listrik (62), Multimedia (45), Plumbing (38), Furniture (25) -> Total 248
 export const heatmapCategories = [
   { key: 'ac', label: 'AC', icon: Icons.snowflake },
@@ -82,12 +114,36 @@ export const heatmapCategories = [
 ] as const;
 
 export const heatmapMatrix = [
-  { gedung: 'Dewi Sartika', values: { ac: 22, listrik: 14, multimedia: 14, plumbing: 7, furniture: 5 } },
-  { gedung: 'Bung Hatta', values: { ac: 17, listrik: 13, multimedia: 9, plumbing: 8, furniture: 4 } },
-  { gedung: 'Ki Hajar Dewantara', values: { ac: 14, listrik: 11, multimedia: 7, plumbing: 8, furniture: 4 } },
-  { gedung: 'RA Kartini', values: { ac: 12, listrik: 10, multimedia: 6, plumbing: 5, furniture: 5 } },
-  { gedung: 'Sertifikasi Guru', values: { ac: 8, listrik: 8, multimedia: 5, plumbing: 4, furniture: 4 } },
-  { gedung: 'Lainnya', values: { ac: 5, listrik: 6, multimedia: 4, plumbing: 6, furniture: 3 } }
+  {
+    gedung: 'Gedung Dewi Sartika',
+    ruangRawan: 'R. 402 & Aula Lt. 2',
+    values: { ac: 22, listrik: 14, multimedia: 14, plumbing: 7, furniture: 5 }
+  },
+  {
+    gedung: 'Gedung Bung Hatta',
+    ruangRawan: 'Koridor Lt. 2 & R. 308',
+    values: { ac: 17, listrik: 13, multimedia: 9, plumbing: 8, furniture: 4 }
+  },
+  {
+    gedung: 'Gedung L (Lab & Bengkel FT)',
+    ruangRawan: 'Lab Elektro & Workshop Lt. 1',
+    values: { ac: 14, listrik: 11, multimedia: 7, plumbing: 8, furniture: 4 }
+  },
+  {
+    gedung: 'Ki Hajar Dewantara',
+    ruangRawan: 'Lab Microteaching Lt. 3',
+    values: { ac: 12, listrik: 10, multimedia: 6, plumbing: 5, furniture: 5 }
+  },
+  {
+    gedung: 'Gedung RA Kartini',
+    ruangRawan: 'R. 205 & Musholla Lt. 1',
+    values: { ac: 8, listrik: 8, multimedia: 5, plumbing: 4, furniture: 4 }
+  },
+  {
+    gedung: 'Gedung Sertifikasi Guru',
+    ruangRawan: 'R. Rapat 301 & Lab Jaringan',
+    values: { ac: 5, listrik: 6, multimedia: 4, plumbing: 6, furniture: 3 }
+  }
 ];
 
 // Hitung total baris per gedung
@@ -125,14 +181,7 @@ const maxCell = (() => {
 
 function DottedBackgroundPattern({ id = 'pattern-dots' }: { id?: string }) {
   return (
-    <pattern
-      id={id}
-      x='0'
-      y='0'
-      width='10'
-      height='10'
-      patternUnits='userSpaceOnUse'
-    >
+    <pattern id={id} x='0' y='0' width='10' height='10' patternUnits='userSpaceOnUse'>
       <circle className='dark:text-muted/40 text-muted' cx='2' cy='2' r='1' fill='currentColor' />
     </pattern>
   );
@@ -307,22 +356,20 @@ export function PimpinanKategoriChart() {
         <CardHeader className='items-center pb-0'>
           <CardTitle>
             Kategori Kerusakan
-            <Badge variant='outline'>
-              Semester Ini
-            </Badge>
+            <Badge variant='outline'>Semester Ini</Badge>
           </CardTitle>
           <CardDescription>Distribusi laporan fasilitas semester ini</CardDescription>
         </CardHeader>
-        <CardContent className='flex flex-1 items-center justify-center pb-0'>
+        <CardContent className='flex flex-1 flex-col items-center justify-between gap-4 pb-5 pt-2'>
           <ChartContainer
             config={kategoriConfig}
-            className='[&_.recharts-text]:fill-background mx-auto aspect-square max-h-[300px] min-h-[250px]'
+            className='[&_.recharts-text]:fill-background mx-auto aspect-square w-full max-h-[240px] min-h-[210px]'
           >
             <PieChart>
-              <ChartTooltip content={<ChartTooltipContent nameKey='count' hideLabel />} />
+              <ChartTooltip content={<ChartTooltipContent nameKey='kategori' hideLabel />} />
               <Pie
                 data={pimpinanKategoriData}
-                innerRadius={30}
+                innerRadius={38}
                 dataKey='count'
                 nameKey='kategori'
                 radius={10}
@@ -344,6 +391,38 @@ export function PimpinanKategoriChart() {
               </Pie>
             </PieChart>
           </ChartContainer>
+
+          {/* Legenda & Persentase Kategori Kerusakan */}
+          <div className='w-full space-y-2 border-t pt-3'>
+            <div className='flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-muted-foreground px-1'>
+              <span>Kategori Kerusakan</span>
+              <span>Jumlah &amp; Persentase</span>
+            </div>
+            <div className='space-y-1.5'>
+              {pimpinanKategoriData.map((item) => {
+                const pct = ((item.count / pimpinanKategoriTotal) * 100).toFixed(1);
+                return (
+                  <div
+                    key={item.kategori}
+                    className='flex items-center justify-between gap-2 rounded-md px-1.5 py-1 text-xs hover:bg-muted/40 transition-colors'
+                  >
+                    <div className='flex items-center gap-2 min-w-0'>
+                      <span
+                        className='size-2.5 rounded-full shrink-0'
+                        style={{ backgroundColor: item.color }}
+                        aria-hidden='true'
+                      />
+                      <span className='font-medium text-foreground truncate'>{item.label}</span>
+                    </div>
+                    <div className='flex items-center gap-2 shrink-0 tabular-nums'>
+                      <span className='font-semibold text-foreground'>{item.count}</span>
+                      <span className='text-muted-foreground w-11 text-right'>({pct}%)</span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </CardContent>
       </Card>
     </motion.div>
@@ -391,18 +470,18 @@ export function TitikRawanKerusakanChart() {
             </Button>
           </div>
           <CardDescription>
-            Jumlah laporan per gedung dan kategori semester ini.
+            Distribusi titik rawan gedung dan ruangan Kampus A / FT UNJ per kategori semester ini.
           </CardDescription>
         </CardHeader>
         <CardContent className='flex-1 flex flex-col justify-between pb-4'>
-          {/* Heatmap Grid Container - responsif tanpa horizontal scroll di halaman */}
+          {/* Heatmap Grid Container - responsif, tanpa teks gedung terpotong */}
           <div className='w-full overflow-x-auto'>
-            <div className='min-w-[460px] space-y-1.5'>
+            <div className='min-w-[540px] space-y-2'>
               {/* Header Kolom */}
-              <div className='grid grid-cols-[130px_repeat(5,1fr)_48px] gap-1.5 items-center pb-1 text-center text-xs font-semibold text-muted-foreground'>
+              <div className='grid grid-cols-[190px_repeat(5,minmax(54px,1fr))_50px] gap-1.5 items-center pb-1.5 border-b border-border/40 text-center text-xs font-semibold text-muted-foreground'>
                 <div className='flex items-center gap-1.5 text-left pl-1 font-medium'>
-                  <Icons.mapPin className='size-3 text-muted-foreground/70' />
-                  <span>Lokasi</span>
+                  <Icons.mapPin className='size-3 text-muted-foreground/70 shrink-0' />
+                  <span>Gedung &amp; Ruang Rawan</span>
                 </div>
                 {heatmapCategories.map((cat) => {
                   const Icon = cat.icon;
@@ -411,13 +490,13 @@ export function TitikRawanKerusakanChart() {
                     <span
                       key={cat.key}
                       className={cn(
-                        'flex items-center justify-center gap-1 truncate transition-colors duration-200',
+                        'flex items-center justify-center gap-1 whitespace-nowrap transition-colors duration-200',
                         isColActive ? 'text-primary font-bold' : 'text-muted-foreground'
                       )}
                     >
                       <Icon
                         className={cn(
-                          'size-3 hidden sm:inline-block',
+                          'size-3 hidden sm:inline-block shrink-0',
                           isColActive ? 'text-primary' : 'text-muted-foreground/60'
                         )}
                       />
@@ -434,31 +513,33 @@ export function TitikRawanKerusakanChart() {
                 return (
                   <div
                     key={row.gedung}
-                    className='grid grid-cols-[130px_repeat(5,1fr)_48px] gap-1.5 items-center'
+                    className='grid grid-cols-[190px_repeat(5,minmax(54px,1fr))_50px] gap-1.5 items-center'
                   >
-                    <span
-                      className={cn(
-                        'text-xs font-medium truncate pl-1 transition-colors duration-200',
-                        isRowActive ? 'text-primary font-bold' : 'text-foreground'
-                      )}
-                    >
-                      {row.gedung}
-                    </span>
+                    <div className='pl-1 pr-1 min-w-0'>
+                      <span
+                        className={cn(
+                          'text-xs font-semibold block leading-snug transition-colors duration-200',
+                          isRowActive ? 'text-primary font-bold' : 'text-foreground'
+                        )}
+                      >
+                        {row.gedung}
+                      </span>
+                      <span className='text-[10px] text-muted-foreground block leading-tight mt-0.5'>
+                        {row.ruangRawan}
+                      </span>
+                    </div>
 
                     {heatmapCategories.map((cat, colIdx) => {
                       const val = row.values[cat.key];
                       // Formula intensitas sesuai spesifikasi: P = 10 + 75 * (val / maxCell)
                       const p = Math.round(10 + 75 * (val / maxCell.count));
-                      const isMax =
-                        row.gedung === maxCell.gedung && cat.label === maxCell.kategori;
+                      const isMax = row.gedung === maxCell.gedung && cat.label === maxCell.kategori;
                       const isHovered =
                         hoveredCell?.gedung === row.gedung && hoveredCell?.catKey === cat.key;
                       const isSameRow = hoveredCell?.gedung === row.gedung;
                       const isSameCol = hoveredCell?.catKey === cat.key;
-                      const tierIndex =
-                        p < 25 ? 0 : p < 45 ? 1 : p < 60 ? 2 : p < 75 ? 3 : 4;
-                      const isTierActive =
-                        hoveredTier !== null && hoveredTier === tierIndex;
+                      const tierIndex = p < 25 ? 0 : p < 45 ? 1 : p < 60 ? 2 : p < 75 ? 3 : 4;
+                      const isTierActive = hoveredTier !== null && hoveredTier === tierIndex;
                       const isDimmed =
                         (hoveredCell !== null && !isHovered && !isSameRow && !isSameCol) ||
                         (hoveredTier !== null && !isTierActive);
@@ -498,8 +579,7 @@ export function TitikRawanKerusakanChart() {
                           }}
                           className={cn(
                             'relative flex items-center justify-center py-2 rounded-md text-xs font-semibold text-foreground select-none cursor-pointer transition-all duration-200',
-                            isHovered &&
-                              'ring-2 ring-primary shadow-lg shadow-primary/25 z-20',
+                            isHovered && 'ring-2 ring-primary shadow-lg shadow-primary/25 z-20',
                             isMax && !hoveredCell && 'ring-1 ring-primary/60 shadow-xs'
                           )}
                           title={`${row.gedung}, ${cat.label}: ${val} laporan`}
@@ -546,11 +626,9 @@ export function TitikRawanKerusakanChart() {
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                className='grid grid-cols-[130px_repeat(5,1fr)_48px] gap-1.5 items-center pt-1.5 border-t border-border/50'
+                className='grid grid-cols-[190px_repeat(5,minmax(54px,1fr))_50px] gap-1.5 items-center pt-1.5 border-t border-border/50'
               >
-                <span className='text-xs font-bold text-muted-foreground pl-1'>
-                  Total
-                </span>
+                <span className='text-xs font-bold text-muted-foreground pl-1'>Total</span>
                 {heatmapColTotals.map((col) => {
                   const isColActive = hoveredCell?.catKey === col.key;
                   return (
@@ -620,7 +698,8 @@ export function TitikRawanKerusakanChart() {
                       {hoveredCell.catLabel}:{' '}
                       <strong className='text-foreground'>{hoveredCell.count} laporan</strong>{' '}
                       <span className='text-muted-foreground'>
-                        ({Math.round((hoveredCell.count / hoveredCell.rowTotal) * 100)}% dari gedung ini)
+                        ({Math.round((hoveredCell.count / hoveredCell.rowTotal) * 100)}% dari gedung
+                        ini)
                       </span>
                     </span>
                   </motion.div>
@@ -635,8 +714,9 @@ export function TitikRawanKerusakanChart() {
                   >
                     <span className='size-2 rounded-full bg-primary/70' />
                     <span>
-                      Terbanyak: <strong className='text-foreground'>{maxCell.kategori}</strong> di Gedung{' '}
-                      <strong className='text-foreground'>{maxCell.gedung}</strong> ({maxCell.count} laporan).
+                      Terbanyak: <strong className='text-foreground'>{maxCell.kategori}</strong> di
+                      Gedung <strong className='text-foreground'>{maxCell.gedung}</strong> (
+                      {maxCell.count} laporan).
                     </span>
                   </motion.p>
                 )}
@@ -688,13 +768,7 @@ export function LaporanBelumSelesaiChart() {
               data={pimpinanBelumSelesaiData}
               margin={{ left: -16, right: 12, top: 8, bottom: 4 }}
             >
-              <rect
-                x='0'
-                y='0'
-                width='100%'
-                height='85%'
-                fill='url(#area-pimpinan-pattern-dots)'
-              />
+              <rect x='0' y='0' width='100%' height='85%' fill='url(#area-pimpinan-pattern-dots)' />
               <defs>
                 <DottedBackgroundPattern id='area-pimpinan-pattern-dots' />
                 <linearGradient id='pimpinan-area-smooth-gradient' x1='0' y1='0' x2='0' y2='1'>
@@ -762,7 +836,11 @@ export function LaporanBelumSelesaiChart() {
           <div className='pt-3 text-xs text-muted-foreground border-t border-border/40 mt-3 flex items-center gap-1.5'>
             <span className='size-2 rounded-full bg-amber-500/80 animate-pulse' />
             <span>
-              Puncak <strong className='text-foreground'>{peakBelumSelesai.belumSelesai} laporan</strong> pada {peakBelumSelesai.monthFull}; saat ini <strong className='text-foreground'>{latestBelumSelesai.belumSelesai} laporan</strong> aktif.
+              Puncak{' '}
+              <strong className='text-foreground'>{peakBelumSelesai.belumSelesai} laporan</strong>{' '}
+              pada {peakBelumSelesai.monthFull}; saat ini{' '}
+              <strong className='text-foreground'>{latestBelumSelesai.belumSelesai} laporan</strong>{' '}
+              aktif.
             </span>
           </div>
         </CardContent>

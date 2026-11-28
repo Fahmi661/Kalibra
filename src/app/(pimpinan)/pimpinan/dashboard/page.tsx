@@ -15,6 +15,7 @@ import {
 } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Icons } from '@/components/icons';
+import { getSystemMetrics } from '@/lib/laporan-stats';
 import {
   PimpinanBarGraph,
   PimpinanKategoriChart,
@@ -23,6 +24,59 @@ import {
 } from './components/pimpinan-charts';
 
 export default function PimpinanDashboardPage() {
+  const { satisfaction } = React.useMemo(() => getSystemMetrics(), []);
+
+  const summaryCards = [
+    {
+      desc: 'Total Laporan',
+      val: '248',
+      badge: (
+        <Badge variant='outline'>
+          <Icons.trendingUp className='mr-1 size-3' />
+          +12.5%
+        </Badge>
+      ),
+      footer: 'Akumulasi laporan semester berjalan'
+    },
+    {
+      desc: 'Menunggu Penugasan',
+      val: '18',
+      badge: <Badge variant='secondary'>Antrean</Badge>,
+      footer: 'Verifikasi & disposisi teknisi BPU'
+    },
+    {
+      desc: 'Sedang Diproses',
+      val: '42',
+      badge: <Badge variant='outline'>Dikerjakan</Badge>,
+      footer: 'Penanganan aktif di lapangan'
+    },
+    {
+      desc: 'Telah Selesai',
+      val: '188',
+      badge: (
+        <Badge variant='default'>
+          <Icons.check className='mr-1 size-3' />
+          75.8%
+        </Badge>
+      ),
+      footer: 'Fasilitas berfungsi normal kembali'
+    },
+    {
+      desc: 'Indeks Kepuasan',
+      val: `${satisfaction.averageRating.toFixed(1)}`,
+      valSuffix: '/ 5.0',
+      badge: (
+        <Badge variant='outline'>
+          <Icons.star className='mr-1 size-3 text-amber-500 fill-amber-500' />
+          {satisfaction.csatPercentage}% CSAT
+        </Badge>
+      ),
+      footer: `Dari ${satisfaction.totalReviews} ulasan sivitas FT UNJ`,
+      linkHref: '/pimpinan/kepuasan',
+      linkLabel: 'Ulasan'
+    }
+  ];
+
   return (
     <PageContainer>
       <div className='flex flex-1 flex-col space-y-6 pb-10'>
@@ -31,10 +85,19 @@ export default function PimpinanDashboardPage() {
           <div>
             <h2 className='text-2xl font-bold tracking-tight'>Dashboard Pimpinan</h2>
             <p className='text-muted-foreground text-sm'>
-              Ringkasan eksekutif pemeliharaan fasilitas dan sarana prasarana Universitas Negeri Jakarta.
+              Ringkasan eksekutif pemeliharaan fasilitas, titik rawan gedung, dan indeks kepuasan
+              sivitas FT UNJ.
             </p>
           </div>
-          <div className='flex items-center gap-2'>
+          <div className='flex items-center gap-2 flex-wrap'>
+            <Button
+              variant='outline'
+              render={<Link href='/pimpinan/kepuasan' aria-label='Kepuasan Pelanggan' />}
+              size='sm'
+            >
+              <Icons.star className='mr-1.5 size-4 text-amber-500' />
+              Kepuasan Pelanggan
+            </Button>
             <Button
               variant='outline'
               render={<Link href='/pimpinan/laporan' aria-label='Laporan Fasilitas' />}
@@ -50,44 +113,9 @@ export default function PimpinanDashboardPage() {
           </div>
         </div>
 
-        {/* 4 Summary Cards - Total 248 */}
-        <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4'>
-          {[
-            {
-              desc: 'Total Laporan',
-              val: '248',
-              badge: (
-                <Badge variant='outline'>
-                  <Icons.trendingUp />
-                  +12.5%
-                </Badge>
-              ),
-              footer: 'Akumulasi laporan semester berjalan'
-            },
-            {
-              desc: 'Menunggu Penugasan',
-              val: '18',
-              badge: <Badge variant='secondary'>Antrean</Badge>,
-              footer: 'Memerlukan verifikasi & disposisi teknisi'
-            },
-            {
-              desc: 'Sedang Diproses',
-              val: '42',
-              badge: <Badge variant='outline'>Dikerjakan</Badge>,
-              footer: 'Penanganan aktif oleh teknisi lapangan'
-            },
-            {
-              desc: 'Telah Selesai',
-              val: '188',
-              badge: (
-                <Badge variant='default'>
-                  <Icons.check />
-                  75.8%
-                </Badge>
-              ),
-              footer: 'Fasilitas berfungsi normal kembali'
-            }
-          ].map((item, idx) => (
+        {/* 5 Summary KPI Cards (Termasuk Indeks Kepuasan) */}
+        <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5'>
+          {summaryCards.map((item, idx) => (
             <motion.div
               key={item.desc}
               initial={{ opacity: 0, y: 14 }}
@@ -101,20 +129,33 @@ export default function PimpinanDashboardPage() {
               <Card className='h-full'>
                 <CardHeader>
                   <CardDescription>{item.desc}</CardDescription>
-                  <CardTitle className='text-2xl font-bold tabular-nums sm:text-3xl'>
+                  <CardTitle className='text-2xl font-bold tabular-nums sm:text-3xl whitespace-nowrap'>
                     {item.val}
+                    {item.valSuffix && (
+                      <span className='ml-1 text-sm font-normal text-muted-foreground'>
+                        {item.valSuffix}
+                      </span>
+                    )}
                   </CardTitle>
                   <CardAction>{item.badge}</CardAction>
                 </CardHeader>
-                <CardFooter className='text-xs text-muted-foreground'>
-                  {item.footer}
+                <CardFooter className='text-xs text-muted-foreground flex items-center justify-between gap-2'>
+                  <span>{item.footer}</span>
+                  {item.linkHref && (
+                    <Link
+                      href={item.linkHref}
+                      className='text-primary font-medium hover:underline shrink-0'
+                    >
+                      {item.linkLabel}
+                    </Link>
+                  )}
                 </CardFooter>
               </Card>
             </motion.div>
           ))}
         </div>
 
-        {/* Baris 1: Penanganan Bulanan (Bar) & Kategori Kerusakan (Donut) */}
+        {/* Baris 1: Penanganan Bulanan (Bar) & Kategori Kerusakan (Donut + Legenda) */}
         <div className='grid grid-cols-1 gap-4 lg:grid-cols-7'>
           <div className='col-span-1 lg:col-span-4'>
             <PimpinanBarGraph />
@@ -124,7 +165,7 @@ export default function PimpinanDashboardPage() {
           </div>
         </div>
 
-        {/* Baris 2: Titik Rawan Kerusakan (Peta Panas) & Laporan Belum Selesai (Grafik Area) */}
+        {/* Baris 2: Titik Rawan Kerusakan FT UNJ (Peta Panas) & Laporan Belum Selesai (Grafik Area) */}
         <div className='grid grid-cols-1 gap-4 lg:grid-cols-7'>
           <div className='col-span-1 lg:col-span-4'>
             <TitikRawanKerusakanChart />

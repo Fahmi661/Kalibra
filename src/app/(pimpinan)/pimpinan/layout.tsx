@@ -12,9 +12,12 @@ import { APP_NAME } from '@/lib/brand';
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = {
   title: `Dashboard Pimpinan | ${APP_NAME}`,
-  description: 'Portal pemantauan eksekutif sarana prasarana Fakultas Teknik Universitas Negeri Jakarta.',
+  description:
+    'Portal pemantauan eksekutif sarana prasarana Fakultas Teknik Universitas Negeri Jakarta.',
   robots: {
     index: false,
     follow: false

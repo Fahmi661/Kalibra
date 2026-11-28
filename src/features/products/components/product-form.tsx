@@ -13,6 +13,13 @@ import { toast } from 'sonner';
 import { createProductMutation, updateProductMutation } from '../api/mutations';
 import type { Product } from '../api/types';
 
+const URGENSI_FIELD_OPTIONS = [
+  { label: 'Rendah — Tidak mendesak, penanganan berkala', value: 'Rendah' },
+  { label: 'Sedang — Kendala operasional non-kritis (Default)', value: 'Sedang' },
+  { label: 'Tinggi — Mengganggu kegiatan belajar mengajar', value: 'Tinggi' },
+  { label: 'Darurat — Bahaya keselamatan / operasional lumpuh', value: 'Darurat' }
+];
+
 export default function ProductForm({
   initialData,
   pageTitle
@@ -26,22 +33,22 @@ export default function ProductForm({
   const createMutation = useMutation({
     ...createProductMutation,
     onSuccess: () => {
-      toast.success('Product created');
+      toast.success('Laporan fasilitas berhasil ditambahkan');
       router.push('/dashboard/product');
     },
     onError: () => {
-      toast.error("Couldn't create product. Try again.");
+      toast.error('Gagal membuat data laporan. Coba lagi.');
     }
   });
 
   const updateMutation = useMutation({
     ...updateProductMutation,
     onSuccess: () => {
-      toast.success('Product updated');
+      toast.success('Verifikasi & prioritas laporan berhasil diperbarui');
       router.push('/dashboard/product');
     },
     onError: () => {
-      toast.error("Couldn't update product. Try again.");
+      toast.error('Gagal memperbarui data laporan. Coba lagi.');
     }
   });
 
@@ -50,7 +57,8 @@ export default function ProductForm({
       image: undefined,
       name: initialData?.name ?? '',
       category: initialData?.category ?? '',
-      price: initialData?.price,
+      price: initialData?.price ?? 1,
+      prioritas: initialData?.prioritas ?? 'Sedang',
       description: initialData?.description ?? ''
     } as ProductFormValues,
     validators: {
@@ -61,6 +69,7 @@ export default function ProductForm({
         name: value.name,
         category: value.category,
         price: value.price!,
+        prioritas: value.prioritas,
         description: value.description
       };
 
@@ -92,8 +101,8 @@ export default function ProductForm({
               name='image'
               children={(field) => (
                 <field.FileUploadField
-                  label='Product Image'
-                  description='Upload a product image'
+                  label='Foto Bukti Fasilitas'
+                  description='Unggah foto dokumentasi kerusakan (JPG, PNG, WebP maks. 5MB)'
                   maxSize={5 * 1024 * 1024}
                   maxFiles={4}
                 />
@@ -104,7 +113,11 @@ export default function ProductForm({
               <form.AppField
                 name='name'
                 children={(field) => (
-                  <field.TextField label='Product Name' required placeholder='Enter product name' />
+                  <field.TextField
+                    label='Nama Fasilitas & Lokasi'
+                    required
+                    placeholder='Contoh: AC Split Gedung Dewi Sartika Lt. 4'
+                  />
                 )}
               />
 
@@ -112,10 +125,22 @@ export default function ProductForm({
                 name='category'
                 children={(field) => (
                   <field.SelectField
-                    label='Category'
+                    label='Kategori Kerusakan'
                     required
                     options={categoryOptions}
-                    placeholder='Select category'
+                    placeholder='Pilih kategori'
+                  />
+                )}
+              />
+
+              <form.AppField
+                name='prioritas'
+                children={(field) => (
+                  <field.SelectField
+                    label='Tingkat Urgensi (Kewenangan SuperAdmin)'
+                    required
+                    options={URGENSI_FIELD_OPTIONS}
+                    placeholder='Tetapkan tingkat urgensi'
                   />
                 )}
               />
@@ -124,12 +149,12 @@ export default function ProductForm({
                 name='price'
                 children={(field) => (
                   <field.TextField
-                    label='Price'
+                    label='Total Reports'
                     required
                     type='number'
-                    min={0}
-                    step={0.01}
-                    placeholder='Enter price'
+                    min={1}
+                    step={1}
+                    placeholder='Masukkan jumlah laporan'
                   />
                 )}
               />
@@ -139,9 +164,9 @@ export default function ProductForm({
               name='description'
               children={(field) => (
                 <field.TextareaField
-                  label='Description'
+                  label='Deskripsi Kerusakan'
                   required
-                  placeholder='Enter product description'
+                  placeholder='Masukkan rincian kendala fasilitas...'
                   maxLength={500}
                   rows={4}
                 />
@@ -151,10 +176,10 @@ export default function ProductForm({
 
           <div className='flex justify-end gap-2'>
             <Button type='button' variant='outline' onClick={() => router.back()}>
-              Cancel
+              Batal
             </Button>
             <LoadingButton loading={isPending} type='submit'>
-              {isEdit ? 'Update Product' : 'Add Product'}
+              {isEdit ? 'Simpan Verifikasi & Urgensi' : 'Tambah Laporan'}
             </LoadingButton>
           </div>
         </form>

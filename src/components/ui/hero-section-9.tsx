@@ -143,7 +143,12 @@ export function HeroSection({
   };
 
   return (
-    <section className={cn('relative w-full overflow-hidden bg-background py-10 sm:py-16 lg:py-20', className)}>
+    <section
+      className={cn(
+        'relative w-full overflow-hidden bg-background py-10 sm:py-16 lg:py-20',
+        className
+      )}
+    >
       {/* Interactive WebGL DotGrid Background (20% Opacity) */}
       <div className='pointer-events-none absolute inset-0 z-0 overflow-hidden'>
         <DotGrid
@@ -178,102 +183,6 @@ export function HeroSection({
       />
 
       <div className='container relative z-10 mx-auto max-w-6xl px-4 sm:px-6'>
-        {/* Instruction 4: Center Reveal Content (Hidden in initial state, emerges smoothly on split) */}
-        <motion.div
-          initial={false}
-          animate={{
-            scale: isRevealed ? 1.0 : 0.9,
-            y: isRevealed ? 0 : 25,
-            opacity: isRevealed ? 1 : 0,
-            pointerEvents: isRevealed ? 'auto' : 'none'
-          }}
-          transition={cinematicSpring}
-          className='absolute inset-0 z-30 flex items-center justify-center p-4'
-        >
-          {revealedContent || (
-            <div className='relative max-w-xl w-full rounded-3xl border border-primary/40 bg-card/95 backdrop-blur-2xl p-6 sm:p-8 shadow-2xl text-center space-y-5 overflow-hidden'>
-              {/* 8-Second Auto-Revert Progress Bar */}
-              <div className='absolute top-0 inset-x-0 h-1 bg-muted/60 overflow-hidden'>
-                <motion.div
-                  key={isRevealed ? 'revealed' : 'idle'}
-                  className='h-full bg-primary'
-                  initial={{ width: '100%' }}
-                  animate={{ width: isRevealed ? '0%' : '100%' }}
-                  transition={{ duration: 8, ease: 'linear' }}
-                />
-              </div>
-
-              {/* Status Header Badge */}
-              <div className='flex items-center justify-between gap-2 pt-1'>
-                <span className='inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-[11px] font-semibold text-primary uppercase tracking-wider'>
-                  <span className='size-2 rounded-full bg-primary animate-pulse' />
-                  SISTEM RESPON INSTAN BPU UNJ
-                </span>
-                <span className='inline-flex items-center gap-1 text-[11px] font-mono text-muted-foreground bg-muted/70 px-2.5 py-0.5 rounded-full'>
-                  <Icons.clock className='size-3 text-primary' />
-                  <span>8s auto-revert</span>
-                </span>
-              </div>
-
-              {/* Headline & Description */}
-              <div className='space-y-1.5'>
-                <h3 className='text-xl sm:text-2xl font-extrabold tracking-tight text-foreground'>
-                  Akses Cepat Pemeliharaan Fasilitas
-                </h3>
-                <p className='text-xs sm:text-sm text-muted-foreground max-w-md mx-auto leading-relaxed'>
-                  Layanan darurat terhubung langsung ke 42+ teknisi lapangan. Masukkan nomor tiket atau ajukan laporan penanganan segera.
-                </p>
-              </div>
-
-              {/* Quick Search & Ticket Action (MiroFish Style) */}
-              <div className='flex flex-col sm:flex-row items-center gap-2 max-w-md mx-auto w-full pt-1'>
-                <div className='relative w-full'>
-                  <Icons.search className='absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground' />
-                  <input
-                    type='text'
-                    value={quickQuery}
-                    onChange={(e) => setQuickQuery(e.target.value)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter') {
-                        e.preventDefault();
-                        handleSearchSubmit();
-                      }
-                    }}
-                    placeholder='Cari nomor tiket (contoh: LAP-2026-001)...'
-                    className='w-full pl-10 pr-4 py-2.5 rounded-full bg-muted/60 border border-border/80 text-foreground text-xs sm:text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all'
-                  />
-                </div>
-                <Button
-                  type='button'
-                  onClick={handleSearchSubmit}
-                  className='rounded-full px-5 py-2.5 font-semibold text-xs sm:text-sm bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm shrink-0 w-full sm:w-auto cursor-pointer'
-                >
-                  Cek Status
-                </Button>
-              </div>
-
-              {/* Shortcuts & Revert Controls */}
-              <div className='flex items-center justify-center gap-3 pt-2 text-xs'>
-                <Link
-                  href='/login'
-                  className='inline-flex items-center gap-1 font-semibold text-primary hover:underline'
-                >
-                  <span>Buat Laporan Baru</span>
-                  <Icons.chevronRight className='size-3.5' />
-                </Link>
-                <span className='text-muted-foreground/40'>•</span>
-                <button
-                  type='button'
-                  onClick={() => setIsRevealed(false)}
-                  className='text-muted-foreground hover:text-foreground transition-colors cursor-pointer font-medium'
-                >
-                  Tutup Sekarang (Kembali)
-                </button>
-              </div>
-            </div>
-          )}
-        </motion.div>
-
         {/* HERO MAIN ROW */}
         <div className='grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-8'>
           {/* Instruction 3: Left Column (Heading, Subtitle, Actions) Slides Up (-40px) & Fades Out */}

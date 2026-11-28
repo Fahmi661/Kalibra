@@ -12,10 +12,11 @@ export const productSchema = z.object({
       (files) => ACCEPTED_IMAGE_TYPES.includes(files?.[0]?.type),
       '.jpg, .jpeg, .png and .webp files are accepted.'
     ),
-  name: z.string().min(2, 'Product name must be at least 2 characters.'),
-  category: z.string().min(1, 'Please select a category'),
-  price: z.number({ message: 'Price is required' }),
-  description: z.string().min(10, 'Description must be at least 10 characters.')
+  name: z.string().min(2, 'Nama fasilitas minimal 2 karakter.'),
+  category: z.string().min(1, 'Silakan pilih kategori kerusakan.'),
+  price: z.number({ message: 'Total Reports wajib diisi.' }),
+  prioritas: z.enum(['Rendah', 'Sedang', 'Tinggi', 'Darurat']),
+  description: z.string().min(10, 'Deskripsi minimal 10 karakter.')
 });
 
 export type ProductFormValues = {
@@ -23,5 +24,6 @@ export type ProductFormValues = {
   name: string;
   category: string;
   price: number | undefined;
+  prioritas: 'Rendah' | 'Sedang' | 'Tinggi' | 'Darurat';
   description: string;
 };

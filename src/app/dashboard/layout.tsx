@@ -9,9 +9,12 @@ import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { getCurrentUser } from '@/lib/auth/server-session';
 
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = {
-  title: 'Next Shadcn Dashboard Starter',
-  description: 'Basic dashboard with Next.js and Shadcn',
+  title: 'Dashboard SuperAdmin | KALIBRA',
+  description:
+    'Panel kendali operasional sarana prasarana Fakultas Teknik Universitas Negeri Jakarta.',
   robots: {
     index: false,
     follow: false

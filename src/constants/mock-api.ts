@@ -7,13 +7,16 @@ import { matchSorter } from 'match-sorter'; // For filtering
 
 export const delay = (_ms?: number) => Promise.resolve();
 
-// Define the shape of Product data
+// Define the shape of Facility Report / Product data
+export type UrgensiLaporan = 'Rendah' | 'Sedang' | 'Tinggi' | 'Darurat';
+
 export type Product = {
   photo_url: string;
   name: string;
   description: string;
   created_at: string;
   price: number;
+  prioritas?: UrgensiLaporan;
   id: number;
   category: string;
   updated_at: string;
@@ -57,9 +60,9 @@ function generateRandomProductData(id: number): Product {
       desc: 'Terjadi percikan api saat dicolokkan perangkat audio.'
     },
     {
-      name: 'Access Point WiFi Sinyal Lemah (Gedung Pascasarjana Lt. 2)',
+      name: 'Access Point WiFi Sinyal Lemah (Gedung L Lab & Bengkel FT Lt. 2)',
       category: 'Jaringan & WiFi',
-      desc: 'Koneksi internet civitas sering terputus-putus.'
+      desc: 'Koneksi internet civitas di ruang praktikum sering terputus-putus.'
     },
     {
       name: 'Plafon Gypsum Rembes Air Hujan (Gedung Dewi Sartika Lt. 6)',
@@ -84,13 +87,15 @@ function generateRandomProductData(id: number): Product {
   ];
 
   const item = facilityItems[(id - 1) % facilityItems.length];
+  const defaultPrioritasList: UrgensiLaporan[] = ['Sedang', 'Tinggi', 'Darurat', 'Rendah'];
 
   return {
     id,
     name: item.name,
     description: item.desc,
     created_at: faker.date.between({ from: '2026-01-01', to: '2026-10-20' }).toISOString(),
-    price: parseFloat(faker.commerce.price({ min: 100, max: 2500, dec: 0 })),
+    price: ((id * 7) % 28) + 2,
+    prioritas: defaultPrioritasList[(id - 1) % defaultPrioritasList.length],
     photo_url: `https://api.slingacademy.com/public/sample-products/${(id % 20) + 1}.png`,
     category: item.category,
     updated_at: faker.date.recent().toISOString()

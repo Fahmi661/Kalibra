@@ -21,10 +21,10 @@ export const navPimpinan: NavGroup[] = [
         items: []
       },
       {
-        title: 'Sivitas & Teknisi',
-        url: '/pimpinan/users',
-        icon: 'teams',
-        shortcut: ['u', 'u'],
+        title: 'Kepuasan Pelanggan',
+        url: '/pimpinan/kepuasan',
+        icon: 'star',
+        shortcut: ['k', 'p'],
         isActive: false,
         items: []
       },
@@ -39,20 +39,26 @@ export const navPimpinan: NavGroup[] = [
     ]
   },
   {
-    label: 'Akun & Notifikasi',
+    label: 'Profil',
     items: [
       {
-        title: 'Profil Pimpinan',
+        title: 'Profil',
         url: '/pimpinan/profil',
         icon: 'user',
         isActive: false,
         shortcut: ['p', 'r'],
         items: []
-      },
+      }
+    ]
+  },
+  {
+    label: 'Notifikasi',
+    items: [
       {
         title: 'Notifikasi',
         url: '/pimpinan/notifikasi',
         icon: 'notification',
+        isActive: false,
         shortcut: ['n', 'n'],
         items: []
       }

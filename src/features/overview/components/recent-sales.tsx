@@ -1,11 +1,5 @@
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import {
-  Card,
-  CardHeader,
-  CardContent,
-  CardTitle,
-  CardDescription
-} from '@/components/ui/card';
+import { Card, CardHeader, CardContent, CardTitle, CardDescription } from '@/components/ui/card';
 import { StatusBadge } from '@/features/role-common/components/status-badge';
 
 const laporanData = [
@@ -38,10 +32,10 @@ const laporanData = [
     status: 'Selesai'
   },
   {
-    lokasi: 'Toilet Gedung FIK Kampus B',
+    lokasi: 'Toilet Gedung L FT (Kampus A)',
     item: 'Keran Air Patah & Rembes',
     avatar: 'https://api.slingacademy.com/public/sample-users/5.png',
-    fallback: 'FI',
+    fallback: 'FT',
     status: 'Selesai'
   }
 ];
