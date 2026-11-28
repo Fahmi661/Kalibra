@@ -18,19 +18,6 @@ Platform terpadu untuk pelaporan, monitoring, dan penanganan sarana prasarana ka
 
 ---
 
-## Daftar Isi
-
-1. [Ringkasan](#1-ringkasan)
-2. [Filosofi Arsitektur: Tanpa LLM](#2-filosofi-arsitektur-tanpa-llm)
-3. [Arsitektur Sistem](#3-arsitektur-sistem)
-4. [Aktor dan Hak Akses (RBAC)](#4-aktor-dan-hak-akses-rbac)
-5. [Siklus Hidup Laporan](#5-siklus-hidup-laporan)
-6. [Autentikasi dan Integrasi PDDikti](#6-autentikasi-dan-integrasi-pddikti)
-7. [Keamanan](#7-keamanan)
-8. [Standar Desain UI](#8-standar-desain-ui)
-9. [Struktur Direktori](#9-struktur-direktori)
-10. [Instalasi dan Menjalankan](#10-instalasi-dan-menjalankan)
-
 ---
 
 ## 1. Ringkasan
