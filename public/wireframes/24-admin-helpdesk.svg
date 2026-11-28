@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1100" width="1920" height="1100">
+  <rect width="1920" height="1100" fill="#f1f5f9"/>
+  
+    <g transform="translate(40, 20)">
+      <rect width="1840" height="64" rx="8" fill="#0f172a"/>
+      <rect x="0" y="60" width="1840" height="4" rx="2" fill="#2563eb"/>
+      
+      <!-- Brand &amp; Code -->
+      <g transform="translate(24, 18)">
+        <rect width="28" height="28" rx="5" fill="#2563eb"/>
+        <text x="14" y="19" font-family="'Segoe UI', Inter, sans-serif" font-size="14" font-weight="900" fill="#ffffff" text-anchor="middle">K</text>
+        <text x="38" y="19" font-family="'Segoe UI', Inter, sans-serif" font-size="14" font-weight="900" fill="#ffffff" letter-spacing="1">KALIBRA</text>
+        <text x="110" y="19" font-family="'Segoe UI', Inter, sans-serif" font-size="12" fill="#94a3b8">• LOW-FIDELITY WIREFRAME</text>
+      </g>
+
+      <!-- Screen Title -->
+      <g transform="translate(360, 26)">
+        <text x="0" y="12" font-family="'Segoe UI', Inter, sans-serif" font-size="14" font-weight="800" fill="#ffffff">
+          24: HELPDESK LAYANAN OPERASIONAL BPU
+        </text>
+      </g>
+
+      <!-- URL Badge -->
+      <g transform="translate(1470, 16)">
+        <rect width="350" height="32" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+        <text x="16" y="21" font-family="'Segoe UI', monospace" font-size="11" fill="#cbd5e1">🔗 http://kalibra.unj.ac.id/admin/ai-chat</text>
+      </g>
+    </g>
+  
+  
+    <g transform="translate(40, 95)">
+      <!-- Outer Frame -->
+      <rect width="1840" height="980" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" filter="drop-shadow(0 6px 16px rgba(0,0,0,0.06))"/>
+      
+      <!-- Browser Chrome Bar -->
+      <path d="M 0,10 A 10,10 0 0,1 10,0 L 1830,0 A 10,10 0 0,1 1840,10 L 1840,42 L 0,42 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+      
+      <!-- Dots -->
+      <circle cx="22" cy="21" r="5" fill="#cbd5e1"/>
+      <circle cx="38" cy="21" r="5" fill="#cbd5e1"/>
+      <circle cx="54" cy="21" r="5" fill="#cbd5e1"/>
+
+      <!-- URL Input Field -->
+      <rect x="80" y="8" width="560" height="26" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="96" y="25" font-family="'Segoe UI', monospace" font-size="11.5" fill="#475569">🔒 https://kalibra.unj.ac.id/admin/ai-chat</text>
+
+      <text x="1816" y="26" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#64748b" text-anchor="end">
+        KALIBRA • SISTEM PENGELOLAAN FASILITAS KAMPUS UNJ
+      </text>
+
+      <!-- Body Area -->
+      <g transform="translate(0, 42)">
+        <clipPath id="screen-clip-40-95">
+          <rect width="1840" height="938" rx="0"/>
+        </clipPath>
+        <g clip-path="url(#screen-clip-40-95)">
+          
+    
+    <g>
+      <rect width="260" height="980" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+      
+      <!-- Brand Header -->
+      <g transform="translate(20, 20)">
+        <rect width="36" height="36" rx="8" fill="#0f172a"/>
+        <text x="18" y="24" font-family="'Segoe UI', sans-serif" font-size="16" font-weight="900" fill="#ffffff" text-anchor="middle">K</text>
+        <text x="46" y="20" font-family="'Segoe UI', sans-serif" font-size="15" font-weight="900" fill="#0f172a" letter-spacing="0.5">KALIBRA</text>
+        <text x="46" y="34" font-family="'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#64748b">BPU UNJ</text>
+      </g>
+
+      <line x1="0" y1="70" x2="260" y2="70" stroke="#e2e8f0" stroke-width="1.2"/>
+
+      <text x="20" y="94" font-family="'Segoe UI', sans-serif" font-size="10" font-weight="800" fill="#94a3b8" letter-spacing="0.8">MENU UTAMA</text>
+
+      <!-- Menu Items -->
+      
+          <g transform="translate(14, 108)">
+            <rect width="232" height="34" rx="6" fill="transparent"/>
+            <circle cx="16" cy="17" r="4" fill="#94a3b8"/>
+            <text x="30" y="22" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#334155">Dashboard Overview</text>
+          </g>
+        
+          <g transform="translate(14, 150)">
+            <rect width="232" height="34" rx="6" fill="transparent"/>
+            <circle cx="16" cy="17" r="4" fill="#94a3b8"/>
+            <text x="30" y="22" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#334155">Kelola Laporan</text>
+          </g>
+        
+          <g transform="translate(14, 192)">
+            <rect width="232" height="34" rx="6" fill="transparent"/>
+            <circle cx="16" cy="17" r="4" fill="#94a3b8"/>
+            <text x="30" y="22" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#334155">Papan Progres</text>
+          </g>
+        
+          <g transform="translate(14, 234)">
+            <rect width="232" height="34" rx="6" fill="transparent"/>
+            <circle cx="16" cy="17" r="4" fill="#94a3b8"/>
+            <text x="30" y="22" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#334155">Manajemen Pengguna</text>
+          </g>
+        
+          <g transform="translate(14, 276)">
+            <rect width="232" height="34" rx="6" fill="#0f172a"/>
+            <circle cx="16" cy="17" r="4" fill="#ffffff"/>
+            <text x="30" y="22" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#ffffff">Helpdesk Layanan</text>
+          </g>
+        
+          <g transform="translate(14, 318)">
+            <rect width="232" height="34" rx="6" fill="transparent"/>
+            <circle cx="16" cy="17" r="4" fill="#94a3b8"/>
+            <text x="30" y="22" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#334155">Log Sistem</text>
+          </g>
+        
+          <g transform="translate(14, 360)">
+            <rect width="232" height="34" rx="6" fill="transparent"/>
+            <circle cx="16" cy="17" r="4" fill="#94a3b8"/>
+            <text x="30" y="22" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#334155">Pengaturan</text>
+          </g>
+        
+
+      <!-- Bottom System Status -->
+      <g transform="translate(20, 920)">
+        <rect width="220" height="42" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+        <circle cx="16" cy="21" r="4" fill="#10b981"/>
+        <text x="28" y="24" font-family="'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#0f172a">Server BPU: Aktif</text>
+      </g>
+    </g>
+  
+    <g transform="translate(260, 0)">
+      
+    <g>
+      <rect width="1580" height="54" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+      
+      <!-- Breadcrumb -->
+      <text x="24" y="32" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#64748b">
+        Super Admin > Helpdesk Operasional &amp; SOP BPU
+      </text>
+
+      <!-- Search Box -->
+      <rect x="1100" y="11" width="220" height="32" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="1115" y="31" font-family="'Segoe UI', sans-serif" font-size="11.5" fill="#94a3b8">🔍 Cari fasilitas, tiket... (Ctrl+K)</text>
+
+      <!-- Role Badge -->
+      <rect x="1340" y="12" width="105" height="30" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="1392" y="31" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">Super Admin BPU</text>
+
+      <!-- Avatar &amp; Name -->
+      <circle cx="1475" cy="27" r="16" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.2"/>
+      <text x="1475" y="32" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="800" fill="#475569" text-anchor="middle">AF</text>
+      <text x="1500" y="32" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">Raden Sukmono, S.Kom.</text>
+    </g>
+  
+      
+      <g transform="translate(32, 70)">
+        <g>
+          <text x="0" y="22" font-family="'Segoe UI', sans-serif" font-size="22" font-weight="900" fill="#0f172a">
+            Helpdesk Operasional &amp; Basis Pengetahuan SOP BPU
+          </text>
+          <text x="0" y="44" font-family="'Segoe UI', sans-serif" font-size="12.5" fill="#64748b">
+            Panduan penanganan situasi darurat, prosedur eskalasi pihak ketiga/vendor luar, dan FAQ operasional sistem KALIBRA
+          </text>
+        </g>
+
+        <!-- Chat Container -->
+        <g transform="translate(0, 68)">
+          <rect width="1516" height="740" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+          
+          <g transform="translate(32, 24)">
+            <!-- User Prompt (Admin) -->
+            <g transform="translate(820, 0)">
+              <rect width="630" height="74" rx="8" fill="#0f172a"/>
+              <text x="24" y="28" font-family="'Segoe UI', sans-serif" font-size="12.5" fill="#ffffff">
+                Bagaimana SOP jika teknisi lapangan menemukan kerusakan berat yang
+              </text>
+              <text x="24" y="50" font-family="'Segoe UI', sans-serif" font-size="12.5" fill="#ffffff">
+                memerlukan pengadaan suku cadang khusus dan persetujuan PPK BPU?
+              </text>
+              <text x="610" y="66" font-family="'Segoe UI', sans-serif" font-size="10" fill="#94a3b8" text-anchor="end">14:22 • Terkirim</text>
+            </g>
+
+            <!-- AI Bot Response -->
+            <g transform="translate(0, 95)">
+              <circle cx="20" cy="20" r="16" fill="#0f172a"/>
+              <text x="20" y="25" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="900" fill="#ffffff" text-anchor="middle">AI</text>
+              
+              <g transform="translate(50, 0)">
+                <rect width="1050" height="340" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+                <g transform="translate(24, 24)">
+                  <text x="0" y="16" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="900" fill="#0f172a">
+                    Prosedur Operasional Standar (SOP) Eskalasi Kerusakan Berat &amp; Pengadaan Sparepart:
+                  </text>
+                  
+                  <text x="0" y="44" font-family="'Segoe UI', sans-serif" font-size="12" fill="#334155">
+                    Jika teknisi mendeteksi kerusakan yang melampaui persediaan darurat gudang BPU:
+                  </text>
+
+                  <text x="0" y="72" font-family="'Segoe UI', sans-serif" font-size="12" fill="#334155">
+                    1. <tspan font-weight="700">Penerbitan Berita Acara Kerusakan (BAK):</tspan> Teknisi lapangan wajib mengambil foto detail komponen rusak dan mengunggahnya pada menu BAP dengan status "Perlu Suku Cadang Luar".
+                  </text>
+
+                  <text x="0" y="98" font-family="'Segoe UI', sans-serif" font-size="12" fill="#334155">
+                    2. <tspan font-weight="700">Ubah Status Tiket ke Eskalasi Pengadaan:</tspan> Super Admin mengunci tiket pada status "Dalam Pengadaan PPK" agar SLA tidak terhitung terlambat.
+                  </text>
+
+                  <text x="0" y="124" font-family="'Segoe UI', sans-serif" font-size="12" fill="#334155">
+                    3. <tspan font-weight="700">Persetujuan PPK / Wakil Rektor II:</tspan> Sistem KALIBRA akan otomatis meneruskan notifikasi persetujuan biaya ke dashboard Pimpinan BPU.
+                  </text>
+
+                  <text x="0" y="150" font-family="'Segoe UI', sans-serif" font-size="12" fill="#334155">
+                    4. <tspan font-weight="700">Notifikasi Pelapor Sivitas:</tspan> Sivitas pelapor akan menerima pemberitahuan transparan bahwa perbaikan sedang menunggu suku cadang resmi kampus.
+                  </text>
+
+                  <g transform="translate(0, 190)">
+                    
+    <g transform="translate(0, 0)">
+      <rect width="230" height="36" rx="6" fill="#0f172a" stroke="#0f172a" stroke-width="1.2"/>
+      <text x="115" y="22.5" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">📄 Unduh Template Dokumen BAK</text>
+    </g>
+  
+                    
+    <g transform="translate(245, 0)">
+      <rect width="240" height="36" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+      <text x="120" y="22.5" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">🔗 Buka Form Eskalasi Tiket Manual</text>
+    </g>
+  
+                  </g>
+                </g>
+              </g>
+            </g>
+
+            <!-- Quick Suggestions -->
+            <g transform="translate(50, 480)">
+              <text x="0" y="14" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="800" fill="#64748b">
+                Topik Panduan Operasional BPU:
+              </text>
+              <g transform="translate(0, 26)">
+                
+    <g transform="translate(0, 0)">
+      <rect width="290" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="145" y="16" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#334155" text-anchor="middle">Alur Penggantian Teknisi Berhalangan</text>
+    </g>
+  
+                
+    <g transform="translate(260, 0)">
+      <rect width="312.5" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="156.25" y="16" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#334155" text-anchor="middle">Konfigurasi Notifikasi WhatsApp Gateway</text>
+    </g>
+  
+                
+    <g transform="translate(550, 0)">
+      <rect width="327.5" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="163.75" y="16" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#334155" text-anchor="middle">SOP Penanganan Korsleting Listrik Darurat</text>
+    </g>
+  
+              </g>
+            </g>
+
+            <!-- Input Box -->
+            <g transform="translate(50, 570)">
+              
+    <g transform="translate(0, 0)">
+      
+      <rect width="1310" height="52" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+      <text x="14" y="30.5" font-family="'Segoe UI', sans-serif" font-size="12" fill="#94a3b8">Tanyakan SOP operasional, alur disposisi eskalasi, atau prosedur K3 kampus...</text>
+    </g>
+  
+              
+    <g transform="translate(1330, 0)">
+      <rect width="134" height="52" rx="6" fill="#0f172a" stroke="#0f172a" stroke-width="1.2"/>
+      <text x="67" y="30.5" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Kirim ➔</text>
+    </g>
+  
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  
+        </g>
+      </g>
+    </g>
+  
+</svg>

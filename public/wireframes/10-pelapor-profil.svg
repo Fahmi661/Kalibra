@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1100" width="1920" height="1100">
+  <rect width="1920" height="1100" fill="#f1f5f9"/>
+  
+    <g transform="translate(40, 20)">
+      <rect width="1840" height="64" rx="8" fill="#0f172a"/>
+      <rect x="0" y="60" width="1840" height="4" rx="2" fill="#2563eb"/>
+      
+      <!-- Brand &amp; Code -->
+      <g transform="translate(24, 18)">
+        <rect width="28" height="28" rx="5" fill="#2563eb"/>
+        <text x="14" y="19" font-family="'Segoe UI', Inter, sans-serif" font-size="14" font-weight="900" fill="#ffffff" text-anchor="middle">K</text>
+        <text x="38" y="19" font-family="'Segoe UI', Inter, sans-serif" font-size="14" font-weight="900" fill="#ffffff" letter-spacing="1">KALIBRA</text>
+        <text x="110" y="19" font-family="'Segoe UI', Inter, sans-serif" font-size="12" fill="#94a3b8">• LOW-FIDELITY WIREFRAME</text>
+      </g>
+
+      <!-- Screen Title -->
+      <g transform="translate(360, 26)">
+        <text x="0" y="12" font-family="'Segoe UI', Inter, sans-serif" font-size="14" font-weight="800" fill="#ffffff">
+          10: PROFIL PELAPOR &amp; PENGATURAN
+        </text>
+      </g>
+
+      <!-- URL Badge -->
+      <g transform="translate(1470, 16)">
+        <rect width="350" height="32" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+        <text x="16" y="21" font-family="'Segoe UI', monospace" font-size="11" fill="#cbd5e1">🔗 http://kalibra.unj.ac.id/pelapor/profil</text>
+      </g>
+    </g>
+  
+  
+    <g transform="translate(40, 95)">
+      <!-- Outer Frame -->
+      <rect width="1840" height="980" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" filter="drop-shadow(0 6px 16px rgba(0,0,0,0.06))"/>
+      
+      <!-- Browser Chrome Bar -->
+      <path d="M 0,10 A 10,10 0 0,1 10,0 L 1830,0 A 10,10 0 0,1 1840,10 L 1840,42 L 0,42 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+      
+      <!-- Dots -->
+      <circle cx="22" cy="21" r="5" fill="#cbd5e1"/>
+      <circle cx="38" cy="21" r="5" fill="#cbd5e1"/>
+      <circle cx="54" cy="21" r="5" fill="#cbd5e1"/>
+
+      <!-- URL Input Field -->
+      <rect x="80" y="8" width="560" height="26" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="96" y="25" font-family="'Segoe UI', monospace" font-size="11.5" fill="#475569">🔒 https://kalibra.unj.ac.id/pelapor/profil</text>
+
+      <text x="1816" y="26" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#64748b" text-anchor="end">
+        KALIBRA • SISTEM PENGELOLAAN FASILITAS KAMPUS UNJ
+      </text>
+
+      <!-- Body Area -->
+      <g transform="translate(0, 42)">
+        <clipPath id="screen-clip-40-95">
+          <rect width="1840" height="938" rx="0"/>
+        </clipPath>
+        <g clip-path="url(#screen-clip-40-95)">
+          
+    
+    <g>
+      <rect width="260" height="980" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+      
+      <!-- Brand Header -->
+      <g transform="translate(20, 20)">
+        <rect width="36" height="36" rx="8" fill="#0f172a"/>
+        <text x="18" y="24" font-family="'Segoe UI', sans-serif" font-size="16" font-weight="900" fill="#ffffff" text-anchor="middle">K</text>
+        <text x="46" y="20" font-family="'Segoe UI', sans-serif" font-size="15" font-weight="900" fill="#0f172a" letter-spacing="0.5">KALIBRA</text>
+        <text x="46" y="34" font-family="'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#64748b">BPU UNJ</text>
+      </g>
+
+      <line x1="0" y1="70" x2="260" y2="70" stroke="#e2e8f0" stroke-width="1.2"/>
+
+      <text x="20" y="94" font-family="'Segoe UI', sans-serif" font-size="10" font-weight="800" fill="#94a3b8" letter-spacing="0.8">MENU UTAMA</text>
+
+      <!-- Menu Items -->
+      
+          <g transform="translate(14, 108)">
+            <rect width="232" height="34" rx="6" fill="transparent"/>
+            <circle cx="16" cy="17" r="4" fill="#94a3b8"/>
+            <text x="30" y="22" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#334155">Dashboard</text>
+          </g>
+        
+          <g transform="translate(14, 150)">
+            <rect width="232" height="34" rx="6" fill="transparent"/>
+            <circle cx="16" cy="17" r="4" fill="#94a3b8"/>
+            <text x="30" y="22" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#334155">Buat Laporan</text>
+          </g>
+        
+          <g transform="translate(14, 192)">
+            <rect width="232" height="34" rx="6" fill="transparent"/>
+            <circle cx="16" cy="17" r="4" fill="#94a3b8"/>
+            <text x="30" y="22" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#334155">Riwayat Laporan</text>
+          </g>
+        
+          <g transform="translate(14, 234)">
+            <rect width="232" height="34" rx="6" fill="transparent"/>
+            <circle cx="16" cy="17" r="4" fill="#94a3b8"/>
+            <text x="30" y="22" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#334155">Helpdesk Layanan</text>
+          </g>
+        
+          <g transform="translate(14, 276)">
+            <rect width="232" height="34" rx="6" fill="transparent"/>
+            <circle cx="16" cy="17" r="4" fill="#94a3b8"/>
+            <text x="30" y="22" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#334155">Feedback Layanan</text>
+          </g>
+        
+          <g transform="translate(14, 318)">
+            <rect width="232" height="34" rx="6" fill="transparent"/>
+            <circle cx="16" cy="17" r="4" fill="#94a3b8"/>
+            <text x="30" y="22" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#334155">Notifikasi</text>
+          </g>
+        
+          <g transform="translate(14, 360)">
+            <rect width="232" height="34" rx="6" fill="#0f172a"/>
+            <circle cx="16" cy="17" r="4" fill="#ffffff"/>
+            <text x="30" y="22" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#ffffff">Profil Saya</text>
+          </g>
+        
+
+      <!-- Bottom System Status -->
+      <g transform="translate(20, 920)">
+        <rect width="220" height="42" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+        <circle cx="16" cy="21" r="4" fill="#10b981"/>
+        <text x="28" y="24" font-family="'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#0f172a">Server BPU: Aktif</text>
+      </g>
+    </g>
+  
+    <g transform="translate(260, 0)">
+      
+    <g>
+      <rect width="1580" height="54" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+      
+      <!-- Breadcrumb -->
+      <text x="24" y="32" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#64748b">
+        Pelapor > Profil Pengguna
+      </text>
+
+      <!-- Search Box -->
+      <rect x="1100" y="11" width="220" height="32" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="1115" y="31" font-family="'Segoe UI', sans-serif" font-size="11.5" fill="#94a3b8">🔍 Cari fasilitas, tiket... (Ctrl+K)</text>
+
+      <!-- Role Badge -->
+      <rect x="1340" y="12" width="105" height="30" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="1392" y="31" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">Sivitas Pelapor</text>
+
+      <!-- Avatar &amp; Name -->
+      <circle cx="1475" cy="27" r="16" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.2"/>
+      <text x="1475" y="32" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="800" fill="#475569" text-anchor="middle">AF</text>
+      <text x="1500" y="32" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">Ahmad Fauzi</text>
+    </g>
+  
+      
+      <g transform="translate(32, 70)">
+        <text x="0" y="24" font-family="'Segoe UI', sans-serif" font-size="22" font-weight="900" fill="#0f172a">
+          Profil Sivitas &amp; Pengaturan Notifikasi
+        </text>
+        <text x="0" y="48" font-family="'Segoe UI', sans-serif" font-size="13" fill="#64748b">
+          Kelola kontak verifikasi WhatsApp, preferensi notifikasi progres tiket, dan keamanan kata sandi Anda.
+        </text>
+
+        <!-- 2 Columns Profile -->
+        <g transform="translate(0, 75)">
+          <!-- Left: Identity Card -->
+          <g>
+            <rect width="450" height="660" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+            <g transform="translate(32, 36)">
+              <circle cx="50" cy="50" r="44" fill="#0f172a"/>
+              <text x="50" y="58" font-family="'Segoe UI', sans-serif" font-size="26" font-weight="900" fill="#ffffff" text-anchor="middle">AF</text>
+              <g transform="translate(115, 24)">
+                <text x="0" y="20" font-family="'Segoe UI', sans-serif" font-size="18" font-weight="900" fill="#0f172a">Ahmad Fauzi</text>
+                <text x="0" y="40" font-family="'Segoe UI', sans-serif" font-size="12" fill="#64748b">Mahasiswa Aktif UNJ</text>
+                
+    <g transform="translate(0, 48)">
+      <rect width="177.5" height="24" rx="12" fill="#0f172a" stroke="#0f172a" stroke-width="1"/>
+      <text x="88.75" y="16" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">STATUS: CIVITAS AKTIF</text>
+    </g>
+  
+              </g>
+
+              <line x1="0" y1="125" x2="386" y2="125" stroke="#f1f5f9" stroke-width="1.5"/>
+
+              <!-- Details -->
+              <g transform="translate(0, 145)">
+                <text x="0" y="16" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="800" fill="#64748b">NOMOR IDENTITAS MAHASISWA (NIM)</text>
+                <text x="0" y="38" font-family="'Segoe UI', monospace" font-size="14" font-weight="800" fill="#0f172a">1519625001</text>
+
+                <text x="0" y="78" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="800" fill="#64748b">FAKULTAS &amp; PROGRAM STUDI</text>
+                <text x="0" y="100" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">Fakultas Teknik (FT)</text>
+                <text x="0" y="118" font-family="'Segoe UI', sans-serif" font-size="12" fill="#475569">S1 Pendidikan Vokasional Teknik Elektro</text>
+
+                <text x="0" y="158" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="800" fill="#64748b">EMAIL RESMI MAHASISWA</text>
+                <text x="0" y="180" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">ahmad_1519625001@mhs.unj.ac.id</text>
+
+                <text x="0" y="220" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="800" fill="#64748b">TERDAFTAR SEJAK</text>
+                <text x="0" y="242" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">Semester Ganjil 2026/2027</text>
+              </g>
+            </g>
+          </g>
+
+          <!-- Right: Edit Form &amp; Preferences -->
+          <g transform="translate(480, 0)">
+            <rect width="1036" height="660" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+            
+            <g transform="translate(36, 36)">
+              <text x="0" y="20" font-family="'Segoe UI', sans-serif" font-size="16" font-weight="900" fill="#0f172a">
+                Kontak Notifikasi &amp; Pengaturan Akun
+              </text>
+              <text x="0" y="40" font-family="'Segoe UI', sans-serif" font-size="12" fill="#64748b">
+                Informasi ini digunakan sistem KALIBRA untuk mengirimkan notifikasi perbaikan fasilitas secara langsung.
+              </text>
+
+              <g transform="translate(0, 65)">
+                
+    <g transform="translate(0, 0)">
+      <text x="0" y="-6" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#1e293b">Nomor WhatsApp Aktif *</text>
+      <rect width="964" height="42" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+      <text x="14" y="25.5" font-family="'Segoe UI', sans-serif" font-size="12" fill="#94a3b8">081298765432</text>
+    </g>
+  
+              </g>
+
+              <g transform="translate(0, 145)">
+                
+    <g transform="translate(0, 0)">
+      <text x="0" y="-6" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#1e293b">Lokasi Rutin Aktivitas Kuliah</text>
+      <rect width="964" height="42" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+      <text x="14" y="25.5" font-family="'Segoe UI', sans-serif" font-size="12" fill="#94a3b8">Gedung Dewi Sartika Lt. 4 (Ruang Kuliah &amp; Lab Komputer)</text>
+    </g>
+  
+              </g>
+
+              <g transform="translate(0, 225)">
+                <text x="0" y="16" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="800" fill="#0f172a">Preferensi Notifikasi Sistem:</text>
+                
+                  <g transform="translate(0, 36)">
+                    <rect width="18" height="18" rx="4" fill="#0f172a"/>
+                    <text x="9" y="13" font-family="'Segoe UI', sans-serif" font-size="11" fill="#ffffff" text-anchor="middle">✓</text>
+                    <text x="28" y="14" font-family="'Segoe UI', sans-serif" font-size="12.5" fill="#334155">Kirim notifikasi status tiket via WhatsApp</text>
+                  </g>
+                
+                  <g transform="translate(0, 72)">
+                    <rect width="18" height="18" rx="4" fill="#0f172a"/>
+                    <text x="9" y="13" font-family="'Segoe UI', sans-serif" font-size="11" fill="#ffffff" text-anchor="middle">✓</text>
+                    <text x="28" y="14" font-family="'Segoe UI', sans-serif" font-size="12.5" fill="#334155">Kirim ringkasan perbaikan tuntas via Email resmi UNJ</text>
+                  </g>
+                
+                  <g transform="translate(0, 108)">
+                    <rect width="18" height="18" rx="4" fill="#0f172a"/>
+                    <text x="9" y="13" font-family="'Segoe UI', sans-serif" font-size="11" fill="#ffffff" text-anchor="middle">✓</text>
+                    <text x="28" y="14" font-family="'Segoe UI', sans-serif" font-size="12.5" fill="#334155">Kirim reminder pengisian survei IKM / Feedback penanganan</text>
+                  </g>
+                
+              </g>
+
+              <!-- Password change -->
+              <g transform="translate(0, 390)">
+                <line x1="0" y1="0" x2="964" y2="0" stroke="#f1f5f9" stroke-width="1.5"/>
+                <text x="0" y="24" font-family="'Segoe UI', sans-serif" font-size="14" font-weight="800" fill="#0f172a">Keamanan Kata Sandi</text>
+                <g transform="translate(0, 40)">
+                  
+    <g transform="translate(0, 0)">
+      <text x="0" y="-6" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#1e293b">Kata Sandi Saat Ini</text>
+      <rect width="470" height="42" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+      <text x="14" y="25.5" font-family="'Segoe UI', sans-serif" font-size="12" fill="#94a3b8">••••••••••••••••</text>
+    </g>
+  
+                  
+    <g transform="translate(490, 0)">
+      <text x="0" y="-6" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#1e293b">Kata Sandi Baru</text>
+      <rect width="470" height="42" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+      <text x="14" y="25.5" font-family="'Segoe UI', sans-serif" font-size="12" fill="#94a3b8">••••••••••••••••</text>
+    </g>
+  
+                </g>
+              </g>
+
+              <g transform="translate(0, 520)">
+                
+    <g transform="translate(0, 0)">
+      <rect width="240" height="46" rx="6" fill="#0f172a" stroke="#0f172a" stroke-width="1.2"/>
+      <text x="120" y="27.5" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Simpan Perubahan Kontak</text>
+    </g>
+  
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  
+        </g>
+      </g>
+    </g>
+  
+</svg>

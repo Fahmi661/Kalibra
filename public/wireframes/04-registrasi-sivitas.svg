@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1100" width="1920" height="1100">
+  <rect width="1920" height="1100" fill="#f1f5f9"/>
+  
+    <g transform="translate(40, 20)">
+      <rect width="1840" height="64" rx="8" fill="#0f172a"/>
+      <rect x="0" y="60" width="1840" height="4" rx="2" fill="#2563eb"/>
+      
+      <!-- Brand &amp; Code -->
+      <g transform="translate(24, 18)">
+        <rect width="28" height="28" rx="5" fill="#2563eb"/>
+        <text x="14" y="19" font-family="'Segoe UI', Inter, sans-serif" font-size="14" font-weight="900" fill="#ffffff" text-anchor="middle">K</text>
+        <text x="38" y="19" font-family="'Segoe UI', Inter, sans-serif" font-size="14" font-weight="900" fill="#ffffff" letter-spacing="1">KALIBRA</text>
+        <text x="110" y="19" font-family="'Segoe UI', Inter, sans-serif" font-size="12" fill="#94a3b8">• LOW-FIDELITY WIREFRAME</text>
+      </g>
+
+      <!-- Screen Title -->
+      <g transform="translate(360, 26)">
+        <text x="0" y="12" font-family="'Segoe UI', Inter, sans-serif" font-size="14" font-weight="800" fill="#ffffff">
+          04: REGISTRASI SIVITAS &amp; VERIFIKASI OTP
+        </text>
+      </g>
+
+      <!-- URL Badge -->
+      <g transform="translate(1470, 16)">
+        <rect width="350" height="32" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+        <text x="16" y="21" font-family="'Segoe UI', monospace" font-size="11" fill="#cbd5e1">🔗 http://kalibra.unj.ac.id/registrasi</text>
+      </g>
+    </g>
+  
+  
+    <g transform="translate(40, 95)">
+      <!-- Outer Frame -->
+      <rect width="1840" height="980" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" filter="drop-shadow(0 6px 16px rgba(0,0,0,0.06))"/>
+      
+      <!-- Browser Chrome Bar -->
+      <path d="M 0,10 A 10,10 0 0,1 10,0 L 1830,0 A 10,10 0 0,1 1840,10 L 1840,42 L 0,42 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+      
+      <!-- Dots -->
+      <circle cx="22" cy="21" r="5" fill="#cbd5e1"/>
+      <circle cx="38" cy="21" r="5" fill="#cbd5e1"/>
+      <circle cx="54" cy="21" r="5" fill="#cbd5e1"/>
+
+      <!-- URL Input Field -->
+      <rect x="80" y="8" width="560" height="26" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="96" y="25" font-family="'Segoe UI', monospace" font-size="11.5" fill="#475569">🔒 https://kalibra.unj.ac.id/registrasi</text>
+
+      <text x="1816" y="26" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#64748b" text-anchor="end">
+        KALIBRA • SISTEM PENGELOLAAN FASILITAS KAMPUS UNJ
+      </text>
+
+      <!-- Body Area -->
+      <g transform="translate(0, 42)">
+        <clipPath id="screen-clip-40-95">
+          <rect width="1840" height="938" rx="0"/>
+        </clipPath>
+        <g clip-path="url(#screen-clip-40-95)">
+          
+    <g transform="translate(80, 40)">
+      <text x="0" y="30" font-family="'Segoe UI', sans-serif" font-size="28" font-weight="900" fill="#0f172a">
+        Registrasi Akun Sivitas Akademika UNJ
+      </text>
+      <text x="0" y="56" font-family="'Segoe UI', sans-serif" font-size="13.5" fill="#64748b">
+        Pendaftaran mandiri mahasiswa, dosen, dan tendik dengan validasi identitas dan kode OTP terenkripsi.
+      </text>
+
+      <!-- Stepper Header -->
+      <g transform="translate(0, 80)">
+        <rect width="1680" height="54" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+        <text x="80" y="33" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="800" fill="#0f172a">① Identitas Resmi UNJ</text>
+        <line x1="280" y1="27" x2="440" y2="27" stroke="#cbd5e1" stroke-width="2"/>
+        <text x="520" y="33" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="800" fill="#0f172a">② Program Studi &amp; Unit</text>
+        <line x1="720" y1="27" x2="880" y2="27" stroke="#cbd5e1" stroke-width="2"/>
+        <text x="960" y="33" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="800" fill="#0f172a">③ Kontak &amp; Kata Sandi</text>
+        <line x1="1160" y1="27" x2="1320" y2="27" stroke="#cbd5e1" stroke-width="2"/>
+        <text x="1410" y="33" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="900" fill="#2563eb">④ Verifikasi Kode OTP Email</text>
+      </g>
+
+      <!-- Form Grid 2 Columns -->
+      <g transform="translate(0, 165)">
+        <!-- Row 1 -->
+        
+    <g transform="translate(0, 0)">
+      <text x="0" y="-6" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#1e293b">Nomor Identitas Civitas (NIM / NIP / NIDN) *</text>
+      <rect width="820" height="44" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+      <text x="14" y="26.5" font-family="'Segoe UI', sans-serif" font-size="12" fill="#94a3b8">1519625001</text>
+    </g>
+  
+        
+    <g transform="translate(860, 0)">
+      <text x="0" y="-6" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#1e293b">Nama Lengkap Sesuai PDDIKTI / SIAKAD *</text>
+      <rect width="820" height="44" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+      <text x="14" y="26.5" font-family="'Segoe UI', sans-serif" font-size="12" fill="#94a3b8">Ahmad Fauzi</text>
+    </g>
+  
+
+        <!-- Row 2 -->
+        <g transform="translate(0, 85)">
+          <text x="0" y="-6" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#1e293b">Fakultas / Unit Kerja *</text>
+          <rect width="820" height="44" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+          <text x="16" y="27" font-family="'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">Fakultas Teknik (FT)</text>
+          <text x="790" y="27" font-family="'Segoe UI', sans-serif" font-size="12" fill="#64748b">▼</text>
+        </g>
+        <g transform="translate(860, 85)">
+          <text x="0" y="-6" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#1e293b">Program Studi *</text>
+          <rect width="820" height="44" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+          <text x="16" y="27" font-family="'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">S1 Pendidikan Vokasional Teknik Elektro</text>
+          <text x="790" y="27" font-family="'Segoe UI', sans-serif" font-size="12" fill="#64748b">▼</text>
+        </g>
+
+        <!-- Row 3 -->
+        <g transform="translate(0, 170)">
+          
+    <g transform="translate(0, 0)">
+      <text x="0" y="-6" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#1e293b">Email Verifikasi (Email Resmi Kampus / Email Aktif) *</text>
+      <rect width="820" height="44" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+      <text x="14" y="26.5" font-family="'Segoe UI', sans-serif" font-size="12" fill="#94a3b8">ahmad_1519625001@mhs.unj.ac.id</text>
+    </g>
+  
+          
+    <g transform="translate(860, 0)">
+      <text x="0" y="-6" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#1e293b">Nomor WhatsApp Aktif (Untuk Notifikasi Perbaikan) *</text>
+      <rect width="820" height="44" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+      <text x="14" y="26.5" font-family="'Segoe UI', sans-serif" font-size="12" fill="#94a3b8">081298765432</text>
+    </g>
+  
+        </g>
+
+        <!-- Row 4 -->
+        <g transform="translate(0, 255)">
+          
+    <g transform="translate(0, 0)">
+      <text x="0" y="-6" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#1e293b">Kata Sandi Baru (Min. 8 Karakter, Huruf &amp; Angka) *</text>
+      <rect width="820" height="44" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+      <text x="14" y="26.5" font-family="'Segoe UI', sans-serif" font-size="12" fill="#94a3b8">••••••••••••••••</text>
+    </g>
+  
+          
+    <g transform="translate(860, 0)">
+      <text x="0" y="-6" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#1e293b">Konfirmasi Kata Sandi Baru *</text>
+      <rect width="820" height="44" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+      <text x="14" y="26.5" font-family="'Segoe UI', sans-serif" font-size="12" fill="#94a3b8">••••••••••••••••</text>
+    </g>
+  
+        </g>
+      </g>
+
+      <!-- Embedded OTP Verification Section -->
+      <g transform="translate(0, 520)">
+        <rect width="1680" height="190" rx="10" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5"/>
+        <g transform="translate(30, 24)">
+          <text x="0" y="16" font-family="'Segoe UI', sans-serif" font-size="15" font-weight="900" fill="#0f172a">
+            Verifikasi Kode OTP 6 Digit Terkirim
+          </text>
+          <text x="0" y="38" font-family="'Segoe UI', sans-serif" font-size="12" fill="#475569">
+            Kode rahasia 6 angka telah dikirimkan ke <tspan font-weight="800" fill="#0f172a">ahmad_1519625001@mhs.unj.ac.id</tspan>. Silakan masukkan kode untuk mengonfirmasi pendaftaran.
+          </text>
+
+          <!-- 6 Boxes -->
+          <g transform="translate(0, 60)">
+            
+              <g transform="translate(0, 0)">
+                <rect width="54" height="60" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+                <text x="27" y="40" font-family="'Segoe UI', monospace" font-size="26" font-weight="900" fill="#0f172a" text-anchor="middle">6</text>
+              </g>
+            
+              <g transform="translate(68, 0)">
+                <rect width="54" height="60" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+                <text x="27" y="40" font-family="'Segoe UI', monospace" font-size="26" font-weight="900" fill="#0f172a" text-anchor="middle">5</text>
+              </g>
+            
+              <g transform="translate(136, 0)">
+                <rect width="54" height="60" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+                <text x="27" y="40" font-family="'Segoe UI', monospace" font-size="26" font-weight="900" fill="#0f172a" text-anchor="middle">9</text>
+              </g>
+            
+              <g transform="translate(204, 0)">
+                <rect width="54" height="60" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+                <text x="27" y="40" font-family="'Segoe UI', monospace" font-size="26" font-weight="900" fill="#0f172a" text-anchor="middle">8</text>
+              </g>
+            
+              <g transform="translate(272, 0)">
+                <rect width="54" height="60" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+                <text x="27" y="40" font-family="'Segoe UI', monospace" font-size="26" font-weight="900" fill="#0f172a" text-anchor="middle">2</text>
+              </g>
+            
+              <g transform="translate(340, 0)">
+                <rect width="54" height="60" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+                <text x="27" y="40" font-family="'Segoe UI', monospace" font-size="26" font-weight="900" fill="#0f172a" text-anchor="middle">6</text>
+              </g>
+            
+
+            <g transform="translate(470, 20)">
+              <text x="0" y="12" font-family="'Segoe UI', sans-serif" font-size="12" fill="#64748b">Belum menerima kode OTP?</text>
+              <text x="0" y="30" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="800" fill="#0f172a">Kirim Ulang Kode (00:48)</text>
+            </g>
+          </g>
+        </g>
+      </g>
+
+      <!-- Actions -->
+      <g transform="translate(0, 750)">
+        
+    <g transform="translate(0, 0)">
+      <rect width="180" height="48" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+      <text x="90" y="28.5" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Kembali ke Login</text>
+    </g>
+  
+        
+    <g transform="translate(1330, 0)">
+      <rect width="350" height="48" rx="6" fill="#0f172a" stroke="#0f172a" stroke-width="1.2"/>
+      <text x="175" y="28.5" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Verifikasi &amp; Terbitkan Akun Civitas ➔</text>
+    </g>
+  
+      </g>
+    </g>
+  
+        </g>
+      </g>
+    </g>
+  
+</svg>

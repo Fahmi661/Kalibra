@@ -1,0 +1,461 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1100" width="1920" height="1100">
+  <rect width="1920" height="1100" fill="#f1f5f9"/>
+  
+    <g transform="translate(40, 20)">
+      <rect width="1840" height="64" rx="8" fill="#0f172a"/>
+      <rect x="0" y="60" width="1840" height="4" rx="2" fill="#2563eb"/>
+      
+      <!-- Brand &amp; Code -->
+      <g transform="translate(24, 18)">
+        <rect width="28" height="28" rx="5" fill="#2563eb"/>
+        <text x="14" y="19" font-family="'Segoe UI', Inter, sans-serif" font-size="14" font-weight="900" fill="#ffffff" text-anchor="middle">K</text>
+        <text x="38" y="19" font-family="'Segoe UI', Inter, sans-serif" font-size="14" font-weight="900" fill="#ffffff" letter-spacing="1">KALIBRA</text>
+        <text x="110" y="19" font-family="'Segoe UI', Inter, sans-serif" font-size="12" fill="#94a3b8">• LOW-FIDELITY WIREFRAME</text>
+      </g>
+
+      <!-- Screen Title -->
+      <g transform="translate(360, 26)">
+        <text x="0" y="12" font-family="'Segoe UI', Inter, sans-serif" font-size="14" font-weight="800" fill="#ffffff">
+          16: DASHBOARD EKSEKUTIF &amp; KPI FASILITAS
+        </text>
+      </g>
+
+      <!-- URL Badge -->
+      <g transform="translate(1470, 16)">
+        <rect width="350" height="32" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+        <text x="16" y="21" font-family="'Segoe UI', monospace" font-size="11" fill="#cbd5e1">🔗 http://kalibra.unj.ac.id/pimpinan/overview</text>
+      </g>
+    </g>
+  
+  
+    <g transform="translate(40, 95)">
+      <!-- Outer Frame -->
+      <rect width="1840" height="980" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" filter="drop-shadow(0 6px 16px rgba(0,0,0,0.06))"/>
+      
+      <!-- Browser Chrome Bar -->
+      <path d="M 0,10 A 10,10 0 0,1 10,0 L 1830,0 A 10,10 0 0,1 1840,10 L 1840,42 L 0,42 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+      
+      <!-- Dots -->
+      <circle cx="22" cy="21" r="5" fill="#cbd5e1"/>
+      <circle cx="38" cy="21" r="5" fill="#cbd5e1"/>
+      <circle cx="54" cy="21" r="5" fill="#cbd5e1"/>
+
+      <!-- URL Input Field -->
+      <rect x="80" y="8" width="560" height="26" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="96" y="25" font-family="'Segoe UI', monospace" font-size="11.5" fill="#475569">🔒 https://kalibra.unj.ac.id/pimpinan/overview</text>
+
+      <text x="1816" y="26" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#64748b" text-anchor="end">
+        KALIBRA • SISTEM PENGELOLAAN FASILITAS KAMPUS UNJ
+      </text>
+
+      <!-- Body Area -->
+      <g transform="translate(0, 42)">
+        <clipPath id="screen-clip-40-95">
+          <rect width="1840" height="938" rx="0"/>
+        </clipPath>
+        <g clip-path="url(#screen-clip-40-95)">
+          
+    
+    <g>
+      <rect width="260" height="980" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+      
+      <!-- Brand Header -->
+      <g transform="translate(20, 20)">
+        <rect width="36" height="36" rx="8" fill="#0f172a"/>
+        <text x="18" y="24" font-family="'Segoe UI', sans-serif" font-size="16" font-weight="900" fill="#ffffff" text-anchor="middle">K</text>
+        <text x="46" y="20" font-family="'Segoe UI', sans-serif" font-size="15" font-weight="900" fill="#0f172a" letter-spacing="0.5">KALIBRA</text>
+        <text x="46" y="34" font-family="'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#64748b">BPU UNJ</text>
+      </g>
+
+      <line x1="0" y1="70" x2="260" y2="70" stroke="#e2e8f0" stroke-width="1.2"/>
+
+      <text x="20" y="94" font-family="'Segoe UI', sans-serif" font-size="10" font-weight="800" fill="#94a3b8" letter-spacing="0.8">MENU UTAMA</text>
+
+      <!-- Menu Items -->
+      
+          <g transform="translate(14, 108)">
+            <rect width="232" height="34" rx="6" fill="#0f172a"/>
+            <circle cx="16" cy="17" r="4" fill="#ffffff"/>
+            <text x="30" y="22" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#ffffff">Dashboard KPI</text>
+          </g>
+        
+          <g transform="translate(14, 150)">
+            <rect width="232" height="34" rx="6" fill="transparent"/>
+            <circle cx="16" cy="17" r="4" fill="#94a3b8"/>
+            <text x="30" y="22" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#334155">Monitoring Laporan</text>
+          </g>
+        
+          <g transform="translate(14, 192)">
+            <rect width="232" height="34" rx="6" fill="transparent"/>
+            <circle cx="16" cy="17" r="4" fill="#94a3b8"/>
+            <text x="30" y="22" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#334155">Direktori Sivitas &amp; Tim</text>
+          </g>
+        
+          <g transform="translate(14, 234)">
+            <rect width="232" height="34" rx="6" fill="transparent"/>
+            <circle cx="16" cy="17" r="4" fill="#94a3b8"/>
+            <text x="30" y="22" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#334155">Helpdesk Eksekutif</text>
+          </g>
+        
+          <g transform="translate(14, 276)">
+            <rect width="232" height="34" rx="6" fill="transparent"/>
+            <circle cx="16" cy="17" r="4" fill="#94a3b8"/>
+            <text x="30" y="22" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#334155">Notifikasi</text>
+          </g>
+        
+          <g transform="translate(14, 318)">
+            <rect width="232" height="34" rx="6" fill="transparent"/>
+            <circle cx="16" cy="17" r="4" fill="#94a3b8"/>
+            <text x="30" y="22" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#334155">Profil Saya</text>
+          </g>
+        
+
+      <!-- Bottom System Status -->
+      <g transform="translate(20, 920)">
+        <rect width="220" height="42" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+        <circle cx="16" cy="21" r="4" fill="#10b981"/>
+        <text x="28" y="24" font-family="'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#0f172a">Server BPU: Aktif</text>
+      </g>
+    </g>
+  
+    <g transform="translate(260, 0)">
+      
+    <g>
+      <rect width="1580" height="54" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+      
+      <!-- Breadcrumb -->
+      <text x="24" y="32" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#64748b">
+        Pimpinan > Dashboard Eksekutif
+      </text>
+
+      <!-- Search Box -->
+      <rect x="1100" y="11" width="220" height="32" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="1115" y="31" font-family="'Segoe UI', sans-serif" font-size="11.5" fill="#94a3b8">🔍 Cari fasilitas, tiket... (Ctrl+K)</text>
+
+      <!-- Role Badge -->
+      <rect x="1340" y="12" width="105" height="30" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="1392" y="31" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">Wakil Rektor II / BPU</text>
+
+      <!-- Avatar &amp; Name -->
+      <circle cx="1475" cy="27" r="16" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.2"/>
+      <text x="1475" y="32" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="800" fill="#475569" text-anchor="middle">AF</text>
+      <text x="1500" y="32" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">Dr. Ir. H. Sudirman, M.T.</text>
+    </g>
+  
+      
+      <g transform="translate(32, 70)">
+        <!-- Executive Header &amp; Date Range -->
+        <g>
+          <text x="0" y="22" font-family="'Segoe UI', sans-serif" font-size="22" font-weight="900" fill="#0f172a">
+            Executive Summary: Performa Fasilitas &amp; Pemeliharaan Kampus UNJ
+          </text>
+          <text x="0" y="44" font-family="'Segoe UI', sans-serif" font-size="12.5" fill="#64748b">
+            Laporan Konsolidasi 3 Klaster Kampus (Rawamangun Kampus A, Halimun Kampus B, Setiabudi Kampus E) • Periode: Tahun 2026
+          </text>
+          
+          <g transform="translate(1200, 0)">
+            <rect width="316" height="38" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+            <text x="14" y="24" font-family="'Segoe UI', sans-serif" font-size="11.5" fill="#334155">📅 01 Jan 2026 - 13 Nov 2026 (YTD)</text>
+            <rect x="230" y="5" width="80" height="28" rx="4" fill="#0f172a"/>
+            <text x="270" y="23" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">Ubah Filter</text>
+          </g>
+        </g>
+
+        <!-- 4 KPI Cards -->
+        <g transform="translate(0, 65)">
+          
+    <g transform="translate(0, 0)">
+      <rect width="367.5" height="105" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+      <text x="18" y="26" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#64748b">TOTAL LAPORAN MASUK</text>
+      <text x="18" y="60" font-family="'Segoe UI', sans-serif" font-size="28" font-weight="900" fill="#0f172a">1.428</text>
+      <text x="18" y="82" font-family="'Segoe UI', sans-serif" font-size="11" fill="#94a3b8">▲ +12% dibanding semester lalu</text>
+      <circle cx="337.5" cy="30" r="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="337.5" y="35" font-family="'Segoe UI', sans-serif" font-size="13" fill="#64748b" text-anchor="middle">■</text>
+    </g>
+  
+          
+    <g transform="translate(383.5, 0)">
+      <rect width="367.5" height="105" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+      <text x="18" y="26" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#64748b">TINGKAT KEPATUHAN SLA</text>
+      <text x="18" y="60" font-family="'Segoe UI', sans-serif" font-size="28" font-weight="900" fill="#0f172a">94.2%</text>
+      <text x="18" y="82" font-family="'Segoe UI', sans-serif" font-size="11" fill="#94a3b8">Target Rektorat min. 90.0% (Tercapai)</text>
+      <circle cx="337.5" cy="30" r="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="337.5" y="35" font-family="'Segoe UI', sans-serif" font-size="13" fill="#64748b" text-anchor="middle">■</text>
+    </g>
+  
+          
+    <g transform="translate(767, 0)">
+      <rect width="367.5" height="105" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+      <text x="18" y="26" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#64748b">DURASI RATA-RATA SELESAI</text>
+      <text x="18" y="60" font-family="'Segoe UI', sans-serif" font-size="28" font-weight="900" fill="#0f172a">3.8 Jam</text>
+      <text x="18" y="82" font-family="'Segoe UI', sans-serif" font-size="11" fill="#94a3b8">▼ Membaik 0.5 jam dari bulan lalu</text>
+      <circle cx="337.5" cy="30" r="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="337.5" y="35" font-family="'Segoe UI', sans-serif" font-size="13" fill="#64748b" text-anchor="middle">■</text>
+    </g>
+  
+          
+    <g transform="translate(1150.5, 0)">
+      <rect width="367.5" height="105" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+      <text x="18" y="26" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#64748b">INDEKS KEPUASAN (CSAT)</text>
+      <text x="18" y="60" font-family="'Segoe UI', sans-serif" font-size="28" font-weight="900" fill="#0f172a">4.85 / 5</text>
+      <text x="18" y="82" font-family="'Segoe UI', sans-serif" font-size="11" fill="#94a3b8">★ 892 responden sivitas puas</text>
+      <circle cx="337.5" cy="30" r="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="337.5" y="35" font-family="'Segoe UI', sans-serif" font-size="13" fill="#64748b" text-anchor="middle">■</text>
+    </g>
+  
+        </g>
+
+        <!-- Charts Row: Monthly Trend &amp; Category Distribution -->
+        <g transform="translate(0, 195)">
+          <!-- Chart 1: Tren Bulanan -->
+          <g>
+            <rect width="920" height="320" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+            <g transform="translate(24, 24)">
+              <text x="0" y="16" font-family="'Segoe UI', sans-serif" font-size="14" font-weight="900" fill="#0f172a">
+                Tren Volume Laporan Fasilitas per Bulan (2026)
+              </text>
+              <text x="0" y="34" font-family="'Segoe UI', sans-serif" font-size="11" fill="#64748b">
+                Grafik perbandingan laporan masuk vs penyelesaian tepat waktu oleh BPU
+              </text>
+              
+              <!-- Legend -->
+              <circle cx="700" cy="18" r="4" fill="#0f172a"/>
+              <text x="712" y="22" font-family="'Segoe UI', sans-serif" font-size="11" fill="#334155">Laporan Selesai</text>
+              <circle cx="810" cy="18" r="4" fill="#94a3b8"/>
+              <text x="822" y="22" font-family="'Segoe UI', sans-serif" font-size="11" fill="#334155">Laporan Masuk</text>
+
+              <!-- Chart Visual (Grid &amp; Bars) -->
+              <g transform="translate(40, 60)">
+                <!-- Y Axis lines -->
+                <line x1="0" y1="0" x2="820" y2="0" stroke="#f1f5f9" stroke-width="1"/>
+                <text x="-12" y="4" font-family="'Segoe UI', sans-serif" font-size="10" fill="#94a3b8" text-anchor="end">200</text>
+                
+                <line x1="0" y1="50" x2="820" y2="50" stroke="#f1f5f9" stroke-width="1"/>
+                <text x="-12" y="54" font-family="'Segoe UI', sans-serif" font-size="10" fill="#94a3b8" text-anchor="end">150</text>
+                
+                <line x1="0" y1="100" x2="820" y2="100" stroke="#f1f5f9" stroke-width="1"/>
+                <text x="-12" y="104" font-family="'Segoe UI', sans-serif" font-size="10" fill="#94a3b8" text-anchor="end">100</text>
+                
+                <line x1="0" y1="150" x2="820" y2="150" stroke="#f1f5f9" stroke-width="1"/>
+                <text x="-12" y="154" font-family="'Segoe UI', sans-serif" font-size="10" fill="#94a3b8" text-anchor="end">50</text>
+                
+                <line x1="0" y1="200" x2="820" y2="200" stroke="#cbd5e1" stroke-width="1.2"/>
+                <text x="-12" y="204" font-family="'Segoe UI', sans-serif" font-size="10" fill="#94a3b8" text-anchor="end">0</text>
+
+                <!-- Month Bars (Jan - Nov) -->
+                
+                    <g transform="translate(20, 0)">
+                      <rect x="0" y="110" width="22" height="90" rx="3" fill="#cbd5e1"/>
+                      <rect x="25" y="115" width="22" height="85" rx="3" fill="#0f172a"/>
+                      <text x="23" y="218" font-family="'Segoe UI', sans-serif" font-size="10.5" fill="#64748b" text-anchor="middle">Jan</text>
+                    </g>
+                  
+                    <g transform="translate(92, 0)">
+                      <rect x="0" y="90" width="22" height="110" rx="3" fill="#cbd5e1"/>
+                      <rect x="25" y="96" width="22" height="104" rx="3" fill="#0f172a"/>
+                      <text x="23" y="218" font-family="'Segoe UI', sans-serif" font-size="10.5" fill="#64748b" text-anchor="middle">Feb</text>
+                    </g>
+                  
+                    <g transform="translate(164, 0)">
+                      <rect x="0" y="60" width="22" height="140" rx="3" fill="#cbd5e1"/>
+                      <rect x="25" y="68" width="22" height="132" rx="3" fill="#0f172a"/>
+                      <text x="23" y="218" font-family="'Segoe UI', sans-serif" font-size="10.5" fill="#64748b" text-anchor="middle">Mar</text>
+                    </g>
+                  
+                    <g transform="translate(236, 0)">
+                      <rect x="0" y="70" width="22" height="130" rx="3" fill="#cbd5e1"/>
+                      <rect x="25" y="75" width="22" height="125" rx="3" fill="#0f172a"/>
+                      <text x="23" y="218" font-family="'Segoe UI', sans-serif" font-size="10.5" fill="#64748b" text-anchor="middle">Apr</text>
+                    </g>
+                  
+                    <g transform="translate(308, 0)">
+                      <rect x="0" y="105" width="22" height="95" rx="3" fill="#cbd5e1"/>
+                      <rect x="25" y="110" width="22" height="90" rx="3" fill="#0f172a"/>
+                      <text x="23" y="218" font-family="'Segoe UI', sans-serif" font-size="10.5" fill="#64748b" text-anchor="middle">Mei</text>
+                    </g>
+                  
+                    <g transform="translate(380, 0)">
+                      <rect x="0" y="120" width="22" height="80" rx="3" fill="#cbd5e1"/>
+                      <rect x="25" y="122" width="22" height="78" rx="3" fill="#0f172a"/>
+                      <text x="23" y="218" font-family="'Segoe UI', sans-serif" font-size="10.5" fill="#64748b" text-anchor="middle">Jun</text>
+                    </g>
+                  
+                    <g transform="translate(452, 0)">
+                      <rect x="0" y="100" width="22" height="100" rx="3" fill="#cbd5e1"/>
+                      <rect x="25" y="104" width="22" height="96" rx="3" fill="#0f172a"/>
+                      <text x="23" y="218" font-family="'Segoe UI', sans-serif" font-size="10.5" fill="#64748b" text-anchor="middle">Jul</text>
+                    </g>
+                  
+                    <g transform="translate(524, 0)">
+                      <rect x="0" y="40" width="22" height="160" rx="3" fill="#cbd5e1"/>
+                      <rect x="25" y="48" width="22" height="152" rx="3" fill="#0f172a"/>
+                      <text x="23" y="218" font-family="'Segoe UI', sans-serif" font-size="10.5" fill="#64748b" text-anchor="middle">Agu</text>
+                    </g>
+                  
+                    <g transform="translate(596, 0)">
+                      <rect x="0" y="25" width="22" height="175" rx="3" fill="#cbd5e1"/>
+                      <rect x="25" y="32" width="22" height="168" rx="3" fill="#0f172a"/>
+                      <text x="23" y="218" font-family="'Segoe UI', sans-serif" font-size="10.5" fill="#64748b" text-anchor="middle">Sep</text>
+                    </g>
+                  
+                    <g transform="translate(668, 0)">
+                      <rect x="0" y="15" width="22" height="185" rx="3" fill="#cbd5e1"/>
+                      <rect x="25" y="26" width="22" height="174" rx="3" fill="#0f172a"/>
+                      <text x="23" y="218" font-family="'Segoe UI', sans-serif" font-size="10.5" fill="#64748b" text-anchor="middle">Okt</text>
+                    </g>
+                  
+                    <g transform="translate(740, 0)">
+                      <rect x="0" y="50" width="22" height="150" rx="3" fill="#cbd5e1"/>
+                      <rect x="25" y="58" width="22" height="142" rx="3" fill="#0f172a"/>
+                      <text x="23" y="218" font-family="'Segoe UI', sans-serif" font-size="10.5" fill="#64748b" text-anchor="middle">Nov</text>
+                    </g>
+                  
+              </g>
+            </g>
+          </g>
+
+          <!-- Chart 2: Komposisi Kategori Kerusakan -->
+          <g transform="translate(940, 0)">
+            <rect width="576" height="320" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+            <g transform="translate(24, 24)">
+              <text x="0" y="16" font-family="'Segoe UI', sans-serif" font-size="14" font-weight="900" fill="#0f172a">
+                Distribusi Kategori Fasilitas
+              </text>
+              <text x="0" y="34" font-family="'Segoe UI', sans-serif" font-size="11" fill="#64748b">
+                Persentase beban aduan per bidang teknis
+              </text>
+
+              <!-- Donut Representation -->
+              <g transform="translate(110, 150)">
+                <circle cx="0" cy="0" r="85" fill="none" stroke="#e2e8f0" stroke-width="32"/>
+                <circle cx="0" cy="0" r="85" fill="none" stroke="#0f172a" stroke-width="32" stroke-dasharray="224 534" stroke-dashoffset="0"/>
+                <circle cx="0" cy="0" r="85" fill="none" stroke="#475569" stroke-width="32" stroke-dasharray="139 534" stroke-dashoffset="-224"/>
+                <circle cx="0" cy="0" r="85" fill="none" stroke="#94a3b8" stroke-width="32" stroke-dasharray="96 534" stroke-dashoffset="-363"/>
+                <circle cx="0" cy="0" r="85" fill="none" stroke="#cbd5e1" stroke-width="32" stroke-dasharray="75 534" stroke-dashoffset="-459"/>
+                
+                <text x="0" y="-4" font-family="'Segoe UI', sans-serif" font-size="22" font-weight="900" fill="#0f172a" text-anchor="middle">1.428</text>
+                <text x="0" y="16" font-family="'Segoe UI', sans-serif" font-size="10.5" fill="#64748b" text-anchor="middle">Total Kasus</text>
+              </g>
+
+              <!-- Legends on right side -->
+              <g transform="translate(250, 70)">
+                <rect x="0" y="0" width="14" height="14" rx="3" fill="#0f172a"/>
+                <text x="24" y="12" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#0f172a">AC &amp; Pendingin Ruang</text>
+                <text x="24" y="28" font-family="'Segoe UI', sans-serif" font-size="11" fill="#64748b">42% • 600 laporan</text>
+
+                <rect x="0" y="45" width="14" height="14" rx="3" fill="#475569"/>
+                <text x="24" y="57" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#0f172a">Kelistrikan &amp; Panel</text>
+                <text x="24" y="73" font-family="'Segoe UI', sans-serif" font-size="11" fill="#64748b">26% • 371 laporan</text>
+
+                <rect x="0" y="90" width="14" height="14" rx="3" fill="#94a3b8"/>
+                <text x="24" y="102" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#0f172a">Sanitasi &amp; Plumbing</text>
+                <text x="24" y="118" font-family="'Segoe UI', sans-serif" font-size="11" fill="#64748b">18% • 257 laporan</text>
+
+                <rect x="0" y="135" width="14" height="14" rx="3" fill="#cbd5e1"/>
+                <text x="24" y="147" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#0f172a">Sipil, Mebel &amp; Pintu</text>
+                <text x="24" y="163" font-family="'Segoe UI', sans-serif" font-size="11" fill="#64748b">14% • 200 laporan</text>
+              </g>
+            </g>
+          </g>
+        </g>
+
+        <!-- Bottom Row: Top Damaged Buildings Table &amp; Preventative Maintenance Strategy -->
+        <g transform="translate(0, 535)">
+          <rect width="1516" height="320" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+          <g transform="translate(24, 24)">
+            <text x="0" y="16" font-family="'Segoe UI', sans-serif" font-size="14" font-weight="900" fill="#0f172a">
+              Analisis Titik Rawan Sarpras per Gedung Kampus (Prioritas Rehabilitasi)
+            </text>
+            <text x="0" y="34" font-family="'Segoe UI', sans-serif" font-size="11" fill="#64748b">
+              Pemetaan gedung dengan frekuensi keluhan sarpras tertinggi untuk rencana penganggaran preventif tahun berjalan
+            </text>
+
+            <g transform="translate(0, 55)">
+              <!-- Table Header -->
+              <rect width="1468" height="34" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+              <text x="16" y="22" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="800" fill="#475569">NAMA LOKASI GEDUNG</text>
+              <text x="320" y="22" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="800" fill="#475569">KLASTER KAMPUS</text>
+              <text x="490" y="22" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="800" fill="#475569">TOTAL ADUAN</text>
+              <text x="640" y="22" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="800" fill="#475569">ISU DOMINAN</text>
+              <text x="890" y="22" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="800" fill="#475569">SLA TEPAT WAKTU</text>
+              <text x="1330" y="22" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="800" fill="#475569">STATUS REKOMENDASI BPU</text>
+
+              <!-- Rows -->
+              
+                  <g transform="translate(0, 34)">
+                    <line x1="0" y1="36" x2="1468" y2="36" stroke="#f1f5f9" stroke-width="1"/>
+                    <text x="16" y="23" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">Gedung Dewi Sartika (FT)</text>
+                    <text x="320" y="23" font-family="'Segoe UI', sans-serif" font-size="11" fill="#475569">Kampus A Rawamangun</text>
+                    <text x="490" y="23" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="800" fill="#0f172a">312 Kasus</text>
+                    <text x="640" y="23" font-family="'Segoe UI', sans-serif" font-size="11" fill="#475569">AC Sentral &amp; Kebocoran Pipa</text>
+                    <text x="890" y="23" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#16a34a">93.5%</text>
+                    <g transform="translate(1330, 6)">
+                      <rect width="180" height="24" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.8"/>
+                      <text x="90" y="16" font-family="'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#334155" text-anchor="middle">Peremajaan Unit Freon Inverter</text>
+                    </g>
+                  </g>
+                
+                  <g transform="translate(0, 70)">
+                    <line x1="0" y1="36" x2="1468" y2="36" stroke="#f1f5f9" stroke-width="1"/>
+                    <text x="16" y="23" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">Gedung Hasjim Asj'ari (FIP)</text>
+                    <text x="320" y="23" font-family="'Segoe UI', sans-serif" font-size="11" fill="#475569">Kampus A Rawamangun</text>
+                    <text x="490" y="23" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="800" fill="#0f172a">248 Kasus</text>
+                    <text x="640" y="23" font-family="'Segoe UI', sans-serif" font-size="11" fill="#475569">Kran Wastafel &amp; Pompa Toilet</text>
+                    <text x="890" y="23" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#16a34a">95.1%</text>
+                    <g transform="translate(1330, 6)">
+                      <rect width="180" height="24" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.8"/>
+                      <text x="90" y="16" font-family="'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#334155" text-anchor="middle">Instalasi Pipa Tekanan Tinggi</text>
+                    </g>
+                  </g>
+                
+                  <g transform="translate(0, 106)">
+                    <line x1="0" y1="36" x2="1468" y2="36" stroke="#f1f5f9" stroke-width="1"/>
+                    <text x="16" y="23" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">Gedung IDB I (Laboratorium Sains)</text>
+                    <text x="320" y="23" font-family="'Segoe UI', sans-serif" font-size="11" fill="#475569">Kampus A Rawamangun</text>
+                    <text x="490" y="23" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="800" fill="#0f172a">194 Kasus</text>
+                    <text x="640" y="23" font-family="'Segoe UI', sans-serif" font-size="11" fill="#475569">Panel Listrik &amp; Stop Kontak Trip</text>
+                    <text x="890" y="23" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#16a34a">97.4%</text>
+                    <g transform="translate(1330, 6)">
+                      <rect width="180" height="24" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.8"/>
+                      <text x="90" y="16" font-family="'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#334155" text-anchor="middle">Penyeimbangan Beban Trafo Lab</text>
+                    </g>
+                  </g>
+                
+                  <g transform="translate(0, 142)">
+                    <line x1="0" y1="36" x2="1468" y2="36" stroke="#f1f5f9" stroke-width="1"/>
+                    <text x="16" y="23" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">Gedung Daksinapati (FIP/FIS)</text>
+                    <text x="320" y="23" font-family="'Segoe UI', sans-serif" font-size="11" fill="#475569">Kampus A Rawamangun</text>
+                    <text x="490" y="23" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="800" fill="#0f172a">168 Kasus</text>
+                    <text x="640" y="23" font-family="'Segoe UI', sans-serif" font-size="11" fill="#475569">Engsel Pintu &amp; Meja Kelas Rusak</text>
+                    <text x="890" y="23" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#16a34a">91.8%</text>
+                    <g transform="translate(1330, 6)">
+                      <rect width="180" height="24" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.8"/>
+                      <text x="90" y="16" font-family="'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#334155" text-anchor="middle">Pengadaan Mebel Bersama</text>
+                    </g>
+                  </g>
+                
+                  <g transform="translate(0, 178)">
+                    <line x1="0" y1="36" x2="1468" y2="36" stroke="#f1f5f9" stroke-width="1"/>
+                    <text x="16" y="23" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">Kompleks Fakultas Ilmu Olahraga</text>
+                    <text x="320" y="23" font-family="'Segoe UI', sans-serif" font-size="11" fill="#475569">Kampus B Halimun</text>
+                    <text x="490" y="23" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="800" fill="#0f172a">142 Kasus</text>
+                    <text x="640" y="23" font-family="'Segoe UI', sans-serif" font-size="11" fill="#475569">Penerangan GOR &amp; Pompa Lapangan</text>
+                    <text x="890" y="23" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#16a34a">96.2%</text>
+                    <g transform="translate(1330, 6)">
+                      <rect width="180" height="24" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.8"/>
+                      <text x="90" y="16" font-family="'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#334155" text-anchor="middle">Konversi Lampu LED Floodlight</text>
+                    </g>
+                  </g>
+                
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  
+        </g>
+      </g>
+    </g>
+  
+</svg>

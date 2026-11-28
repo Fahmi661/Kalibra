@@ -1,0 +1,79 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id                   String    @id @default(uuid())
+  nama                 String
+  email                String    @unique
+  nomor_identitas      String?   @unique
+  jenis_identitas      String?
+  password_hash        String
+  role                 String
+  status               String    @default("aktif")
+  nama_pt              String?
+  nama_prodi           String?
+  nomor_hp             String?
+  must_change_password Boolean   @default(false)
+  failed_login_count   Int       @default(0)
+  locked_until         BigInt?
+  last_login_at        BigInt?
+  created_at           BigInt
+  updated_at           BigInt
+  sessions             Session[]
+
+  @@map("users")
+}
+
+model Session {
+  token          String  @id
+  user_id        String
+  user           User    @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  created_at     BigInt
+  last_active_at BigInt
+  expires_at     BigInt
+  remember_me    Boolean @default(false)
+  ip_address     String?
+  user_agent     String?
+
+  @@index([user_id])
+  @@index([expires_at])
+  @@map("sessions")
+}
+
+model RateLimit {
+  key        String @id
+  count      Int    @default(1)
+  expires_at BigInt
+  reset_at   BigInt
+
+  @@index([expires_at])
+  @@map("rate_limits")
+}
+
+model PddiktiCache {
+  key        String @id
+  data       String
+  created_at BigInt
+  expires_at BigInt
+
+  @@index([expires_at])
+  @@map("pddikti_cache")
+}
+
+model PasswordResetToken {
+  id         String @id @default(uuid())
+  email      String
+  otp_code   String
+  expires_at BigInt
+  created_at BigInt
+
+  @@index([email])
+  @@map("password_reset_tokens")
+}
